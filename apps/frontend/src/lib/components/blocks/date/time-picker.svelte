@@ -18,8 +18,8 @@
   export let disabled = false
 
 
-  let hourSearch = ""
-  let minuteSearch = ""
+  let hour搜索 = ""
+  let minute搜索 = ""
 
   $: selectedHour = {
     label: value.hour.toString().padStart(2, "0"),
@@ -31,10 +31,10 @@
     value: value.minute.toString(),
   }
 
-  $: filteredHours = hours.filter((h) => h.value.includes(hourSearch) || parseInt(hourSearch) === parseInt(h.value))
+  $: filteredHours = hours.filter((h) => h.value.includes(hour搜索) || parseInt(hour搜索) === parseInt(h.value))
 
   $: filteredMinutes = minutes.filter(
-    (m) => m.value.includes(minuteSearch) || parseInt(minuteSearch) === parseInt(m.value),
+    (m) => m.value.includes(minute搜索) || parseInt(minute搜索) === parseInt(m.value),
   )
 
   function validateHour(input: string) {
@@ -69,7 +69,7 @@
       <Select.Value placeholder="Hour" />
     </Select.Trigger>
     <Select.Content>
-      <Select.Group class="max-h-[200px] overflow-y-auto">
+      <Select.分组 class="max-h-[200px] overflow-y-auto">
         {#each filteredHours as hour}
           <Select.Item
             value={hour.value}
@@ -79,7 +79,7 @@
             {hour.label}
           </Select.Item>
         {/each}
-      </Select.Group>
+      </Select.分组>
     </Select.Content>
   </Select.Root>
 
@@ -99,7 +99,7 @@
       <Select.Value placeholder="Min" />
     </Select.Trigger>
     <Select.Content>
-      <Select.Group class="max-h-[200px] overflow-y-auto">
+      <Select.分组 class="max-h-[200px] overflow-y-auto">
         {#each filteredMinutes as minute}
           <Select.Item
             value={minute.value}
@@ -109,7 +109,7 @@
             {minute.label}
           </Select.Item>
         {/each}
-      </Select.Group>
+      </Select.分组>
     </Select.Content>
   </Select.Root>
 </div>

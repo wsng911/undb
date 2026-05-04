@@ -5,11 +5,11 @@
   type $$Props = MenubarPrimitive.LabelProps & {
     inset?: boolean
   }
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let inset: $$Props["inset"] = undefined
-  export { className as class }
+  export { class名称 as class }
 </script>
 
-<MenubarPrimitive.Label class={cn("px-2 py-1.5 text-sm font-semibold", inset && "pl-8", className)} {...$$restProps}>
+<MenubarPrimitive.Label class={cn("px-2 py-1.5 text-sm font-semibold", inset && "pl-8", class名称)} {...$$restProps}>
   <slot />
 </MenubarPrimitive.Label>

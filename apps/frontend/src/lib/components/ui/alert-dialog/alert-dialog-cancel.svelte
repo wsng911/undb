@@ -3,19 +3,19 @@
   import { buttonVariants } from "$lib/components/ui/button/index.js"
   import { cn } from "$lib/utils.js"
 
-  type $$Props = AlertDialogPrimitive.CancelProps
-  type $$Events = AlertDialogPrimitive.CancelEvents
+  type $$Props = AlertDialogPrimitive.取消Props
+  type $$Events = AlertDialogPrimitive.取消Events
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
-<AlertDialogPrimitive.Cancel
-  class={cn(buttonVariants({ variant: "outline" }), "mt-2 sm:mt-0", className)}
+<AlertDialogPrimitive.取消
+  class={cn(buttonVariants({ variant: "outline" }), "mt-2 sm:mt-0", class名称)}
   {...$$restProps}
   on:click
   on:keydown
   let:builder
 >
   <slot {builder} />
-</AlertDialogPrimitive.Cancel>
+</AlertDialogPrimitive.取消>

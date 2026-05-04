@@ -7,9 +7,9 @@
   import { defaults, superForm } from "sveltekit-superforms"
   import * as Form from "$lib/components/ui/form/index.js"
   import * as Select from "$lib/components/ui/select/index.js"
-  import { RLSIdVO, rlsDTO, type MaybeConditionGroup, parseValidViewFilter, TableRLS } from "@undb/table"
+  import { RLSIdVO, rlsDTO, type MaybeCondition分组, parseValidViewFilter, TableRLS } from "@undb/table"
   import { Switch } from "$lib/components/ui/switch"
-  import FiltersEditor from "../filters-editor/filters-editor.svelte"
+  import 筛选编辑or from "../filters-editor/filters-editor.svelte"
   import { writable } from "svelte/store"
   import type { ZodUndefined } from "@undb/zod"
   import { toast } from "svelte-sonner"
@@ -81,13 +81,13 @@
   let enableContion = rls.condition.isSome()
   let enableUpdateCondition = false
 
-  const condition = writable<MaybeConditionGroup<ZodUndefined> | undefined>(
-    rls.condition.into(undefined)?.toMaybeConditionGroup(),
+  const condition = writable<MaybeCondition分组<ZodUndefined> | undefined>(
+    rls.condition.into(undefined)?.toMaybeCondition分组(),
   )
   $: validCondition = $condition ? parseValidViewFilter($table.schema, $condition) : undefined
   $: validCondition, ($formData.condition = validCondition)
 
-  const updateCondition = writable<MaybeConditionGroup<ZodUndefined> | undefined>()
+  const updateCondition = writable<MaybeCondition分组<ZodUndefined> | undefined>()
   $: validUpdateCondition = $updateCondition ? parseValidViewFilter($table.schema, $updateCondition) : undefined
   $: validUpdateCondition, ($formData.updateCondition = validUpdateCondition)
 
@@ -100,13 +100,13 @@
       <Form.Label>{$LL.common.name()}</Form.Label>
       <Input {...attrs} bind:value={$formData.name} placeholder="record level security name" />
     </Form.Control>
-    <Form.Description>{$LL.table.authz.giveYourRLSName()}</Form.Description>
+    <Form.描述>{$LL.table.authz.giveYourRLS名称()}</Form.描述>
     <Form.FieldErrors />
   </Form.Field>
   <div class="flex items-end gap-2">
     <Form.Field {form} name="subject" class="flex-1">
       <Form.Control let:attrs>
-        <Form.Label>{$LL.table.authz.subjectName()}</Form.Label>
+        <Form.Label>{$LL.table.authz.subject名称()}</Form.Label>
         <Select.Root
           selected={selectedSubject}
           onSelectedChange={(v) => {
@@ -164,7 +164,7 @@
         <Switch bind:checked={enableContion} id="enableCondition" />
       </Form.Label>
       {#if enableContion}
-        <FiltersEditor
+        <筛选编辑or
           samewWidth={false}
           class="rounded-sm border-gray-100 bg-gray-50 shadow-inner"
           table={$table}
@@ -181,7 +181,7 @@
           <Switch bind:checked={enableUpdateCondition} id="updateCondition" />
         </Form.Label>
         {#if enableUpdateCondition}
-          <FiltersEditor
+          <筛选编辑or
             samewWidth={false}
             class="rounded-sm border-gray-100 bg-gray-50 shadow-inner"
             table={$table}

@@ -4,8 +4,8 @@
 
   type $$Props = HTMLAttributes<HTMLDivElement>
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
-<div class={cn("bg-primary/10 animate-pulse rounded-md", className)} {...$$restProps}></div>
+<div class={cn("bg-primary/10 animate-pulse rounded-md", class名称)} {...$$restProps}></div>

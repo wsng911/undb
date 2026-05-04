@@ -1,13 +1,13 @@
 import { Pane } from "paneforge"
 import Handle from "./resizable-handle.svelte"
-import PaneGroup from "./resizable-pane-group.svelte"
+import Pane分组 from "./resizable-pane-group.svelte"
 
 export {
-  PaneGroup,
+  Pane分组,
   Pane,
   Handle,
   //
-  PaneGroup as ResizablePaneGroup,
+  Pane分组 as ResizablePane分组,
   Pane as ResizablePane,
   Handle as ResizableHandle,
 }

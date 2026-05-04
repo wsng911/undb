@@ -11,8 +11,8 @@
   export let weekdayFormat: $$Props["weekdayFormat"] = "short"
   export let startValue: $$Props["startValue"] = undefined
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
 <RangeCalendarPrimitive.Root
@@ -20,7 +20,7 @@
   bind:placeholder
   bind:startValue
   {weekdayFormat}
-  class={cn("p-3", className)}
+  class={cn("p-3", class名称)}
   {...$$restProps}
   on:keydown
   let:months

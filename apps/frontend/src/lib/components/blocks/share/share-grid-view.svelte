@@ -2,11 +2,11 @@
   import { page } from "$app/stores"
   import GridViewDataTable from "$lib/components/blocks/grid-view/grid-view-data-table.svelte"
   import { preferences } from "$lib/store/persisted.store"
-  import { createRecordsStore, setRecordsStore } from "$lib/store/records.store"
+  import { create记录Store, set记录Store } from "$lib/store/records.store"
   import { getTable } from "$lib/store/table.store"
   import { trpc } from "$lib/trpc/client"
   import { createQuery } from "@tanstack/svelte-query"
-  import { Records, type IRecordsDTO } from "@undb/table"
+  import { 记录, type I记录DTO } from "@undb/table"
   import { derived, type Readable } from "svelte/store"
   import { queryParam, ssp } from "sveltekit-search-params"
   import { r } from "$lib/store/records.store"
@@ -20,7 +20,7 @@
   const currentPage = queryParam("page", ssp.number())
   const q = queryParam("q")
 
-  const getRecords = createQuery(
+  const get记录 = createQuery(
     derived([t, perPage, currentPage, page, q], ([$table, $perPage, $currentPage, $page, $q]) => {
       return {
         queryKey: ["records", $table?.id.value, $currentPage, $perPage, $q],
@@ -40,13 +40,13 @@
     }),
   )
 
-  $: records = (($getRecords.data as any)?.records as IRecordsDTO) ?? []
+  $: records = (($get记录.data as any)?.records as I记录DTO) ?? []
 
-  let store = createRecordsStore()
-  setRecordsStore(store)
+  let store = create记录Store()
+  set记录Store(store)
 
-  $: if ($getRecords.isSuccess) {
-    store.setRecords(Records.fromJSON($t, records), $getRecords.dataUpdatedAt)
+  $: if ($get记录.isSuccess) {
+    store.set记录(记录.fromJSON($t, records), $get记录.dataUpdatedAt)
   }
 
   const getAggregates = createQuery(
@@ -71,8 +71,8 @@
     {perPage}
     {currentPage}
     {shareId}
-    isLoading={$getRecords.isLoading}
-    total={$getRecords.data?.total ?? 0}
+    isLoading={$get记录.isLoading}
+    total={$get记录.data?.total ?? 0}
   />
 {/if}
 

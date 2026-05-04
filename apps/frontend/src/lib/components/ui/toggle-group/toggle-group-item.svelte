@@ -1,31 +1,31 @@
 <script lang="ts">
-  import { ToggleGroup as ToggleGroupPrimitive } from "bits-ui"
-  import { type ToggleVariants, getToggleGroupCtx } from "./index.js"
+  import { Toggle分组 as Toggle分组Primitive } from "bits-ui"
+  import { type ToggleVariants, getToggle分组Ctx } from "./index.js"
   import { cn } from "$lib/utils.js"
   import { toggleVariants } from "$lib/components/ui/toggle/index.js"
 
-  type $$Props = ToggleGroupPrimitive.ItemProps & ToggleVariants
+  type $$Props = Toggle分组Primitive.ItemProps & ToggleVariants
 
-  let className: string | undefined | null = undefined
+  let class名称: string | undefined | null = undefined
 
-  export { className as class }
+  export { class名称 as class }
   export let variant: $$Props["variant"] = "default"
   export let size: $$Props["size"] = "default"
   export let value: $$Props["value"]
 
-  const ctx = getToggleGroupCtx()
+  const ctx = getToggle分组Ctx()
 </script>
 
-<ToggleGroupPrimitive.Item
+<Toggle分组Primitive.Item
   class={cn(
     toggleVariants({
       variant: ctx.variant || variant,
       size: ctx.size || size,
     }),
-    className,
+    class名称,
   )}
   {value}
   {...$$restProps}
 >
   <slot />
-</ToggleGroupPrimitive.Item>
+</Toggle分组Primitive.Item>

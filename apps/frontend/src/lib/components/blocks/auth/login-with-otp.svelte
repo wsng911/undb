@@ -84,7 +84,7 @@
             bind:value={$formData.email}
           />
         </Form.Control>
-        <Form.Description />
+        <Form.描述 />
         <Form.FieldErrors />
       </Form.Field>
     </div>

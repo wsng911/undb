@@ -20,11 +20,11 @@
     toggleModal,
     UPDATE_VIEW,
   } from "$lib/store/modal.store"
-  import CreateBaseButton from "../base/create-base-button.svelte"
+  import 创建BaseButton from "../base/create-base-button.svelte"
   import { baseId } from "$lib/store/base.store"
   import * as Collapsible from "$lib/components/ui/collapsible"
   import { cn } from "$lib/utils"
-  import CreateViewButton from "../view/create-view-button.svelte"
+  import 创建ViewButton from "../view/create-view-button.svelte"
   import { onMount } from "svelte"
   import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js"
   import { hasPermission } from "$lib/store/space-member.store"
@@ -82,7 +82,7 @@
       {#each bases as base}
         {#if base}
           {@const active = base.id === paramBaseId}
-          {@const baseTables = tables.filter((t) => t?.baseId === base.id)}
+          {@const base数据表 = tables.filter((t) => t?.baseId === base.id)}
           {@const baseDashboards = dashboards.filter((d) => d?.baseId === base.id)}
           <Collapsible.Root bind:open={open[base.id]}>
             <div
@@ -155,7 +155,7 @@
                   </div>
                 {/if}
               {/each}
-              {#each baseTables as table}
+              {#each base数据表 as table}
                 {#if table}
                   {@const active = table.id === tableId}
                   <Collapsible.Root bind:open={open[table.id]}>
@@ -201,14 +201,14 @@
                       </div>
                     </div>
                     <Collapsible.Content>
-                      <CreateViewButton
+                      <创建ViewButton
                         tableId={table.id}
-                        viewNames={table.views.map((v) => v.name)}
+                        view名称s={table.views.map((v) => v.name)}
                         variant="link"
                         class="mt-0 h-8 p-0 pl-14 text-xs"
                       >
                         <span class="text-xs font-normal">+ {$LL.table.view.create()}</span>
-                      </CreateViewButton>
+                      </创建ViewButton>
 
                       {#each table.views.filter((view) => !view.isDefault) as view}
                         {@const active = view.id === viewId}
@@ -240,7 +240,7 @@
                                 <DropdownMenu.Content>
                                   <DropdownMenu.Item class="text-xs" on:click={() => toggleModal(UPDATE_VIEW)}>
                                     <PencilIcon class="mr-2 h-3 w-3" />
-                                    {$LL.table.view.updateName()}
+                                    {$LL.table.view.update名称()}
                                   </DropdownMenu.Item>
                                   <DropdownMenu.Item class="text-xs" on:click={() => toggleModal(DUPLICATE_VIEW)}>
                                     <CopyPlusIcon class="mr-2 h-3 w-3" />
@@ -292,7 +292,7 @@
     <div class="flex flex-col items-center space-y-4 pt-12">
       <InboxIcon class="text-muted-foreground h-16 w-16" />
       <p class="text-muted-foreground">{$LL.base.noBases()}</p>
-      <CreateBaseButton variant="outline" />
+      <创建BaseButton variant="outline" />
     </div>
   {/if}
 </nav>

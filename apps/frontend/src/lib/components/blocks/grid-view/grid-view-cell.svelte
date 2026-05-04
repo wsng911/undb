@@ -7,15 +7,15 @@
   import DateField from "../field-value/date-field.svelte"
   import NumberField from "../field-value/number-field.svelte"
   import { cn } from "$lib/utils"
-  import { isEditingCell, isSelectedCell } from "./grid-view.store"
+  import { is编辑ingCell, isSelectedCell } from "./grid-view.store"
   import SelectCell from "./editable-cell/select-cell.svelte"
   import { getTable } from "$lib/store/table.store"
-  import { getRecordsStore } from "$lib/store/records.store"
+  import { get记录Store } from "$lib/store/records.store"
   import DateCell from "./editable-cell/date-cell.svelte"
   import CheckboxCell from "./editable-cell/checkbox-cell.svelte"
   import UserCell from "./editable-cell/user-cell.svelte"
   import RatingCell from "./editable-cell/rating-cell.svelte"
-  import EmailCell from "./editable-cell/email-cell.svelte"
+  import 邮箱Cell from "./editable-cell/email-cell.svelte"
   import JsonCell from "./editable-cell/json-cell.svelte"
   import AttachmentCell from "./editable-cell/attachment-cell.svelte"
   import ReferenceCell from "./editable-cell/reference-cell.svelte"
@@ -32,7 +32,7 @@
   import type { Readable } from "svelte/store"
 
   const table = getTable()
-  const recordsStore = getRecordsStore()
+  const recordsStore = get记录Store()
 
   export let value: any
   export let displayValue: any
@@ -43,7 +43,7 @@
   export let record: RecordDO | undefined
   export let readonly: boolean
 
-  $: isEditing = $isEditingCell(recordId, field.id.value)
+  $: is编辑ing = $is编辑ingCell(recordId, field.id.value)
   $: isSelected = $isSelectedCell(recordId, field.id.value)
 
   const map: Record<FieldType, ComponentType> = {
@@ -61,7 +61,7 @@
     rollup: RollupCell,
     select: SelectCell,
     rating: RatingCell,
-    email: EmailCell,
+    email: 邮箱Cell,
     button: ButtonCell,
     url: UrlCell,
     date: DateCell,
@@ -84,7 +84,7 @@
   {displayValue}
   {field}
   {index}
-  {isEditing}
+  {is编辑ing}
   {isSelected}
   {recordId}
   {record}
@@ -93,7 +93,7 @@
   tableId={$table.id.value}
   class={cn(
     "relative flex h-8 items-center border border-transparent px-2 py-1 text-xs",
-    (isSelected || isEditing) && "border-primary",
+    (isSelected || is编辑ing) && "border-primary",
   )}
   onValueChange={(v) => {
     value = v

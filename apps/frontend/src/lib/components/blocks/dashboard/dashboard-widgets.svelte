@@ -67,7 +67,7 @@
 
 <style>
   :global(.svlt-grid-shadow) {
-    /* Back shadow */
+    /* 返回 shadow */
     background: #dbeafe !important;
     opacity: 0.5;
     border: 2px #2563eb dashed;

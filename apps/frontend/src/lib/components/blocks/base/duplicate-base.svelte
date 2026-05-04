@@ -70,7 +70,7 @@
   <Dialog.Content>
     <Dialog.Header>
       <Dialog.Title>{$LL.base.duplicateBase({ name: base.name })}</Dialog.Title>
-      <Dialog.Description>{$LL.base.duplicateBaseDescription()}</Dialog.Description>
+      <Dialog.描述>{$LL.base.duplicateBase描述()}</Dialog.描述>
     </Dialog.Header>
 
     <form method="POST" use:enhance class="space-y-4">
@@ -79,7 +79,7 @@
           <Form.Label>{$LL.common.name()}</Form.Label>
           <Input {...attrs} bind:value={$formData.name} />
         </Form.Control>
-        <Form.Description>{$LL.base.nameDescription()}</Form.Description>
+        <Form.描述>{$LL.base.name描述()}</Form.描述>
         <Form.FieldErrors />
       </Form.Field>
       <Form.Field {form} name="includeData" class="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
@@ -87,17 +87,17 @@
           <Checkbox {...attrs} bind:checked={$formData.includeData} />
           <div class="space-y-1 leading-none">
             <Form.Label>{$LL.base.includeData()}</Form.Label>
-            <Form.Description>{$LL.base.includeDataDescription()}</Form.Description>
+            <Form.描述>{$LL.base.includeData描述()}</Form.描述>
           </div>
           <input name={attrs.name} value={$formData.includeData} hidden />
         </Form.Control>
       </Form.Field>
 
       <Alert.Root>
-        <Alert.Description class="flex items-center text-xs">
+        <Alert.描述 class="flex items-center text-xs">
           <SirenIcon class="mr-2 h-4 w-4" />
-          {$LL.base.systemFieldsUpdated()}
-        </Alert.Description>
+          {$LL.base.system字段Updated()}
+        </Alert.描述>
       </Alert.Root>
 
       <div class=" flex items-center justify-end gap-2">

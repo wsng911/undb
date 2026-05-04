@@ -8,7 +8,7 @@
   import { trpc } from "$lib/trpc/client"
   import { tick } from "svelte"
   import type { TableRLS } from "@undb/table"
-  import ConditionGroup from "../filters-editor/condition-group.svelte"
+  import Condition分组 from "../filters-editor/condition-group.svelte"
   import * as DropdownMenu from "$lib/components/ui/dropdown-menu"
   import { PencilIcon, Trash2Icon } from "lucide-svelte"
   import * as Dialog from "$lib/components/ui/dialog"
@@ -103,13 +103,13 @@
       {#if rls.condition.isSome()}
         <div class="rounded-sm bg-gray-50 px-3 py-3 pt-1 shadow-inner">
           <span class="text-sm font-semibold">{$LL.table.authz.matchesConditions()}</span>
-          <ConditionGroup table={$table} value={rls.condition.unwrap().props} />
+          <Condition分组 table={$table} value={rls.condition.unwrap().props} />
         </div>
       {/if}
       {#if rls.updateCondition.isSome()}
         <div class="rounded-sm bg-gray-50 px-3 py-3 pt-1 shadow-inner">
           <span class="text-sm font-semibold">{$LL.table.authz.updateCondition()}</span>
-          <ConditionGroup table={$table} value={rls.updateCondition.unwrap().props} />
+          <Condition分组 table={$table} value={rls.updateCondition.unwrap().props} />
         </div>
       {/if}
     </div>

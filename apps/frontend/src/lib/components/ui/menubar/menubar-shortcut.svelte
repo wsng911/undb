@@ -3,10 +3,10 @@
   import { cn } from "$lib/utils.js"
 
   type $$Props = HTMLAttributes<HTMLSpanElement>
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
-<span class={cn("text-muted-foreground ml-auto text-xs tracking-widest", className)} {...$$restProps}>
+<span class={cn("text-muted-foreground ml-auto text-xs tracking-widest", class名称)} {...$$restProps}>
   <slot />
 </span>

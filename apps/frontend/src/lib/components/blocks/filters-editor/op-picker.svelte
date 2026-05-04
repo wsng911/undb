@@ -1,6 +1,6 @@
 <script lang="ts">
   import Check from "svelte-radix/Check.svelte"
-  import CaretSort from "svelte-radix/CaretSort.svelte"
+  import Caret排序 from "svelte-radix/Caret排序.svelte"
   import { tick } from "svelte"
   import * as Command from "$lib/components/ui/command/index.js"
   import * as Popover from "$lib/components/ui/popover/index.js"
@@ -44,14 +44,14 @@
       <span class="overflow-hidden text-ellipsis text-xs text-gray-700" title={selectedValue}>
         {selectedValue ?? "op..."}
       </span>
-      <CaretSort class="ml-2 h-4 w-4 shrink-0 opacity-50" />
+      <Caret排序 class="ml-2 h-4 w-4 shrink-0 opacity-50" />
     </Button>
   </Popover.Trigger>
   <Popover.Content class="w-[200px] p-0">
     <Command.Root>
       <Command.Input placeholder={$LL.table.common.searchOp()} class="h-9" />
       <Command.Empty>No oprator found.</Command.Empty>
-      <Command.Group>
+      <Command.分组>
         {#each ops as framework}
           <Command.Item
             class="text-xs text-gray-700"
@@ -66,7 +66,7 @@
             {framework.label}
           </Command.Item>
         {/each}
-      </Command.Group>
+      </Command.分组>
     </Command.Root>
   </Popover.Content>
 </Popover.Root>

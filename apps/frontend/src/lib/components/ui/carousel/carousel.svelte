@@ -11,8 +11,8 @@
   export let api: $$Props["api"] = undefined
   export let orientation: NonNullable<$$Props["orientation"]> = "horizontal"
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 
   const apiStore = writable<CarouselAPI | undefined>(undefined)
   const orientationStore = writable(orientation)
@@ -87,7 +87,7 @@
 </script>
 
 <div
-  class={cn("relative", className)}
+  class={cn("relative", class名称)}
   on:mouseenter
   on:mouseleave
   role="region"

@@ -4,12 +4,12 @@
 
   type $$Props = AvatarPrimitive.FallbackProps
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
 <AvatarPrimitive.Fallback
-  class={cn("bg-muted flex h-full w-full items-center justify-center rounded-full", className)}
+  class={cn("bg-muted flex h-full w-full items-center justify-center rounded-full", class名称)}
   {...$$restProps}
 >
   <slot />

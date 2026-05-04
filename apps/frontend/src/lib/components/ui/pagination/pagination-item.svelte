@@ -3,11 +3,11 @@
   import { cn } from "$lib/utils.js"
 
   type $$Props = HTMLAttributes<HTMLLIElement>
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
 
-  export { className as class }
+  export { class名称 as class }
 </script>
 
-<li class={cn("", className)} {...$$restProps}>
+<li class={cn("", class名称)} {...$$restProps}>
   <slot />
 </li>

@@ -32,10 +32,10 @@
   <AlertDialog.Content>
     <AlertDialog.Header>
       <AlertDialog.Title>Set {$view.name.value} as default view</AlertDialog.Title>
-      <AlertDialog.Description>The original view will be replaced.</AlertDialog.Description>
+      <AlertDialog.描述>The original view will be replaced.</AlertDialog.描述>
     </AlertDialog.Header>
     <AlertDialog.Footer>
-      <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+      <AlertDialog.取消>取消</AlertDialog.取消>
       <AlertDialog.Action
         disabled={$setAsDefaultViewMutation.isPending}
         on:click={() => $setAsDefaultViewMutation.mutate({ tableId: $table.id.value, viewId: $viewId })}

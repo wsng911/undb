@@ -15,7 +15,7 @@
   import { EllipsisIcon, TrashIcon } from "lucide-svelte"
   import * as AlertDialog from "$lib/components/ui/alert-dialog"
   import { Button } from "$lib/components/ui/button"
-  import { getNextName } from "@undb/utils"
+  import { getNext名称 } from "@undb/utils"
   import { defaults, superForm } from "sveltekit-superforms"
   import { zodClient } from "sveltekit-superforms/adapters"
   import * as Dialog from "$lib/components/ui/dialog"
@@ -30,7 +30,7 @@
 
   $: formOption = form.option ?? FormOptionVO.default()
 
-  const onChangeBackgroundColor = async (color: IColors) => {
+  const onChange返回groundColor = async (color: IColors) => {
     formOption.backgroundColor = color
     form.option = formOption
     await setForm()
@@ -66,10 +66,10 @@
       tableId: $table.id.value,
       id: form.id,
     })
-    confirmDelete = false
+    confirm删除 = false
   }
 
-  let confirmDelete = false
+  let confirm删除 = false
 
   const duplicateFormMutation = createMutation({
     mutationKey: ["table", $table.id.value, "duplicateForm"],
@@ -86,7 +86,7 @@
     defaults(
       {
         id: form.id,
-        name: getNextName($table.forms?.forms.map((f) => f.name) ?? [], form.name),
+        name: getNext名称($table.forms?.forms.map((f) => f.name) ?? [], form.name),
       },
       zodClient(duplicateFormDTO),
     ),
@@ -117,19 +117,19 @@
         <EllipsisIcon class="text-muted-foreground h-4 w-4" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Content class="w-48">
-        <DropdownMenu.Group>
+        <DropdownMenu.分组>
           <DropdownMenu.Item class="text-xs" on:click={() => (duplicateFormDialog = true)}>
             <CopyIcon class="mr-2 h-3 w-3" />
             {$LL.table.form.duplicateForm()}
           </DropdownMenu.Item>
           <DropdownMenu.Item
-            on:click={() => (confirmDelete = true)}
+            on:click={() => (confirm删除 = true)}
             class="hover:text-500 flex items-center text-xs text-red-500 transition-colors hover:bg-red-100"
           >
             <TrashIcon class="mr-2 h-3 w-3" />
             {$LL.table.form.deleteForm()}
           </DropdownMenu.Item>
-        </DropdownMenu.Group>
+        </DropdownMenu.分组>
       </DropdownMenu.Content>
     </DropdownMenu.Root>
   </div>
@@ -144,7 +144,7 @@
             hidden
             type="radio"
             bind:group={formOption.backgroundColor}
-            on:change={() => onChangeBackgroundColor(color)}
+            on:change={() => onChange返回groundColor(color)}
             value={color}
           />
           <div
@@ -163,36 +163,36 @@
 
   <div class="items-top flex space-x-2">
     <Checkbox
-      id="autoAddNewField"
-      bind:checked={formOption.autoAddNewField}
+      id="auto添加NewField"
+      bind:checked={formOption.auto添加NewField}
       onCheckedChange={(checked) => {
-        formOption.autoAddNewField = !!checked
+        formOption.auto添加NewField = !!checked
         form.option = formOption
         setForm()
       }}
     />
     <div class="grid gap-1.5 leading-none">
       <Label
-        for="autoAddNewField"
+        for="auto添加NewField"
         class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
       >
-        {$LL.table.form.autoAddNewField()}
+        {$LL.table.form.auto添加NewField()}
       </Label>
       <p class="text-muted-foreground text-sm">
-        {$LL.table.form.autoAddNewFieldDescription()}
+        {$LL.table.form.auto添加NewField描述()}
       </p>
     </div>
   </div>
 </div>
 
-<AlertDialog.Root bind:open={confirmDelete}>
+<AlertDialog.Root bind:open={confirm删除}>
   <AlertDialog.Content>
     <AlertDialog.Header>
-      <AlertDialog.Title>{$LL.table.form.deleteFormConfirm({name: form.name})}</AlertDialog.Title>
-      <AlertDialog.Description>{$LL.table.form.deleteFormDescription()}</AlertDialog.Description>
+      <AlertDialog.Title>{$LL.table.form.deleteForm确认({name: form.name})}</AlertDialog.Title>
+      <AlertDialog.描述>{$LL.table.form.deleteForm描述()}</AlertDialog.描述>
     </AlertDialog.Header>
     <AlertDialog.Footer>
-      <AlertDialog.Cancel>{$LL.common.cancel()}</AlertDialog.Cancel>
+      <AlertDialog.取消>{$LL.common.cancel()}</AlertDialog.取消>
       <AlertDialog.Action asChild let:builder>
         <Button
           variant="destructive"
@@ -214,7 +214,7 @@
   <Dialog.Content>
     <Dialog.Header>
       <Dialog.Title>{$LL.table.form.duplicateFormDialog({name: form.name})}</Dialog.Title>
-      <Dialog.Description>{$LL.table.form.duplicateFormDialogDescription()}</Dialog.Description>
+      <Dialog.描述>{$LL.table.form.duplicateFormDialog描述()}</Dialog.描述>
     </Dialog.Header>
     <form action="/?/username" method="POST" class="space-y-4" use:enhance>
       <Form.Field form={frm} name="name">
@@ -222,7 +222,7 @@
           <Form.Label>{$LL.common.name()}</Form.Label>
           <Input {...attrs} bind:value={$formData.name} />
         </Form.Control>
-        <Form.Description>{$LL.table.form.setName()}</Form.Description>
+        <Form.描述>{$LL.table.form.set名称()}</Form.描述>
         <Form.FieldErrors />
       </Form.Field>
 

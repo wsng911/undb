@@ -4,14 +4,14 @@
 
   type $$Props = SliderPrimitive.Props
 
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let value: $$Props["value"] = [0]
-  export { className as class }
+  export { class名称 as class }
 </script>
 
 <SliderPrimitive.Root
   bind:value
-  class={cn("relative flex w-full touch-none select-none items-center", className)}
+  class={cn("relative flex w-full touch-none select-none items-center", class名称)}
   {...$$restProps}
   let:thumbs
 >

@@ -9,14 +9,14 @@
   export let value: string | Array<string | null>
   export let displayValue: string | null
   export let field: RollupField
-  export let isEditing: boolean
+  export let is编辑ing: boolean
   export let isSelected: boolean
 
   $: fn = field.fn
 </script>
 
 <div class={$$restProps.class}>
-  <div class={cn("flex-1 overflow-hidden", (isSelected || isEditing) && "")}>
+  <div class={cn("flex-1 overflow-hidden", (isSelected || is编辑ing) && "")}>
     {#if !!value}
       {#if fn === "lookup" && Array.isArray(value)}
         <div class="flex overflow-hidden">
@@ -43,7 +43,7 @@
       {/if}
     {/if}
   </div>
-  {#if (isSelected || isEditing) && ((!Array.isArray(value) && !!value) || (Array.isArray(value) && value.length)) && field.fn === "lookup"}
+  {#if (isSelected || is编辑ing) && ((!Array.isArray(value) && !!value) || (Array.isArray(value) && value.length)) && field.fn === "lookup"}
     <Popover.Root>
       <Popover.Trigger asChild let:builder>
         <Button builders={[builder]} variant="link" class="min-w-4 pl-2 pr-0">

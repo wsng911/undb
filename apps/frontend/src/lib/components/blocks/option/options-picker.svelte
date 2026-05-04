@@ -56,7 +56,7 @@
     <Command.Root shouldFilter={false}>
       <Command.Input bind:value={search} placeholder={$LL.table.field.select.option.search()} />
       <Command.Empty>{$LL.table.field.select.option.noOptionFound()}</Command.Empty>
-      <Command.Group class="max-h-[300px] overflow-y-auto">
+      <Command.分组 class="max-h-[300px] overflow-y-auto">
         {#each filteredOptions as option}
           <Command.Item
             value={option.id}
@@ -72,7 +72,7 @@
             <Option {option} />
           </Command.Item>
         {/each}
-      </Command.Group>
+      </Command.分组>
     </Command.Root>
   </Popover.Content>
 </Popover.Root>

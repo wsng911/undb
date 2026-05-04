@@ -22,9 +22,9 @@
   import { Input } from '$lib/components/ui/input'
   import * as Select from '$lib/components/ui/select/index.js'
   import * as Collapsible from '$lib/components/ui/collapsible'
-  import FiltersEditor from '../filters-editor/filters-editor.svelte'
+  import 筛选编辑or from '../filters-editor/filters-editor.svelte'
   import { writable } from 'svelte/store'
-  import { type MaybeConditionGroup, parseValidViewFilter, toMaybeConditionGroup } from '@undb/table'
+  import { type MaybeCondition分组, parseValidViewFilter, toMaybeCondition分组 } from '@undb/table'
   import { LL } from '@undb/i18n/client'
 
   const table = getTable()
@@ -100,8 +100,8 @@
     },
   })
 
-  const condition = writable<MaybeConditionGroup<IWebhookConditionOptionSchema> | undefined>(
-    toMaybeConditionGroup(webhook?.condition),
+  const condition = writable<MaybeCondition分组<IWebhookConditionOptionSchema> | undefined>(
+    toMaybeCondition分组(webhook?.condition),
   )
   $: validCondition = $condition ? parseValidViewFilter($table.schema, $condition) : undefined
   $: validCondition,
@@ -160,7 +160,7 @@
             <DotsHorizontal class="text-muted-foreground h-4 w-4" />
           </DropdownMenu.Trigger>
           <DropdownMenu.Content>
-            <DropdownMenu.Group>
+            <DropdownMenu.分组>
               <DropdownMenu.Label>Webhook Action</DropdownMenu.Label>
               <DropdownMenu.Separator />
               <DropdownMenu.Item class="text-xs" on:click={() => (updateOpen = true)}>
@@ -181,12 +181,12 @@
                 <AlertDialog.Content>
                   <AlertDialog.Header>
                     <AlertDialog.Title>{$LL.webhook.delete()}</AlertDialog.Title>
-                    <AlertDialog.Description>
+                    <AlertDialog.描述>
                       This action cannot be undone. This will permanently delete the webhook.
-                    </AlertDialog.Description>
+                    </AlertDialog.描述>
                   </AlertDialog.Header>
                   <AlertDialog.Footer>
-                    <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+                    <AlertDialog.取消>取消</AlertDialog.取消>
                     <AlertDialog.Action asChild let:builder>
                       <Button
                         variant="destructive"
@@ -203,7 +203,7 @@
                   </AlertDialog.Footer>
                 </AlertDialog.Content>
               </AlertDialog.Root>
-            </DropdownMenu.Group>
+            </DropdownMenu.分组>
           </DropdownMenu.Content>
         </DropdownMenu.Root>
       </div>
@@ -292,7 +292,7 @@
           <Switch id="enableCondition" bind:checked={enableCondition} />
         </div>
         <Collapsible.Content>
-          <FiltersEditor class="rounded-sm border" bind:value={$condition} table={$table} />
+          <筛选编辑or class="rounded-sm border" bind:value={$condition} table={$table} />
         </Collapsible.Content>
       </Collapsible.Root>
       <Form.Button disabled={!$tainted} class="w-full">{$LL.common.submit()}</Form.Button>

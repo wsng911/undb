@@ -4,12 +4,12 @@
 
   type $$Props = PopoverPrimitive.ContentProps
 
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let transition: $$Props["transition"] = flyAndScale
   export let transitionConfig: $$Props["transitionConfig"] = undefined
   export let align: $$Props["align"] = "center"
   export let sideOffset: $$Props["sideOffset"] = 4
-  export { className as class }
+  export { class名称 as class }
 </script>
 
 <PopoverPrimitive.Content
@@ -20,7 +20,7 @@
   {...$$restProps}
   class={cn(
     "bg-popover text-popover-foreground z-50 w-72 overflow-hidden rounded-md border p-4 shadow-md outline-none",
-    className,
+    class名称,
   )}
 >
   <slot />

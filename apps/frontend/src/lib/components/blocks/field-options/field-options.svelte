@@ -2,7 +2,7 @@
   import type { Field, IFieldConstraint, NoneSystemFieldType } from "@undb/table"
   import type { ComponentType } from "svelte"
   import StringFieldOption from "./string-field-option.svelte"
-  import EmailFieldOption from "./email-field-option.svelte"
+  import 邮箱FieldOption from "./email-field-option.svelte"
   import NumberFieldOption from "./number-field-option.svelte"
   import ReferenceFieldOption from "./reference-field-option.svelte"
   import RollupFieldOption from "./rollup-field-option.svelte"
@@ -42,7 +42,7 @@
     rating: RatingFieldOption,
     attachment: AttachmentFieldOption,
     user: UserFieldOption,
-    email: EmailFieldOption,
+    email: 邮箱FieldOption,
     button: ButtonFieldOption,
     url: UrlFieldOption,
     checkbox: CheckboxFieldOption,

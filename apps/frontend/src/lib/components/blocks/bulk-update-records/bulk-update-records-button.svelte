@@ -2,7 +2,7 @@
   import { Button } from "$lib/components/ui/button"
   import * as Sheet from "$lib/components/ui/sheet"
   import { PencilIcon } from "lucide-svelte"
-  import BulkUpdateRecords from "./bulk-update-records.svelte"
+  import BulkUpdate记录 from "./bulk-update-records.svelte"
   import { hasPermission } from "$lib/store/space-member.store"
   import { type Writable } from "svelte/store"
   import type { Readable } from "svelte/store"
@@ -26,7 +26,7 @@
         <Sheet.Title>{$LL.table.record.bulkUpdate.title()}</Sheet.Title>
       </Sheet.Header>
 
-      <BulkUpdateRecords {r} {viewId} onSuccess={() => (open = false)} />
+      <BulkUpdate记录 {r} {viewId} onSuccess={() => (open = false)} />
     </Sheet.Content>
   </Sheet.Root>
 {/if}

@@ -2,24 +2,24 @@
   import * as Form from "$lib/components/ui/form"
   import { createMutation } from "@tanstack/svelte-query"
   import SuperDebug, { superForm, defaults } from "sveltekit-superforms"
-  import { createTableCommand, type ICreateTableCommand } from "@undb/commands"
+  import { createTableCommand, type I创建TableCommand } from "@undb/commands"
   import { zodClient } from "sveltekit-superforms/adapters"
   import { Input } from "$lib/components/ui/input"
-  import CreateSchema from "./create-schema.svelte"
+  import 创建Schema from "./create-schema.svelte"
   import { toast } from "svelte-sonner"
   import { invalidate, invalidateAll } from "$app/navigation"
   import { goto } from "$app/navigation"
   import { FieldIdVo } from "@undb/table"
   import { CREATE_TABLE_MODAL, closeModal } from "$lib/store/modal.store"
   import { baseId, currentBaseId } from "$lib/store/base.store"
-  import { getNextName } from "@undb/utils"
+  import { getNext名称 } from "@undb/utils"
   import { getDataService } from "$lib/store/data-service.store"
   import { getIsPlayground } from "$lib/store/playground.svelte"
 
   const dataService = getDataService()
 
   const schema = createTableCommand.omit({ baseId: true })
-  export let tableNames: string[]
+  export let table名称s: string[]
 
   const isPlayground = getIsPlayground()
 
@@ -46,7 +46,7 @@
   const form = superForm(
     defaults(
       {
-        name: getNextName(tableNames, "Table"),
+        name: getNext名称(table名称s, "Table"),
         schema: [
           {
             id: FieldIdVo.create().value,
@@ -65,7 +65,7 @@
       validators: zodClient(schema),
       resetForm: false,
       invalidateAll: true,
-      onSubmit(input) {
+      on提交(input) {
         validateForm({ update: true })
       },
       async onUpdate(event) {
@@ -90,15 +90,15 @@
 <form id="createTable" class="px-1" method="POST" use:enhance>
   <Form.Field {form} name="name">
     <Form.Control let:attrs>
-      <Form.Label>Name</Form.Label>
+      <Form.Label>名称</Form.Label>
       <Input {...attrs} bind:value={$formData.name} placeholder="Set table display name..." />
     </Form.Control>
     <Form.FieldErrors />
   </Form.Field>
 
-  <Form.Fieldset {form} name="schema">
-    <CreateSchema />
-  </Form.Fieldset>
+  <Form.字段et {form} name="schema">
+    <创建Schema />
+  </Form.字段et>
 </form>
 
 <!-- <div class="mt-2">

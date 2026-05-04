@@ -10,7 +10,7 @@
   import { zodClient } from "sveltekit-superforms/adapters"
   import { Input } from "$lib/components/ui/input"
   import { hasPermission } from "$lib/store/space-member.store"
-  import { getNextName } from "@undb/utils"
+  import { getNext名称 } from "@undb/utils"
   import { formId } from "$lib/store/tab.store"
   import { LL } from "@undb/i18n/client"
 
@@ -35,7 +35,7 @@
   const form = superForm(
     defaults(
       {
-        name: getNextName($table.forms?.forms.map((f) => f.name) ?? [], "form"),
+        name: getNext名称($table.forms?.forms.map((f) => f.name) ?? [], "form"),
       },
       zodClient(createFormDTO),
     ),
@@ -45,7 +45,7 @@
       validators: zodClient(createFormDTO),
       resetForm: false,
       invalidateAll: false,
-      onSubmit(input) {
+      on提交(input) {
         validateForm({ update: true })
       },
       onUpdate(event) {
@@ -66,7 +66,7 @@
         <Form.Label>{$LL.common.name()}</Form.Label>
         <Input {...attrs} bind:value={$formData.name} disabled={$createFormMutation.isPending} />
       </Form.Control>
-      <Form.Description />
+      <Form.描述 />
       <Form.FieldErrors />
     </Form.Field>
     <Form.FormButton disabled={$createFormMutation.isPending} class="w-full">{$LL.common.create()}</Form.FormButton>

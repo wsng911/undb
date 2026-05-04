@@ -4,13 +4,13 @@
 
   type $$Props = DropdownMenuPrimitive.SubContentProps
 
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let transition: $$Props["transition"] = flyAndScale
   export let transitionConfig: $$Props["transitionConfig"] = {
     x: -10,
     y: 0,
   }
-  export { className as class }
+  export { class名称 as class }
 </script>
 
 <DropdownMenuPrimitive.SubContent
@@ -18,7 +18,7 @@
   {transitionConfig}
   class={cn(
     "bg-popover text-popover-foreground z-50 min-w-[8rem] rounded-md border p-1 shadow-lg focus:outline-none",
-    className,
+    class名称,
   )}
   {...$$restProps}
   on:keydown

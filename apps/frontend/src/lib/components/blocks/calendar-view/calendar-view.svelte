@@ -2,8 +2,8 @@
   import { getTable } from "$lib/store/table.store"
   import { derived, type Readable, type Writable } from "svelte/store"
   import type { CalendarView, RecordDO } from "@undb/table"
-  import { FieldIdVo, Records, type DateField, type DateRangeField } from "@undb/table"
-  import { createRecordsStore, setRecordsStore } from "$lib/store/records.store"
+  import { FieldIdVo, 记录, type DateField, type DateRangeField } from "@undb/table"
+  import { create记录Store, set记录Store } from "$lib/store/records.store"
   import CalendarViewToolbar from "./calendar-view-toolbar.svelte"
   import { calendarStore } from "$lib/store/calendar.store"
 
@@ -21,10 +21,10 @@
     ? ($table.schema.getFieldById(new FieldIdVo(fieldId)).into(undefined) as DateField | DateRangeField | undefined)
     : undefined
 
-  const recordsStore = createRecordsStore()
-  setRecordsStore(recordsStore)
+  const recordsStore = create记录Store()
+  set记录Store(recordsStore)
   if (records) {
-    recordsStore.setRecords(new Records(records), Date.now())
+    recordsStore.set记录(new 记录(records), Date.now())
   }
 
   $: timeScale = view.timeScale

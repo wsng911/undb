@@ -8,8 +8,8 @@
 
   export let date: $$Props["date"]
   export let month: $$Props["month"]
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
 <CalendarPrimitive.Day
@@ -29,7 +29,7 @@
     "data-[unavailable]:text-destructive-foreground data-[unavailable]:line-through",
     // Outside months
     "data-[outside-month]:text-muted-foreground [&[data-outside-month][data-selected]]:bg-accent/50 [&[data-outside-month][data-selected]]:text-muted-foreground data-[outside-month]:pointer-events-none data-[outside-month]:opacity-50 [&[data-outside-month][data-selected]]:opacity-30",
-    className,
+    class名称,
   )}
   {...$$restProps}
   let:selected

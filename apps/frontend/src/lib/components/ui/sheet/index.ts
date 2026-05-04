@@ -7,15 +7,15 @@ import Content from "./sheet-content.svelte"
 import Header from "./sheet-header.svelte"
 import Footer from "./sheet-footer.svelte"
 import Title from "./sheet-title.svelte"
-import Description from "./sheet-description.svelte"
+import 描述 from "./sheet-description.svelte"
 
 const Root = SheetPrimitive.Root
-const Close = SheetPrimitive.Close
+const 关闭 = SheetPrimitive.关闭
 const Trigger = SheetPrimitive.Trigger
 
 export {
   Root,
-  Close,
+  关闭,
   Trigger,
   Portal,
   Overlay,
@@ -23,10 +23,10 @@ export {
   Header,
   Footer,
   Title,
-  Description,
+  描述,
   //
   Root as Sheet,
-  Close as SheetClose,
+  关闭 as Sheet关闭,
   Trigger as SheetTrigger,
   Portal as SheetPortal,
   Overlay as SheetOverlay,
@@ -34,7 +34,7 @@ export {
   Header as SheetHeader,
   Footer as SheetFooter,
   Title as SheetTitle,
-  Description as SheetDescription,
+  描述 as Sheet描述,
 }
 
 export const sheetVariants = tv({

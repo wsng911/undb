@@ -4,13 +4,13 @@
 
   type $$Props = FormPrimitive.LegendProps
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
 <FormPrimitive.Legend
   {...$$restProps}
-  class={cn("data-[fs-error]:text-destructive text-sm font-medium leading-none", className)}
+  class={cn("data-[fs-error]:text-destructive text-sm font-medium leading-none", class名称)}
   let:legendAttrs
 >
   <slot {legendAttrs} />

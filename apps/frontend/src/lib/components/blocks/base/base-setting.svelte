@@ -18,7 +18,7 @@
   import { LL } from "@undb/i18n/client"
 
   export let base: Omit<IBaseDTO, "spaceId">
-  let deleteConfirm = ""
+  let delete确认 = ""
 
   const updateBaseMutation = createMutation({
     mutationKey: ["base", base.id, "updateBase"],
@@ -45,7 +45,7 @@
       validators: zodClient(updateBaseCommand),
       resetForm: false,
       invalidateAll: true,
-      onSubmit(input) {
+      on提交(input) {
         validateForm()
       },
       onUpdate(event) {
@@ -75,16 +75,16 @@
 
 <section class="space-y-6">
   <form class="max-w-4xl space-y-4" method="POST" use:enhance>
-    <legend class="mb-4 text-lg font-medium">{$LL.base.baseSettings()}</legend>
+    <legend class="mb-4 text-lg font-medium">{$LL.base.base设置()}</legend>
     <Form.Field {form} name="name" class="rounded-lg border p-4">
       <Form.Control let:attrs>
         <div class="space-y-0.5">
           <Form.Label>{$LL.common.name()}</Form.Label>
-          <Form.Description>{$LL.base.nameDescription()}</Form.Description>
+          <Form.描述>{$LL.base.name描述()}</Form.描述>
         </div>
         <Input {...attrs} bind:value={$formData.name} />
       </Form.Control>
-      <Form.Description />
+      <Form.描述 />
       <Form.FieldErrors />
     </Form.Field>
 
@@ -108,24 +108,24 @@
       </AlertDialog.Trigger>
       <AlertDialog.Content>
         <AlertDialog.Header>
-          <AlertDialog.Title>{$LL.base.deleteBaseConfirm()}</AlertDialog.Title>
-          <AlertDialog.Description>
+          <AlertDialog.Title>{$LL.base.deleteBase确认()}</AlertDialog.Title>
+          <AlertDialog.描述>
             You are about to delete base <span class="text-red-500">{base.name}</span>. <br /> This action cannot be undone.
             This will permanently delete your database state and remove your data from our servers.
-          </AlertDialog.Description>
+          </AlertDialog.描述>
         </AlertDialog.Header>
 
         <p>Please type <span class="text-red-500">DELETE</span> to confirm.</p>
-        <Input bind:value={deleteConfirm} placeholder="DELETE" />
+        <Input bind:value={delete确认} placeholder="DELETE" />
 
         <AlertDialog.Footer>
-          <AlertDialog.Cancel>{$LL.common.cancel()}</AlertDialog.Cancel>
+          <AlertDialog.取消>{$LL.common.cancel()}</AlertDialog.取消>
           <AlertDialog.Action asChild>
             <Button
               variant="destructive"
               class="gap-2"
               disabled={//
-              $deleteBaseMutation.isPending || deleteConfirm !== "DELETE" || !$hasPermission("space:delete")}
+              $deleteBaseMutation.isPending || delete确认 !== "DELETE" || !$hasPermission("space:delete")}
               on:click={async () => {
                 await $deleteBaseMutation.mutateAsync({ id: base.id })
               }}

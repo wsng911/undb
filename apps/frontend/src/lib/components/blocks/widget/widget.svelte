@@ -36,13 +36,13 @@
 
   let editing = false
   let open = false
-  let confirmDelete = false
+  let confirm删除 = false
 
   const deleteViewWidgetMutation = createMutation({
     mutationFn: trpc.table.view.widget.delete.mutate,
     enabled: !shareId,
     onSuccess: async () => {
-      confirmDelete = false
+      confirm删除 = false
       if (table) {
         await invalidate(`undb:table:${tableId}`)
       }
@@ -56,7 +56,7 @@
     mutationFn: trpc.dashboard.widget.delete.mutate,
     enabled: !shareId,
     onSuccess: async () => {
-      confirmDelete = false
+      confirm删除 = false
       if ($isDashboard) {
         await invalidate(`undb:dashboard:${$dashboard.id.value}`)
       }
@@ -184,13 +184,13 @@
                 }}
               >
                 <PencilIcon class="mr-2 size-3" />
-                {$LL.widget.editName()}
+                {$LL.widget.edit名称()}
               </DropdownMenu.Item>
               <DropdownMenu.Item class="text-xs" on:click={() => (confirmDuplicate = true)}>
                 <CopyIcon class="mr-2 size-3" />
                 {$LL.widget.duplicate({ name: widget.name })}
               </DropdownMenu.Item>
-              <DropdownMenu.Item class="text-xs" on:click={() => (confirmDelete = true)}>
+              <DropdownMenu.Item class="text-xs" on:click={() => (confirm删除 = true)}>
                 <TrashIcon class="mr-2 size-3" />
                 {$LL.widget.delete({ name: widget.name })}
               </DropdownMenu.Item>
@@ -215,16 +215,16 @@
   {/if}
 </div>
 
-<AlertDialog.Root bind:open={confirmDelete}>
+<AlertDialog.Root bind:open={confirm删除}>
   <AlertDialog.Content>
     <AlertDialog.Header>
-      <AlertDialog.Title>{$LL.widget.deleteConfirm.title({ name: widget.name })}</AlertDialog.Title>
-      <AlertDialog.Description>
-        {$LL.widget.deleteConfirm.description()}
-      </AlertDialog.Description>
+      <AlertDialog.Title>{$LL.widget.delete确认.title({ name: widget.name })}</AlertDialog.Title>
+      <AlertDialog.描述>
+        {$LL.widget.delete确认.description()}
+      </AlertDialog.描述>
     </AlertDialog.Header>
     <AlertDialog.Footer>
-      <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+      <AlertDialog.取消>取消</AlertDialog.取消>
       <AlertDialog.Action asChild let:builder>
         <Button
           builders={[builder]}
@@ -237,7 +237,7 @@
             }
           }}
         >
-          Delete
+          删除
         </Button>
       </AlertDialog.Action>
     </AlertDialog.Footer>
@@ -250,7 +250,7 @@
       <AlertDialog.Title>{$LL.widget.duplicate({ name: widget.name })}</AlertDialog.Title>
     </AlertDialog.Header>
     <AlertDialog.Footer>
-      <AlertDialog.Cancel>{$LL.common.cancel()}</AlertDialog.Cancel>
+      <AlertDialog.取消>{$LL.common.cancel()}</AlertDialog.取消>
       <AlertDialog.Action asChild>
         <Button
           on:click={() => {

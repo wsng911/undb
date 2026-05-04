@@ -1,9 +1,9 @@
 <script lang="ts">
   import * as Resizable from "$lib/components/ui/resizable"
   import { type PaneAPI } from "paneforge"
-  import TablesNav from "$lib/components/blocks/tables-nav/tables-nav.svelte"
+  import 数据表Nav from "$lib/components/blocks/tables-nav/tables-nav.svelte"
   import type { LayoutData } from "./$types"
-  import CreateTableSheet from "$lib/components/blocks/create-table/create-table-sheet.svelte"
+  import 创建TableSheet from "$lib/components/blocks/create-table/create-table-sheet.svelte"
   import { goto } from "$app/navigation"
   import { page } from "$app/stores"
   import { shortcut, type ShortcutEventDetail } from "@svelte-put/shortcut"
@@ -13,7 +13,7 @@
   import NavTools from "$lib/components/blocks/nav/nav-tools.svelte"
   import { onMount } from "svelte"
   import type { ComponentType } from "svelte"
-  import ImportTableDialog from "$lib/components/blocks/import-table/import-table-dialog.svelte"
+  import 导入TableDialog from "$lib/components/blocks/import-table/import-table-dialog.svelte"
   import MemberMenu from "$lib/components/blocks/member/member-menu.svelte"
   import { derived, get } from "svelte/store"
   import { lastViewedTable, preferences } from "$lib/store/persisted.store"
@@ -43,13 +43,13 @@
   let tables = derived(indexDataStore, ($indexDataStore) => $indexDataStore.data?.tables?.filter(Boolean) ?? [])
   let dashboards = derived(indexDataStore, ($indexDataStore) => $indexDataStore.data?.dashboards?.filter(Boolean) ?? [])
   let bases = derived(indexDataStore, ($indexDataStore) => $indexDataStore.data?.bases?.filter(Boolean) ?? [])
-  let baseNames = derived(bases, ($bases) => $bases.map((base) => base?.name).filter(Boolean) as string[])
-  let baseTables = derived([tables, page, baseId], ([$tables, $page, $baseId]) =>
+  let base名称s = derived(bases, ($bases) => $bases.map((base) => base?.name).filter(Boolean) as string[])
+  let base数据表 = derived([tables, page, baseId], ([$tables, $page, $baseId]) =>
     $tables.filter((table) => table?.baseId === $page.params.baseId || table?.baseId === $baseId),
   )
-  let baseTableNames = derived(
-    baseTables,
-    ($baseTables) => $baseTables.map((table) => table?.name).filter(Boolean) as string[],
+  let baseTable名称s = derived(
+    base数据表,
+    ($base数据表) => $base数据表.map((table) => table?.name).filter(Boolean) as string[],
   )
 
   $: isLoading = $indexDataStore.fetching
@@ -88,13 +88,13 @@
     // goto("/", { replaceState: true })
   }
 
-  let CreateBaseDialog: ComponentType
+  let 创建BaseDialog: ComponentType
   onMount(async () => {
-    CreateBaseDialog = (await import("$lib/components/blocks/create-base/create-base-dialog.svelte")).default
+    创建BaseDialog = (await import("$lib/components/blocks/create-base/create-base-dialog.svelte")).default
   })
 </script>
 
-<Resizable.PaneGroup direction="horizontal">
+<Resizable.Pane分组 direction="horizontal">
   <Resizable.Pane
     bind:pane={panelLeft}
     onResize={(size) => ($preferences.panelLeftWidth = size)}
@@ -111,7 +111,7 @@
         <NavTools space={$space} me={data.me.user} />
       </div>
       <div class="w-full flex-1 overflow-y-auto">
-        <TablesNav tables={$tables} bases={$bases} dashboards={$dashboards} {isLoading} />
+        <数据表Nav tables={$tables} bases={$bases} dashboards={$dashboards} {isLoading} />
       </div>
 
       <div class="border-t px-4 py-2">
@@ -123,20 +123,20 @@
   <Resizable.Pane class="grid h-screen" defaultSize={100 - $preferences.panelLeftWidth}>
     <slot />
   </Resizable.Pane>
-</Resizable.PaneGroup>
+</Resizable.Pane分组>
 
-<CreateTableSheet tableNames={$baseTableNames} />
-<ImportTableDialog tableNames={$baseTableNames} />
-{#if CreateBaseDialog}
-  <CreateBaseDialog baseNames={$baseNames} />
+<创建TableSheet table名称s={$baseTable名称s} />
+<导入TableDialog table名称s={$baseTable名称s} />
+{#if 创建BaseDialog}
+  <创建BaseDialog base名称s={$base名称s} />
 {/if}
 
 {#await import("$lib/components/blocks/template/template-list-sheet.svelte") then { default: TemplateListSheet }}
   <TemplateListSheet />
 {/await}
 
-{#await import("$lib/components/blocks/dashboard/create-dashboard-dialog.svelte") then { default: CreateDashboardDialog }}
-  <CreateDashboardDialog dashboardNames={[]} />
+{#await import("$lib/components/blocks/dashboard/create-dashboard-dialog.svelte") then { default: 创建DashboardDialog }}
+  <创建DashboardDialog dashboard名称s={[]} />
 {/await}
 
 <Command tables={$tables} />

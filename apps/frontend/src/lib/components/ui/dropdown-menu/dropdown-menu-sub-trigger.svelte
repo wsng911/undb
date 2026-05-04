@@ -8,16 +8,16 @@
   }
   type $$Events = DropdownMenuPrimitive.SubTriggerEvents
 
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let inset: $$Props["inset"] = undefined
-  export { className as class }
+  export { class名称 as class }
 </script>
 
 <DropdownMenuPrimitive.SubTrigger
   class={cn(
     "data-[highlighted]:bg-accent data-[state=open]:bg-accent data-[highlighted]:text-accent-foreground data-[state=open]:text-accent-foreground flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none",
     inset && "pl-8",
-    className,
+    class名称,
   )}
   {...$$restProps}
   on:click

@@ -14,12 +14,12 @@
   export let form: SuperForm<T>
   export let name: U
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
 <FormPrimitive.Field {form} {name} let:constraints let:errors let:tainted let:value>
-  <div class={cn("space-y-2", className)}>
+  <div class={cn("space-y-2", class名称)}>
     <slot {constraints} {errors} {tainted} {value} />
   </div>
 </FormPrimitive.Field>

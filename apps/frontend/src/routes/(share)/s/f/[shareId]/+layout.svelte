@@ -7,10 +7,10 @@
   import Logo from "$lib/images/logo.svg"
 
   export let data: LayoutData
-  $: tableStore = data.getFormShareData
+  $: tableStore = data.getForm分享Data
 
   $: fetching = $tableStore.fetching
-  $: tableDTO = $tableStore.data?.tableByShare
+  $: tableDTO = $tableStore.data?.tableBy分享
   $: share = $tableStore.data?.share
 
   const table = writable<TableDo>()

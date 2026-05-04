@@ -5,18 +5,18 @@
   import * as Popover from "$lib/components/ui/popover"
   import { getTable } from "$lib/store/table.store"
   import { FieldIdVo } from "@undb/table"
-  import { ListIcon, GripVerticalIcon, SearchIcon, ChevronDownIcon } from "lucide-svelte"
+  import { ListIcon, GripVerticalIcon, 搜索Icon, ChevronDownIcon } from "lucide-svelte"
   import { createMutation, useQueryClient } from "@tanstack/svelte-query"
   import { tick } from "svelte"
   import { invalidate } from "$app/navigation"
-  import { SortableList } from "@jhubbardsf/svelte-sortablejs"
+  import { 排序ableList } from "@jhubbardsf/svelte-sortablejs"
   import { isNumber } from "radash"
   import { Input } from "$lib/components/ui/input"
   import { writable, type Readable } from "svelte/store"
   import ScrollArea from "$lib/components/ui/scroll-area/scroll-area.svelte"
   import FieldMenu from "../field/field-menu.svelte"
   import { hasPermission } from "$lib/store/space-member.store"
-  import CreateFieldButton from "../create-field/create-field-button.svelte"
+  import 创建FieldButton from "../create-field/create-field-button.svelte"
   import { LL } from "@undb/i18n/client"
   import { EyeIcon, EyeOffIcon } from "lucide-svelte"
   import { getDataService } from "$lib/store/data-service.store"
@@ -25,11 +25,11 @@
   export let viewId: Readable<string | undefined>
 
   const table = getTable()
-  $: fields = $table.getOrderedFields(undefined, $viewId)
-  $: viewFieldsVo = $table.getViewFields($viewId)
-  $: viewFields = viewFieldsVo.props.filter((viewField) => fields.some((field) => field.id.value === viewField.fieldId))
-  $: hiddenCount = viewFieldsVo.getHiddenFieldsCount()
-  $: visibleCount = viewFieldsVo.getVisibleFieldsCount()
+  $: fields = $table.getOrdered字段(undefined, $viewId)
+  $: view字段Vo = $table.getView字段($viewId)
+  $: view字段 = view字段Vo.props.filter((viewField) => fields.some((field) => field.id.value === viewField.fieldId))
+  $: hiddenCount = view字段Vo.getHidden字段Count()
+  $: visibleCount = view字段Vo.getVisible字段Count()
 
   let open = false
   let fieldOpen: Record<string, boolean> = {}
@@ -37,7 +37,7 @@
 
   const q = writable("")
 
-  $: filteredViewFields = viewFields.filter((viewField) => {
+  $: filteredView字段 = view字段.filter((viewField) => {
     const field = $table.schema.getFieldById(new FieldIdVo(viewField.fieldId)).into(undefined)
     return field && field.name.value.toLowerCase().includes($q.toLowerCase())
   })
@@ -45,34 +45,34 @@
   const dataService = getDataService()
 
   const client = useQueryClient()
-  const setViewFieldsMutation = createMutation({
-    mutationFn: dataService.table.view.setFields,
-    mutationKey: ["table", $table.id.value, "setFields"],
+  const setView字段Mutation = createMutation({
+    mutationFn: dataService.table.view.set字段,
+    mutationKey: ["table", $table.id.value, "set字段"],
     async onSuccess(data, variables, context) {
       await invalidate(`undb:table:${$table.id.value}`)
       await client.invalidateQueries({ queryKey: ["records", $table.id.value] })
     },
   })
 
-  const setViewFields = async () => {
+  const setView字段 = async () => {
     if (readonly) return
 
     await tick()
-    $setViewFieldsMutation.mutate({
+    $setView字段Mutation.mutate({
       tableId: $table.id.value,
       viewId: $viewId,
-      fields: [...viewFields],
+      fields: [...view字段],
     })
   }
 
-  function swapFields(oldIndex: number, newIndex: number) {
+  function swap字段(oldIndex: number, newIndex: number) {
     if (readonly) return
-    const fields = [...viewFields]
+    const fields = [...view字段]
     const [removed] = fields.splice(oldIndex, 1)
     fields.splice(newIndex, 0, removed)
-    viewFields = [...fields]
+    view字段 = [...fields]
 
-    setViewFields()
+    setView字段()
   }
 
   $: viewOption = $table.getViewOption($viewId)
@@ -89,7 +89,7 @@
   const setViewOption = async (value: boolean) => {
     if (readonly) return
 
-    viewOption.showSystemFields = value
+    viewOption.showSystem字段 = value
     await tick()
     $setViewOptionMutation.mutate({
       tableId: $table.id.value,
@@ -113,42 +113,42 @@
   <Popover.Content class="p-2">
     <div class="-mx-2 flex items-center gap-0 border-b pb-2">
       <div class="flex h-full w-9 items-center justify-center">
-        <SearchIcon class="text-muted-foreground h-4 w-4" />
+        <搜索Icon class="text-muted-foreground h-4 w-4" />
       </div>
       <Input
         autofocus
         class="h-full flex-1 rounded-none border-0 border-none pl-0 text-sm shadow-none focus-visible:ring-0"
-        placeholder={$LL.table.field.searchTableFields({ table: $table.name.value })}
+        placeholder={$LL.table.field.searchTable字段({ table: $table.name.value })}
         bind:value={$q}
       />
     </div>
     <div>
       <ScrollArea class="-mx-2 h-[400px]">
-        <SortableList
+        <排序ableList
           class="h-full p-2"
           animation={200}
           handle=".handler"
           disabled={readonly}
           onEnd={(event) => {
             if (isNumber(event.oldIndex) && isNumber(event.newIndex)) {
-              swapFields(event.oldIndex, event.newIndex)
+              swap字段(event.oldIndex, event.newIndex)
             }
           }}
         >
-          {#each filteredViewFields as viewField (viewField.fieldId)}
+          {#each filteredView字段 as viewField (viewField.fieldId)}
             {@const field = $table.schema.getFieldById(new FieldIdVo(viewField.fieldId)).into(undefined)}
             {#if field}
               <div class="hover:bg-muted flex items-center justify-between rounded-sm p-1.5 transition-colors">
                 <div class="flex items-center gap-2">
                   <Switch
                     size="sm"
-                    disabled={(visibleCount === 1 && viewFields.length === 1) ||
+                    disabled={(visibleCount === 1 && view字段.length === 1) ||
                       !$hasPermission("table:update") ||
                       readonly}
                     checked={!viewField.hidden}
                     onCheckedChange={(checked) => {
                       viewField.hidden = !checked
-                      setViewFields()
+                      setView字段()
                     }}
                   />
                   <div class="flex items-center gap-2 text-sm text-gray-600">
@@ -183,12 +183,12 @@
               </div>
             {/if}
           {/each}
-        </SortableList>
+        </排序ableList>
       </ScrollArea>
 
       {#if $hasPermission("table:update")}
         <div class="-mx-2 space-y-2 border-t bg-gray-50 px-2 pt-2 shadow-inner">
-          <CreateFieldButton class="w-full" />
+          <创建FieldButton class="w-full" />
           <div class="flex w-full items-center gap-2">
             {#if hiddenCount > 0}
               <Button
@@ -196,12 +196,12 @@
                 class="flex-1 gap-2 truncate shadow-sm"
                 size="sm"
                 on:click={() => {
-                  viewFields = viewFieldsVo.showAllFields($table).toJSON()
-                  setViewFields()
+                  view字段 = view字段Vo.showAll字段($table).toJSON()
+                  setView字段()
                 }}
               >
                 <EyeIcon class="h-3 w-3" />
-                {$LL.table.view.field.showAllFields()}
+                {$LL.table.view.field.showAll字段()}
               </Button>
             {:else}
               <Button
@@ -209,12 +209,12 @@
                 class="flex-1 gap-2 truncate shadow-sm"
                 size="sm"
                 on:click={() => {
-                  viewFields = viewFieldsVo.hideAllFields($table).toJSON()
-                  setViewFields()
+                  view字段 = view字段Vo.hideAll字段($table).toJSON()
+                  setView字段()
                 }}
               >
                 <EyeOffIcon class="h-3 w-3" />
-                {$LL.table.view.field.hideAllFields()}
+                {$LL.table.view.field.hideAll字段()}
               </Button>
             {/if}
 
@@ -223,18 +223,18 @@
               class="flex-1 gap-2 truncate shadow-sm"
               size="sm"
               on:click={() => {
-                viewOption.showSystemFields = !viewOption.showSystemFields
-                setViewOption(viewOption.showSystemFields)
+                viewOption.showSystem字段 = !viewOption.showSystem字段
+                setViewOption(viewOption.showSystem字段)
               }}
             >
-              {#if viewOption.showSystemFields}
+              {#if viewOption.showSystem字段}
                 <EyeOffIcon class="h-3 w-3" />
               {:else}
                 <EyeIcon class="h-3 w-3" />
               {/if}
-              {viewOption.showSystemFields
-                ? $LL.table.view.field.hideSystemFields()
-                : $LL.table.view.field.showSystemFields()}
+              {viewOption.showSystem字段
+                ? $LL.table.view.field.hideSystem字段()
+                : $LL.table.view.field.showSystem字段()}
             </Button>
           </div>
         </div>

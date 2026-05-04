@@ -6,7 +6,7 @@ export const ssr = false
 export const load: LayoutLoad = async (event) => {
   // const redirectURL = encodeURIComponent(event.url.pathname)
 
-  // const search = new URLSearchParams({ redirect: redirectURL })
+  // const search = new URL搜索Params({ redirect: redirectURL })
 
   const me = await event.fetch("/api/me")
   if (me.redirected) {

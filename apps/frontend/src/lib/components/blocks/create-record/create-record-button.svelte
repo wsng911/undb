@@ -8,7 +8,7 @@
   import { CREATE_RECORD_MODAL, toggleModal } from "$lib/store/modal.store"
   import { hasPermission } from "$lib/store/space-member.store"
   import * as Dialog from "$lib/components/ui/dialog"
-  import CreateForm from "../forms/create-form.svelte"
+  import 创建Form from "../forms/create-form.svelte"
   import { LL } from "@undb/i18n/client"
 
   const table = getTable()
@@ -45,7 +45,7 @@
         </Button>
       </DropdownMenu.Trigger>
       <DropdownMenu.Content class="w-[200px]">
-        <DropdownMenu.Group>
+        <DropdownMenu.分组>
           <DropdownMenu.Label class="flex items-center gap-2 text-xs">
             <FormInputIcon class="text-muted-foreground h-4 w-4" />
             {$LL.table.record.createByForm()}
@@ -66,7 +66,7 @@
             <CirclePlusIcon class="mr-2 h-4 w-4" />
             {$LL.table.form.create()}
           </DropdownMenu.Item>
-        </DropdownMenu.Group>
+        </DropdownMenu.分组>
       </DropdownMenu.Content>
     </DropdownMenu.Root>
   </div>
@@ -78,6 +78,6 @@
       <Dialog.Title>{$LL.table.form.create()}</Dialog.Title>
     </Dialog.Header>
 
-    <CreateForm onSuccess={() => (createForm = false)} />
+    <创建Form onSuccess={() => (createForm = false)} />
   </Dialog.Content>
 </Dialog.Root>

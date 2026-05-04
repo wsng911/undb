@@ -2,7 +2,7 @@
   import { Input } from "$lib/components/ui/input"
   import { queryParam } from "sveltekit-search-params"
   import { debounce } from "radash"
-  import { SearchIcon } from "lucide-svelte"
+  import { 搜索Icon } from "lucide-svelte"
 
   const q = queryParam("q")
   const setQ = (event: Event) => {
@@ -14,6 +14,6 @@
 </script>
 
 <div class="flex items-center gap-2">
-  <SearchIcon class="text-muted-foreground h-4 w-4" />
+  <搜索Icon class="text-muted-foreground h-4 w-4" />
   <Input value={$q} on:input={onInput} />
 </div>

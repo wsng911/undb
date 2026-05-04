@@ -10,7 +10,7 @@
   <Card.Root class="w-[450px]">
     <Card.Header>
       <Card.Title>Select gallery field</Card.Title>
-      <Card.Description>Select a attachment type field to display images.</Card.Description>
+      <Card.描述>Select a attachment type field to display images.</Card.描述>
     </Card.Header>
     <Card.Content class="space-y-4">
       <GalleryViewFieldForm {view} />

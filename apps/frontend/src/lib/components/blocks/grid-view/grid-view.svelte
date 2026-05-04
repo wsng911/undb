@@ -1,7 +1,7 @@
 <script lang="ts">
   import { derived, type Readable, type Writable } from "svelte/store"
-  import { createRecordsStore, setRecordsStore } from "$lib/store/records.store"
-  import { Records, type IRecordsDTO, type IViewFilterGroup } from "@undb/table"
+  import { create记录Store, set记录Store } from "$lib/store/records.store"
+  import { 记录, type I记录DTO, type IViewFilter分组 } from "@undb/table"
   import { createQuery } from "@tanstack/svelte-query"
   import { trpc } from "$lib/trpc/client"
   import { getTable } from "$lib/store/table.store"
@@ -19,21 +19,21 @@
   export let shareId: string | undefined = undefined
 
   const q = queryParam("q")
-  export let filter: IViewFilterGroup | undefined = undefined
+  export let filter: IViewFilter分组 | undefined = undefined
 
   const perPage = derived(preferences, ($preferences) => $preferences.gridViewPerPage ?? 50)
   const currentPage = queryParam("page", ssp.number())
 
   const dataService = getDataService()
 
-  const getRecords = createQuery(
+  const get记录 = createQuery(
     derived([t, viewId, perPage, currentPage, q], ([$table, $viewId, $perPage, $currentPage, $q]) => {
       const view = $table.views.getViewById($viewId)
       return {
         queryKey: ["records", $table?.id.value, $viewId, $q, $currentPage, $perPage],
         enabled: view?.type === "grid",
         queryFn: async () => {
-          return dataService.records.getRecords({
+          return dataService.records.get记录({
             tableId: $table?.id.value,
             viewId: $viewId,
             q: $q ?? undefined,
@@ -46,13 +46,13 @@
   )
 
   // TODO: record type
-  $: records = (($getRecords.data as any)?.records as IRecordsDTO) ?? []
+  $: records = (($get记录.data as any)?.records as I记录DTO) ?? []
 
-  const store = createRecordsStore()
-  setRecordsStore(store)
+  const store = create记录Store()
+  set记录Store(store)
 
-  $: if ($getRecords.isSuccess) {
-    store.setRecords(Records.fromJSON($t, records), $getRecords.dataUpdatedAt)
+  $: if ($get记录.isSuccess) {
+    store.set记录(记录.fromJSON($t, records), $get记录.dataUpdatedAt)
   }
 
   const getAggregates = createQuery(
@@ -86,6 +86,6 @@
   {currentPage}
   {r}
   {shareId}
-  isLoading={$getRecords.isLoading}
-  total={$getRecords.data?.total ?? 0}
+  isLoading={$get记录.isLoading}
+  total={$get记录.data?.total ?? 0}
 />

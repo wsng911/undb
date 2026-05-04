@@ -1,24 +1,24 @@
 <script lang="ts">
-  import { getConditionGroupCount, mergeConditionGroups, type DateField, type DateRangeField } from "@undb/table"
-  import { createInfiniteQuery, type CreateInfiniteQueryOptions } from "@tanstack/svelte-query"
-  import CalendarViewMonthRecordsFilterPicker from "./calendar-view-month-records-filter-picker.svelte"
+  import { getCondition分组Count, mergeCondition分组s, type DateField, type DateRangeField } from "@undb/table"
+  import { createInfiniteQuery, type 创建InfiniteQueryOptions } from "@tanstack/svelte-query"
+  import CalendarViewMonth记录FilterPicker from "./calendar-view-month-records-filter-picker.svelte"
   import { derived, type Writable } from "svelte/store"
   import { getTable } from "$lib/store/table.store"
   import { type Readable } from "svelte/store"
   import { trpc } from "$lib/trpc/client"
   import { calendarStore } from "$lib/store/calendar.store"
-  import { type IRecordsDTO, type IViewFilterGroup, Records } from "@undb/table"
+  import { type I记录DTO, type IViewFilter分组, 记录 } from "@undb/table"
   import { format } from "date-fns"
   import { match } from "ts-pattern"
   import { Input } from "$lib/components/ui/input"
-  import { SearchIcon } from "lucide-svelte"
+  import { 搜索Icon } from "lucide-svelte"
   import { writable } from "svelte/store"
   import CalendarViewMonthRecord from "./calendar-view-month-record.svelte"
   import { createVirtualizer } from "@tanstack/svelte-virtual"
   import { inview } from "svelte-inview"
   import { LoaderCircleIcon } from "lucide-svelte"
   import { CalendarView } from "@undb/table"
-  import { type MaybeConditionGroup, type IViewFilterOptionSchema } from "@undb/table"
+  import { type MaybeCondition分组, type IViewFilterOptionSchema } from "@undb/table"
   import { LL } from "@undb/i18n/client"
   import { getDataService } from "$lib/store/data-service.store"
 
@@ -43,17 +43,17 @@
 
   const search = writable("")
 
-  const value = writable<MaybeConditionGroup<IViewFilterOptionSchema> | undefined>()
-  let validValue: Writable<IViewFilterGroup | undefined> = writable(undefined)
+  const value = writable<MaybeCondition分组<IViewFilterOptionSchema> | undefined>()
+  let validValue: Writable<IViewFilter分组 | undefined> = writable(undefined)
 
-  const getRecords = createInfiniteQuery(
+  const get记录 = createInfiniteQuery(
     derived(
       [t, viewId, calendarStore, startTimestamp, endTimestamp, search, validValue, scope],
       ([$table, $viewId, $calendarStore, $startTimestamp, $endTimestamp, $search, $filter, $scope]) => {
         const date = $calendarStore.selectedDate
 
         const filters = match($scope)
-          .returnType<IViewFilterGroup | undefined>()
+          .returnType<IViewFilter分组 | undefined>()
           .with("selectedDate", () => {
             if (!date) return undefined
             const value = format(date, "yyyy-MM-dd")
@@ -90,7 +90,7 @@
           })
           .otherwise(() => undefined)
 
-        const merged = filters && $filter ? mergeConditionGroups(filters, $filter) : (filters ?? $filter)
+        const merged = filters && $filter ? mergeCondition分组s(filters, $filter) : (filters ?? $filter)
 
         const dateString = match($scope)
           .returnType<string | undefined>()
@@ -115,7 +115,7 @@
                 },
               })
             }
-            return dataService.records.getRecords({
+            return dataService.records.get记录({
               tableId: $table?.id.value,
               viewId: $viewId,
               filters: merged,
@@ -135,13 +135,13 @@
             }
             return pages.length + 1
           },
-        } as CreateInfiniteQueryOptions
+        } as 创建InfiniteQueryOptions
       },
     ),
   )
 
-  $: rs = ($getRecords.data?.pages.flatMap((page) => page.records) ?? []) as IRecordsDTO
-  $: records = Records.fromJSON($t, rs)
+  $: rs = ($get记录.data?.pages.flatMap((page) => page.records) ?? []) as I记录DTO
+  $: records = 记录.fromJSON($t, rs)
 
   let virtualListEl: HTMLDivElement
   let virtualItemEls: HTMLDivElement[] = []
@@ -164,9 +164,9 @@
   }
 
   let open = false
-  let count = derived(validValue, ($validValue) => ($validValue ? getConditionGroupCount($validValue) : 0))
+  let count = derived(validValue, ($validValue) => ($validValue ? getCondition分组Count($validValue) : 0))
 
-  function handleSubmit(value?: IViewFilterGroup) {
+  function handle提交(value?: IViewFilter分组) {
     validValue.set(value)
     open = false
   }
@@ -177,7 +177,7 @@
     <span> {$LL.table.record.labels()} </span>
 
     <span class="flex-1">
-      <CalendarViewMonthRecordsFilterPicker bind:view />
+      <CalendarViewMonth记录FilterPicker bind:view />
     </span>
   </div>
 
@@ -192,7 +192,7 @@
           class="w-full justify-start text-left"
         >
           <FilterIcon class="mr-2 h-4 w-4" />
-          Filters
+          筛选
           {#if $count}
             <Badge variant="secondary" class="ml-2 rounded-full">{$count}</Badge>
           {/if}
@@ -200,21 +200,21 @@
       </Popover.Trigger>
       <Popover.Content class="w-[450px] space-y-2 p-0 shadow-2xl">
         {#if $value?.children.length}
-          <div class="text-muted-foreground px-4 py-3 pb-0 text-xs">Filters</div>
+          <div class="text-muted-foreground px-4 py-3 pb-0 text-xs">筛选</div>
         {/if}
-        <FiltersEditor
+        <筛选编辑or
           {readonly}
           bind:value={$value}
           table={$t}
-          on:submit={(e) => handleSubmit(e.detail)}
+          on:submit={(e) => handle提交(e.detail)}
           filter={(field) => getIsFilterableFieldType(field.type)}
-        ></FiltersEditor>
+        ></筛选编辑or>
       </Popover.Content>
     </Popover.Root>
   </div> -->
 
   <div class="flex items-center justify-between gap-2">
-    <SearchIcon class="size-3 text-gray-500" />
+    <搜索Icon class="size-3 text-gray-500" />
     <Input bind:value={$search} class="h-6 flex-1 text-xs" placeholder={$LL.table.record.search()} />
   </div>
 
@@ -243,27 +243,27 @@
         </div>
       </div>
 
-      {#if $getRecords.hasNextPage}
+      {#if $get记录.hasNextPage}
         <div
           use:inview={{
             unobserveOnEnter: false,
             rootMargin: "50px",
           }}
           on:inview_change={({ detail }) => {
-            if (detail.inView && !$getRecords.isFetching) {
-              $getRecords.fetchNextPage()
+            if (detail.inView && !$get记录.isFetching) {
+              $get记录.fetchNextPage()
             }
           }}
           class="h-4"
         >
-          {#if $getRecords.isFetching}
+          {#if $get记录.isFetching}
             <div class="flex justify-center">
               <LoaderCircleIcon class="h-4 w-4 animate-spin" />
             </div>
           {/if}
         </div>
       {/if}
-    {:else if !$getRecords.isPending}
+    {:else if !$get记录.isPending}
       <div class="flex h-full flex-1 items-center justify-center">
         <span class="text-muted-foreground text-sm">{$LL.table.record.empty()}</span>
       </div>

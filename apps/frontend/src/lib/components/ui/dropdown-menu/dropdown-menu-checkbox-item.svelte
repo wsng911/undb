@@ -6,16 +6,16 @@
   type $$Props = DropdownMenuPrimitive.CheckboxItemProps
   type $$Events = DropdownMenuPrimitive.CheckboxItemEvents
 
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let checked: $$Props["checked"] = undefined
-  export { className as class }
+  export { class名称 as class }
 </script>
 
 <DropdownMenuPrimitive.CheckboxItem
   bind:checked
   class={cn(
     "data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-    className,
+    class名称,
   )}
   {...$$restProps}
   on:click

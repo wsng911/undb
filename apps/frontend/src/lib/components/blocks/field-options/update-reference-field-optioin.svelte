@@ -3,11 +3,11 @@
     getIsFilterableFieldType,
     parseValidViewFilter,
     TableFactory,
-    toMaybeConditionGroup,
+    toMaybeCondition分组,
     type IReferenceFieldConstraint,
     type IUpdateReferenceFieldDTO,
     type IViewFilterOptionSchema,
-    type MaybeConditionGroup,
+    type MaybeCondition分组,
   } from "@undb/table"
   import NumberInput from "$lib/components/ui/input/number-input.svelte"
   import { Label } from "$lib/components/ui/label/index.js"
@@ -15,7 +15,7 @@
   import { ExternalLinkIcon } from "lucide-svelte"
   import Checkbox from "$lib/components/ui/checkbox/checkbox.svelte"
   import { Separator } from "$lib/components/ui/separator"
-  import FiltersEditor from "../filters-editor/filters-editor.svelte"
+  import 筛选编辑or from "../filters-editor/filters-editor.svelte"
   import { writable } from "svelte/store"
   import autoAnimate from "@formkit/auto-animate"
   import { onMount } from "svelte"
@@ -53,10 +53,10 @@
   // @ts-ignore
   $: foreignTable = ft ? new TableFactory().fromJSON(ft) : undefined
 
-  const value = writable<MaybeConditionGroup<IViewFilterOptionSchema> | undefined>()
+  const value = writable<MaybeCondition分组<IViewFilterOptionSchema> | undefined>()
   onMount(() => {
     if (option.condition) {
-      value.set(toMaybeConditionGroup(option.condition))
+      value.set(toMaybeCondition分组(option.condition))
     }
   })
   $: if ($value && foreignTable) {
@@ -141,7 +141,7 @@
 
     <div use:autoAnimate>
       {#if allowCondition && foreignTable}
-        <FiltersEditor
+        <筛选编辑or
           {disabled}
           bind:value={$value}
           class="rounded-sm border"

@@ -3,10 +3,10 @@
   import { cn } from "$lib/utils.js"
 
   type $$Props = CommandPrimitive.ListProps
-  let className: string | undefined | null = undefined
-  export { className as class }
+  let class名称: string | undefined | null = undefined
+  export { class名称 as class }
 </script>
 
-<CommandPrimitive.List class={cn("max-h-[300px] overflow-y-auto overflow-x-hidden", className)} {...$$restProps}>
+<CommandPrimitive.List class={cn("max-h-[300px] overflow-y-auto overflow-x-hidden", class名称)} {...$$restProps}>
   <slot />
 </CommandPrimitive.List>

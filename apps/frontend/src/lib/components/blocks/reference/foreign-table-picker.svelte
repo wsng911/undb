@@ -1,6 +1,6 @@
 <script lang="ts">
   import Check from "svelte-radix/Check.svelte"
-  import CaretSort from "svelte-radix/CaretSort.svelte"
+  import Caret排序 from "svelte-radix/Caret排序.svelte"
   import { tick } from "svelte"
   import * as Command from "$lib/components/ui/command/index.js"
   import * as Popover from "$lib/components/ui/popover/index.js"
@@ -28,20 +28,20 @@
     enabled: !!value,
   })
 
-  const getForeignTables = createQuery({
+  const getForeign数据表 = createQuery({
     queryFn: async () => {
-      return dataService.table.getTables({})
+      return dataService.table.get数据表({})
     },
     enabled: !!$table?.baseId,
-    queryKey: ["getForeignTables", $table?.baseId],
+    queryKey: ["getForeign数据表", $table?.baseId],
   })
 
-  $: open && $getForeignTables.refetch()
-  $: foreignTables = $getForeignTables.data?.filter((t) => !!t) ?? []
+  $: open && $getForeign数据表.refetch()
+  $: foreign数据表 = $getForeign数据表.data?.filter((t) => !!t) ?? []
 
   $: foreignTable = $getForeignTable.data
 
-  $: selectedValue = foreignTables.filter((f) => !!f).find((f) => f.id === value)?.name ?? foreignTable?.name ?? ""
+  $: selectedValue = foreign数据表.filter((f) => !!f).find((f) => f.id === value)?.name ?? foreignTable?.name ?? ""
   let fetched = false
   $: if (value && !selectedValue && !fetched) {
     $getForeignTable.refetch()
@@ -77,7 +77,7 @@
         {:else}
           <span class="text-muted-foreground"> {$LL.table.common.select()} </span>
         {/if}
-        <CaretSort class="ml-2 h-4 w-4 shrink-0 opacity-50" />
+        <Caret排序 class="ml-2 h-4 w-4 shrink-0 opacity-50" />
       </Button>
       {#if value}
         <a
@@ -92,14 +92,14 @@
   <Popover.Content class="max-h-[300px] overflow-y-auto p-0" sameWidth>
     <Command.Root
       filter={(value, search) => {
-        const label = foreignTables.filter((f) => !!f).find((t) => t.id === value)?.name ?? ""
+        const label = foreign数据表.filter((f) => !!f).find((t) => t.id === value)?.name ?? ""
         return label.toLowerCase().includes(search.toLowerCase()) ? 1 : 0
       }}
     >
       <Command.Input placeholder={$LL.table.common.search()} class="h-9" />
-      <Command.Empty>{$LL.table.common.noTablesFound()}</Command.Empty>
-      {#if foreignTables?.length}
-        {#each foreignTables as t}
+      <Command.Empty>{$LL.table.common.no数据表Found()}</Command.Empty>
+      {#if foreign数据表?.length}
+        {#each foreign数据表 as t}
           {#if t}
             <Command.Item
               value={t.id}

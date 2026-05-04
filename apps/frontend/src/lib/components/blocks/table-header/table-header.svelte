@@ -28,8 +28,8 @@
   import * as Breadcrumb from "$lib/components/ui/breadcrumb/index.js"
   import { getTable } from "$lib/store/table.store"
   import { tab, isFormTab, formId, developerTab, isAuthTab, isDeveloperTab } from "$lib/store/tab.store"
-  import CreateFormButton from "../forms/create-form-button.svelte"
-  import CreateViewButton from "../view/create-view-button.svelte"
+  import 创建FormButton from "../forms/create-form-button.svelte"
+  import 创建ViewButton from "../view/create-view-button.svelte"
   import { derived } from "svelte/store"
   import { page } from "$app/stores"
   import {
@@ -109,7 +109,7 @@
                     {#if $hasPermission("table:update")}
                       <DropdownMenu.Item class="text-xs" on:click={() => toggleModal(UPDATE_TABLE_MODAL)}>
                         <PencilIcon class="mr-2 size-3" />
-                        {$LL.table.common.updateName()}
+                        {$LL.table.common.update名称()}
                       </DropdownMenu.Item>
                     {/if}
                     {#if $hasPermission("table:create")}
@@ -152,26 +152,26 @@
                     <ChevronsUpDownIcon class="size-3" />
                   </DropdownMenu.Trigger>
                   <DropdownMenu.Content class="w-[200px]">
-                    <DropdownMenu.Group>
+                    <DropdownMenu.分组>
                       <DropdownMenu.Label>{$LL.table.form.label()}</DropdownMenu.Label>
-                      <DropdownMenu.RadioGroup
+                      <DropdownMenu.Radio分组
                         bind:value={currentFormId}
                         onValueChange={(value) => ($formId = value ?? null)}
                       >
                         {#each forms as form}
                           <DropdownMenu.RadioItem value={form.id}>{form.name}</DropdownMenu.RadioItem>
                         {/each}
-                      </DropdownMenu.RadioGroup>
-                    </DropdownMenu.Group>
+                      </DropdownMenu.Radio分组>
+                    </DropdownMenu.分组>
                   </DropdownMenu.Content>
                 </DropdownMenu.Root>
               {/if}
 
               <Tooltip.Root>
                 <Tooltip.Trigger>
-                  <CreateFormButton class="mt-0" size="icon" variant="ghost">
+                  <创建FormButton class="mt-0" size="icon" variant="ghost">
                     <PlusCircleIcon class="size-3" />
-                  </CreateFormButton>
+                  </创建FormButton>
                 </Tooltip.Trigger>
                 <Tooltip.Content>
                   <p>{$LL.table.form.create()}</p>
@@ -203,7 +203,7 @@
                   <DropdownMenu.Content class="w-[200px]">
                     <DropdownMenu.Item class="text-xs" on:click={() => toggleModal(UPDATE_VIEW)}>
                       <PencilIcon class="mr-2 size-3" />
-                      {$LL.table.view.updateName()}
+                      {$LL.table.view.update名称()}
                     </DropdownMenu.Item>
                     <DropdownMenu.Item class="text-xs" on:click={() => toggleModal(DUPLICATE_VIEW)}>
                       <CopyPlusIcon class="mr-2 size-3" />
@@ -247,14 +247,14 @@
                 {/if}
               </DropdownMenu.Root>
 
-              <CreateViewButton
+              <创建ViewButton
                 tableId={$table.id.value}
-                viewNames={$table.views.views.map((v) => v.name.value)}
+                view名称s={$table.views.views.map((v) => v.name.value)}
                 class="text-muted-foreground mt-0 p-0 hover:bg-transparent"
                 variant="ghost"
               >
                 <PlusCircleIcon class="size-4" />
-              </CreateViewButton>
+              </创建ViewButton>
             {/if}
           </Breadcrumb.List>
         </Breadcrumb.Root>

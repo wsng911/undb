@@ -42,4 +42,4 @@ undb
 ./drizzle
 
 minio
-undb.sqlite
+undb.sqlite.github/

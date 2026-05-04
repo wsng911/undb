@@ -1,5 +1,5 @@
 import {
-  AddSubExprContext,
+  添加SubExprContext,
   AndExprContext,
   ArgumentListContext,
   ComparisonExprContext,
@@ -43,7 +43,7 @@ export class FormulaCursorVisitor extends FormulaParserVisitor<void> {
     return null
   }
 
-  public getFunctionName(): string | undefined {
+  public getFunction名称(): string | undefined {
     const functionCall = this.getNearestFunctionNode()
     return functionCall?.IDENTIFIER().getText()
   }
@@ -93,7 +93,7 @@ export class FormulaCursorVisitor extends FormulaParserVisitor<void> {
     this.visitPositionInRange(ctx)
   }
 
-  visitAddSubExpr = (ctx: AddSubExprContext) => {
+  visit添加SubExpr = (ctx: 添加SubExprContext) => {
     this.visitPositionInRange(ctx)
   }
 

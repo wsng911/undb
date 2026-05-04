@@ -1,6 +1,6 @@
 <script lang="ts">
   import * as Sheet from "$lib/components/ui/sheet"
-  import CreateTable from "./create-table.svelte"
+  import 创建Table from "./create-table.svelte"
   import { Button } from "$lib/components/ui/button"
   import ScrollArea from "$lib/components/ui/scroll-area/scroll-area.svelte"
   import { CREATE_TABLE_MODAL, closeModal, isModalOpen } from "$lib/store/modal.store"
@@ -11,7 +11,7 @@
 
   const isCreating = useIsMutating({ mutationKey: ["createTable"] })
 
-  export let tableNames: string[]
+  export let table名称s: string[]
 </script>
 
 <Sheet.Root
@@ -33,7 +33,7 @@
     </Sheet.Header>
 
     <ScrollArea class="flex-1">
-      <CreateTable {tableNames} />
+      <创建Table {table名称s} />
     </ScrollArea>
 
     <Sheet.Footer>

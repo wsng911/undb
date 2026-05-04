@@ -6,7 +6,7 @@ import Content from "./context-menu-content.svelte"
 import Shortcut from "./context-menu-shortcut.svelte"
 import RadioItem from "./context-menu-radio-item.svelte"
 import Separator from "./context-menu-separator.svelte"
-import RadioGroup from "./context-menu-radio-group.svelte"
+import Radio分组 from "./context-menu-radio-group.svelte"
 import SubContent from "./context-menu-sub-content.svelte"
 import SubTrigger from "./context-menu-sub-trigger.svelte"
 import CheckboxItem from "./context-menu-checkbox-item.svelte"
@@ -14,14 +14,14 @@ import CheckboxItem from "./context-menu-checkbox-item.svelte"
 const Sub = ContextMenuPrimitive.Sub
 const Root = ContextMenuPrimitive.Root
 const Trigger = ContextMenuPrimitive.Trigger
-const Group = ContextMenuPrimitive.Group
+const 分组 = ContextMenuPrimitive.分组
 
 export {
   Sub,
   Root,
   Item,
   Label,
-  Group,
+  分组,
   Trigger,
   Content,
   Shortcut,
@@ -29,20 +29,20 @@ export {
   RadioItem,
   SubContent,
   SubTrigger,
-  RadioGroup,
+  Radio分组,
   CheckboxItem,
   //
   Root as ContextMenu,
   Sub as ContextMenuSub,
   Item as ContextMenuItem,
   Label as ContextMenuLabel,
-  Group as ContextMenuGroup,
+  分组 as ContextMenu分组,
   Content as ContextMenuContent,
   Trigger as ContextMenuTrigger,
   Shortcut as ContextMenuShortcut,
   RadioItem as ContextMenuRadioItem,
   Separator as ContextMenuSeparator,
-  RadioGroup as ContextMenuRadioGroup,
+  Radio分组 as ContextMenuRadio分组,
   SubContent as ContextMenuSubContent,
   SubTrigger as ContextMenuSubTrigger,
   CheckboxItem as ContextMenuCheckboxItem,

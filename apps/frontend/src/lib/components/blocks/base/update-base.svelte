@@ -47,13 +47,13 @@
   <form class="space-y-4" method="POST" use:enhance>
     <Form.Field {form} name="name">
       <Form.Control let:attrs>
-        <Form.Label>Name</Form.Label>
+        <Form.Label>名称</Form.Label>
         <Input autofocus {...attrs} bind:value={$formData.name} placeholder="base name" />
       </Form.Control>
-      <Form.Description />
+      <Form.描述 />
       <Form.FieldErrors />
     </Form.Field>
 
-    <Form.FormButton class="w-full">Submit</Form.FormButton>
+    <Form.FormButton class="w-full">提交</Form.FormButton>
   </form>
 </div>

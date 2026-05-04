@@ -5,7 +5,7 @@
   import { trpc } from "$lib/trpc/client"
   import { createMutation } from "@tanstack/svelte-query"
   import { createViewDTO } from "@undb/table"
-  import { getNextName } from "@undb/utils"
+  import { getNext名称 } from "@undb/utils"
   import { PlusCircleIcon } from "lucide-svelte"
   import { toast } from "svelte-sonner"
   import { defaults, superForm } from "sveltekit-superforms"
@@ -22,7 +22,7 @@
   import { CircleHelpIcon } from "lucide-svelte"
   import { LL } from "@undb/i18n/client"
   import { getDataService } from "$lib/store/data-service.store"
-  import { type ICreateViewCommand } from "@undb/commands"
+  import { type I创建ViewCommand } from "@undb/commands"
     import { getIsPlayground } from "$lib/store/playground.svelte"
 
   let open = false
@@ -30,7 +30,7 @@
   const table = getTable()
 
   export let tableId: string
-  export let viewNames: string[]
+  export let view名称s: string[]
 
   const dataService = getDataService()
   const isPlayground = getIsPlayground()
@@ -39,7 +39,7 @@
     mutationFn: dataService.table.view.createView,
     mutationKey: ["table", tableId, "createView"],
     async onSuccess(data) {
-      viewNames = [...viewNames, $formData.name]
+      view名称s = [...view名称s, $formData.name]
       toast.success($LL.table.view.created())
       reset()
       if (isPlayground) {
@@ -61,7 +61,7 @@
   const form = superForm(
     defaults(
       {
-        name: getNextName(viewNames, "View"),
+        name: getNext名称(view名称s, "View"),
         type: "grid",
       },
       zodClient(createViewDTO),
@@ -100,7 +100,7 @@
             <Form.Label>{$LL.common.name()}</Form.Label>
             <Input {...attrs} bind:value={$formData.name} />
           </Form.Control>
-          <Form.Description />
+          <Form.描述 />
           <Form.FieldErrors />
         </Form.Field>
 
@@ -112,19 +112,19 @@
               bind:value={$formData.type}
               onValueChange={(type) => {
                 if (type === "calendar") {
-                  const field = $table?.schema.getCalendarFields().at(0)?.id.value
+                  const field = $table?.schema.getCalendar字段().at(0)?.id.value
                   formData.update((f) => ({ ...f, calendar: { field } }))
                 } else if (type === "gallery") {
-                  const field = $table?.schema.getGalleryFields().at(0)?.id.value
+                  const field = $table?.schema.getGallery字段().at(0)?.id.value
                   formData.update((f) => ({ ...f, gallery: { field } }))
                 } else if (type === "kanban") {
-                  const field = $table?.schema.getKanbanFields().at(0)?.id.value
+                  const field = $table?.schema.getKanban字段().at(0)?.id.value
                   formData.update((f) => ({ ...f, kanban: { field } }))
                 }
               }}
             />
           </Form.Control>
-          <Form.Description />
+          <Form.描述 />
           <Form.FieldErrors />
         </Form.Field>
         {#if $table}
@@ -155,14 +155,14 @@
                   class="w-full"
                   filter={(f) =>
                     $table.schema
-                      .getCalendarFields()
+                      .getCalendar字段()
                       .map((f) => f.id.value)
                       .includes(f.id)}
                 >
                   <div slot="empty">{$LL.table.view.calendar.noDateField()}</div>
                 </FieldPicker>
               </Form.Control>
-              <Form.Description />
+              <Form.描述 />
               <Form.FieldErrors />
             </Form.Field>
           {:else if $formData.type === "gallery" && $formData.gallery}
@@ -192,14 +192,14 @@
                   class="w-full"
                   filter={(f) =>
                     $table.schema
-                      .getGalleryFields()
+                      .getGallery字段()
                       .map((f) => f.id.value)
                       .includes(f.id)}
                 >
                   <div slot="empty">{$LL.table.view.gallery.noAttachmentField()}</div>
                 </FieldPicker>
               </Form.Control>
-              <Form.Description />
+              <Form.描述 />
               <Form.FieldErrors />
             </Form.Field>
           {:else if $formData.type === "kanban" && $formData.kanban}
@@ -229,14 +229,14 @@
                   class="w-full"
                   filter={(f) =>
                     $table.schema
-                      .getKanbanFields()
+                      .getKanban字段()
                       .map((f) => f.id.value)
                       .includes(f.id)}
                 >
                   <div slot="empty">{$LL.table.view.kanban.noSelectField()}</div>
                 </FieldPicker>
               </Form.Control>
-              <Form.Description />
+              <Form.描述 />
               <Form.FieldErrors />
             </Form.Field>
           {/if}

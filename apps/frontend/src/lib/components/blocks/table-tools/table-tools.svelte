@@ -1,12 +1,12 @@
 <script lang="ts">
-  import CreateRecordButton from "../create-record/create-record-button.svelte"
-  import ViewFilterEditor from "../view-filter-editor/view-filter-editor.svelte"
-  import ViewColorEditor from "../view-color-editor/view-color-editor.svelte"
-  import ViewSort from "../view-sort/view-sort.svelte"
-  import RecordsSearch from "../search/records-search.svelte"
-  import ViewFields from "../view-fields/view-fields.svelte"
-  import ShareViewButton from "../share/share-view-button.svelte"
-  import BulkUpdateRecordsButton from "../bulk-update-records/bulk-update-records-button.svelte"
+  import 创建RecordButton from "../create-record/create-record-button.svelte"
+  import ViewFilter编辑or from "../view-filter-editor/view-filter-editor.svelte"
+  import ViewColor编辑or from "../view-color-editor/view-color-editor.svelte"
+  import View排序 from "../view-sort/view-sort.svelte"
+  import 记录搜索 from "../search/records-search.svelte"
+  import View字段 from "../view-fields/view-fields.svelte"
+  import 分享ViewButton from "../share/share-view-button.svelte"
+  import BulkUpdate记录Button from "../bulk-update-records/bulk-update-records-button.svelte"
   import ViewWidgetButton from "../view-widget/view-widget-button.svelte"
   import type { Readable, Writable } from "svelte/store"
   import { getIsPlayground } from "$lib/store/playground.svelte"
@@ -22,23 +22,23 @@
 <div class="flex items-center justify-between gap-2 border-b px-4 py-2">
   <div class="flex items-center gap-2">
     {#if !readonly}
-      <CreateRecordButton />
+      <创建RecordButton />
     {/if}
-    <ViewFilterEditor {readonly} {viewId} {shareId} />
-    <ViewColorEditor {readonly} {viewId} />
-    <ViewSort {readonly} {viewId} />
-    <ViewFields {readonly} {viewId} />
+    <ViewFilter编辑or {readonly} {viewId} {shareId} />
+    <ViewColor编辑or {readonly} {viewId} />
+    <View排序 {readonly} {viewId} />
+    <View字段 {readonly} {viewId} />
     <slot></slot>
   </div>
 
   <div class="flex items-center gap-2">
     {#if !readonly}
-      <BulkUpdateRecordsButton {r} {viewId} />
+      <BulkUpdate记录Button {r} {viewId} />
       {#if !isPlayground}
-        <ShareViewButton />
+        <分享ViewButton />
       {/if}
     {/if}
-    <RecordsSearch />
+    <记录搜索 />
     <ViewWidgetButton {readonly} />
   </div>
 </div>

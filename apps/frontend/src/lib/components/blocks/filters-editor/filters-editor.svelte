@@ -2,14 +2,14 @@
   import {
     TableDo,
     isMaybeFieldCondition,
-    isMaybeGroup,
+    isMaybe分组,
     type MaybeFieldCondition,
-    type MaybeConditionGroup,
+    type MaybeCondition分组,
     FieldIdVo,
     type Conjunction,
     type FieldType,
     addMaybeCondition,
-    addMaybeConditionGroup,
+    addMaybeCondition分组,
     removeCondition,
     swapCondition,
   } from "@undb/table"
@@ -17,7 +17,7 @@
   import Button from "$lib/components/ui/button/button.svelte"
   import { cn } from "$lib/utils"
   import { GripVertical, PlusIcon, Trash2Icon } from "lucide-svelte"
-  import { SortableList } from "@jhubbardsf/svelte-sortablejs"
+  import { 排序ableList } from "@jhubbardsf/svelte-sortablejs"
   import ConjunctionPicker from "./conjunction-picker.svelte"
   import { isNumber, uid } from "radash"
   import FieldFilterControl from "./field-filter-control.svelte"
@@ -32,7 +32,7 @@
   }
 
   export let table: TableDo
-  export let value: MaybeConditionGroup<any> | undefined = undefined
+  export let value: MaybeCondition分组<any> | undefined = undefined
   export let level = 1
   export let defaultConjunction: Conjunction = "and"
   export let filter: (field: IField) => boolean = () => true
@@ -40,15 +40,15 @@
   export let readonly = false
   export let sameWidth = true
 
-  export let onValueChange: ((value: MaybeConditionGroup<any> | undefined) => void) | undefined = undefined
+  export let onValueChange: ((value: MaybeCondition分组<any> | undefined) => void) | undefined = undefined
 
-  $: filteredFields = table?.getOrderedVisibleFields().filter((f) => filter({ id: f.id.value, type: f.type })) ?? []
-  export let disableGroup = false
+  $: filtered字段 = table?.getOrderedVisible字段().filter((f) => filter({ id: f.id.value, type: f.type })) ?? []
+  export let disable分组 = false
 
   $: isEven = level % 2 === 0
 
   function addCondition() {
-    const field = filteredFields.at(0)
+    const field = filtered字段.at(0)
     if (!field) return
 
     const conditionOps = field?.conditionOps ?? []
@@ -62,14 +62,14 @@
       value = addMaybeCondition(value, filter, defaultConjunction)
   }
 
-  function addConditionGroup() {
-    const conditionGroup: MaybeConditionGroup<any> = {
+  function addCondition分组() {
+    const condition分组: MaybeCondition分组<any> = {
       id: uid(10),
       conjunction: defaultConjunction,
       option: {},
       children: [],
     }
-      value = addMaybeConditionGroup(value, conditionGroup, defaultConjunction)
+      value = addMaybeCondition分组(value, condition分组, defaultConjunction)
   }
 
   function removeFilter(index: number) {
@@ -83,7 +83,7 @@
 
 <div use:autoAnimate class={cn("space-y-2", isEven ? "bg-muted" : "bg-popover", $$restProps.class)} data-level={level}>
   {#if value?.children.length}
-    <SortableList
+    <排序ableList
       class={cn("space-y-1.5", level > 1 ? "p-4 pb-2" : "px-4 py-2")}
       animation={200}
       onEnd={(event) => {
@@ -98,7 +98,7 @@
             ? table?.schema.getFieldById(new FieldIdVo(child.field)).into(undefined)
             : undefined}
           <div class="grid grid-cols-12 items-center gap-2">
-            {#if i === 0 || disableGroup}
+            {#if i === 0 || disable分组}
               <div class="item-center col-span-2 flex gap-2">
                 <slot name="option" index={i} option={child} onChange={(option) => (child.option = option)} />
                 <span class="flex flex-1 items-center justify-center text-center text-xs">
@@ -179,7 +179,7 @@
               {/if}
             </div>
           </div>
-        {:else if isMaybeGroup(child)}
+        {:else if isMaybe分组(child)}
           <div class="space-y-2">
             <div class="grid grid-cols-12 gap-2">
               <ConjunctionPicker
@@ -210,7 +210,7 @@
           </div>
         {/if}
       {/each}
-    </SortableList>
+    </排序ableList>
   {:else if readonly}
     <slot name="empty" />
   {/if}
@@ -218,21 +218,21 @@
   <div class={cn("flex justify-between px-4", value?.children.length ? "border-t py-2" : "py-3")}>
     <div class="flex items-center gap-2">
       {#if ( !readonly && $hasPermission("table:update")) }
-        <Button disabled={!filteredFields.length || disabled} variant="ghost" size="sm" on:click={addCondition}>
+        <Button disabled={!filtered字段.length || disabled} variant="ghost" size="sm" on:click={addCondition}>
           <PlusIcon class="mr-2 h-3 w-3" />
           {$LL.table.common.condition.add()}
         </Button>
-        {#if !disableGroup}
+        {#if !disable分组}
           {#if level < 3}
             <Button
-              disabled={!filteredFields.length || disabled}
+              disabled={!filtered字段.length || disabled}
               variant="ghost"
               class="text-muted-foreground"
               size="sm"
-              on:click={addConditionGroup}
+              on:click={addCondition分组}
             >
               <PlusIcon class="mr-2 h-3 w-3" />
-              {$LL.table.common.condition.addGroup()}
+              {$LL.table.common.condition.add分组()}
             </Button>
           {/if}
         {/if}

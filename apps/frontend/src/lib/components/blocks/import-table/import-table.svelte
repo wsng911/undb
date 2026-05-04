@@ -3,15 +3,15 @@
   import { Input } from "$lib/components/ui/input"
   import { Label } from "$lib/components/ui/label"
   import { Checkbox } from "$lib/components/ui/checkbox"
-  import { parse, type ImportDataExtensions, type SheetData } from "$lib/import/import.helper"
+  import { parse, type 导入DataExtensions, type SheetData } from "$lib/import/import.helper"
   import {
     FileIcon,
     XIcon,
     ArrowRightIcon,
     ArrowLeftIcon,
     LoaderCircleIcon,
-    SettingsIcon,
-    ImportIcon,
+    设置Icon,
+    导入Icon,
   } from "lucide-svelte"
   import * as Table from "$lib/components/ui/table"
   import { invalidate, goto, invalidateAll } from "$app/navigation"
@@ -22,41 +22,41 @@
   import {
     castFieldValue,
     FieldIdVo,
-    inferCreateFieldType,
-    systemFieldNames,
+    infer创建FieldType,
+    systemField名称s,
     TableIdVo,
-    type ICreateRecordDTO,
-    type ICreateSchemaDTO,
+    type I创建RecordDTO,
+    type I创建SchemaDTO,
   } from "@undb/table"
   import unzip from "lodash.unzip"
-  import { getNextName } from "@undb/utils"
+  import { getNext名称 } from "@undb/utils"
   import FieldTypePicker from "../field-picker/field-type-picker.svelte"
   import * as Dialog from "$lib/components/ui/dialog"
   import FieldOptions from "../field-options/field-options.svelte"
   import FieldIcon from "../field-icon/field-icon.svelte"
   import { LL } from "@undb/i18n/client"
   import { getDataService } from "$lib/store/data-service.store"
-  import { type ICreateRecordsCommand, type ICreateTableCommand } from "@undb/commands"
+  import { type I创建记录Command, type I创建TableCommand } from "@undb/commands"
   import { tick } from "svelte"
 
-  export let tableNames: string[]
+  export let table名称s: string[]
 
   let file: File | undefined
-  let data: { name: string; extension: ImportDataExtensions; data: SheetData } | undefined
+  let data: { name: string; extension: 导入DataExtensions; data: SheetData } | undefined
   let tableId: string | undefined
   let inferFieldTypeCount = 200
   let step = 0
   let firstRowAsHeader = true
   let importData = true
-  let tableName: string | undefined = undefined
-  let schema: ICreateSchemaDTO | undefined
-  let selectedFields: string[] = []
+  let table名称: string | undefined = undefined
+  let schema: I创建SchemaDTO | undefined
+  let selected字段: string[] = []
 
   const dataService = getDataService()
 
-  const createRecords = createMutation({
+  const create记录 = createMutation({
     mutationKey: ["table", "import", "records"],
-    mutationFn: dataService.records.createRecords,
+    mutationFn: dataService.records.create记录,
     async onSuccess() {
       if (isPlayground) {
         await goto(`/playground/bases/${$currentBaseId}/t/${tableId}`)
@@ -81,7 +81,7 @@
       const rs = data?.data.slice(1).map((r) => r.map((v) => String(v))) ?? []
       if (importData && rs.length && schema) {
         const records = rs.map((r, i) => {
-          const record: ICreateRecordDTO = { values: {} }
+          const record: I创建RecordDTO = { values: {} }
 
           for (let j = 0; j < r.length; j++) {
             const field = schema?.[j]
@@ -89,7 +89,7 @@
               continue
             }
 
-            if (!selectedFields.includes(field.id)) {
+            if (!selected字段.includes(field.id)) {
               continue
             }
 
@@ -103,7 +103,7 @@
         // TODO: web worker
         await tick()
 
-        $createRecords.mutate({
+        $create记录.mutate({
           tableId: tableId,
           records,
         })
@@ -123,7 +123,7 @@
     if (!file) {
       data = undefined
       schema = undefined
-      selectedFields = []
+      selected字段 = []
       return
     }
 
@@ -133,7 +133,7 @@
         if (!cur) {
           return acc
         }
-        const name = getNextName(acc.concat(systemFieldNames), String(cur))
+        const name = getNext名称(acc.concat(systemField名称s), String(cur))
         return [...acc, name]
       }, [] as string[])
       data = {
@@ -150,7 +150,7 @@
     }
 
     handleSchemaChange()
-    selectedFields = (schema?.map((field) => field.id).filter((id) => !!id) as string[]) ?? []
+    selected字段 = (schema?.map((field) => field.id).filter((id) => !!id) as string[]) ?? []
     step = 1
   }
 
@@ -158,11 +158,11 @@
     const transposed = unzip(data?.data.slice(1)).slice(0, inferFieldTypeCount)
 
     schema = (data?.data[0].map((header, i) => ({
-      ...inferCreateFieldType(transposed[i]),
+      ...infer创建FieldType(transposed[i]),
       name: header,
       id: FieldIdVo.create().value,
       display: i === 0,
-    })) ?? []) as ICreateSchemaDTO
+    })) ?? []) as I创建SchemaDTO
   }
 
   async function onChange(e: Event) {
@@ -173,7 +173,7 @@
     const [f] = files
     tableId = TableIdVo.create().value
     file = f
-    tableName = getNextName(tableNames, file.name)
+    table名称 = getNext名称(table名称s, file.name)
 
     await handleFile()
   }
@@ -183,10 +183,10 @@
     handleFile()
   }
 
-  $: filteredSchema = (schema?.filter((field) => !!field.id && selectedFields.includes(field.id)) ??
-    []) as ICreateSchemaDTO
+  $: filteredSchema = (schema?.filter((field) => !!field.id && selected字段.includes(field.id)) ??
+    []) as I创建SchemaDTO
 
-  function handleClickImport() {
+  function handleClick导入() {
     if (!schema) return
 
     if (step === 0) {
@@ -201,7 +201,7 @@
 
       $createTable.mutate({
         id: tableId,
-        name: tableName!,
+        name: table名称!,
         baseId: _baseId,
         schema: filteredSchema,
       })
@@ -224,7 +224,7 @@
       <div class="flex items-center gap-2 text-gray-600">
         <FileIcon class="text-muted-foreground h-4 w-4" />
         <p>
-          {tableName}
+          {table名称}
         </p>
       </div>
 
@@ -235,27 +235,27 @@
   {/if}
   <Label class="flex items-center gap-2">
     <Checkbox
-      disabled={$createTable.isPending || $createRecords.isPending}
+      disabled={$createTable.isPending || $create记录.isPending}
       bind:checked={firstRowAsHeader}
       onCheckedChange={handleFile}
     />
     {$LL.table.import.firstRowAsHeader()}
   </Label>
   <Label class="flex items-center gap-2">
-    <Checkbox disabled={$createTable.isPending || $createRecords.isPending} bind:checked={importData} />
+    <Checkbox disabled={$createTable.isPending || $create记录.isPending} bind:checked={importData} />
     {$LL.table.import.importData()}
   </Label>
 {:else if step === 1}
   <Label class="flex items-center gap-2">
     <Checkbox
-      disabled={$createTable.isPending || $createRecords.isPending}
+      disabled={$createTable.isPending || $create记录.isPending}
       bind:checked={firstRowAsHeader}
       onCheckedChange={handleFile}
     />
     {$LL.table.import.firstRowAsHeader()}
   </Label>
   <Label class="flex items-center gap-2">
-    <Checkbox disabled={$createTable.isPending || $createRecords.isPending} bind:checked={importData} />
+    <Checkbox disabled={$createTable.isPending || $create记录.isPending} bind:checked={importData} />
     <span>{$LL.table.import.importData()}</span>
 
     {#if (data?.data.length ?? 0) > 1}
@@ -265,12 +265,12 @@
   {#if data && file && schema}
     <div class="space-y-2">
       <Label class="flex items-center gap-2">
-        <div>Name</div>
-        <Input disabled={$createTable.isPending || $createRecords.isPending} class="text-sm" bind:value={tableName} />
+        <div>名称</div>
+        <Input disabled={$createTable.isPending || $create记录.isPending} class="text-sm" bind:value={table名称} />
       </Label>
 
       <p class="text-sm text-gray-500">
-        {$LL.table.import.fieldsSelected({ count: selectedFields.length })}
+        {$LL.table.import.fieldsSelected({ count: selected字段.length })}
       </p>
     </div>
     <div class="rounded-sm border">
@@ -278,7 +278,7 @@
         <Table.Header class="flex w-full">
           <Table.Row class="w-full">
             <Table.Head class="w-[40px]"></Table.Head>
-            <Table.Head class="w-[200px]">Field Name</Table.Head>
+            <Table.Head class="w-[200px]">Field 名称</Table.Head>
             <Table.Head class="flex-1">Field Type</Table.Head>
           </Table.Row>
         </Table.Header>
@@ -288,15 +288,15 @@
               <Table.Cell class="flex w-[40px] items-center justify-center font-medium">
                 {#if !!field.id}
                   <Checkbox
-                    checked={selectedFields.includes(field.id)}
+                    checked={selected字段.includes(field.id)}
                     onCheckedChange={() => {
-                      if (selectedFields.includes(field.id)) {
-                        selectedFields = selectedFields.filter((id) => id !== field.id)
+                      if (selected字段.includes(field.id)) {
+                        selected字段 = selected字段.filter((id) => id !== field.id)
                       } else {
-                        selectedFields = [...selectedFields, field.name]
+                        selected字段 = [...selected字段, field.name]
                       }
                     }}
-                    disabled={$createTable.isPending || $createRecords.isPending}
+                    disabled={$createTable.isPending || $create记录.isPending}
                   />
                 {/if}
               </Table.Cell>
@@ -304,12 +304,12 @@
                 <Input
                   class="text-sm"
                   bind:value={data.data[0][idx]}
-                  disabled={$createTable.isPending || $createRecords.isPending}
+                  disabled={$createTable.isPending || $create记录.isPending}
                 />
               </Table.Cell>
               <Table.Cell class="flex flex-1 items-center gap-2">
                 <FieldTypePicker
-                  disabled={$createTable.isPending || $createRecords.isPending}
+                  disabled={$createTable.isPending || $create记录.isPending}
                   filter={(type) => type !== "reference" && type !== "rollup"}
                   bind:value={schema[idx].type}
                   onValueChange={() => {}}
@@ -317,7 +317,7 @@
                 />
                 <Dialog.Root>
                   <Dialog.Trigger>
-                    <SettingsIcon class="text-muted-foreground size-4" />
+                    <设置Icon class="text-muted-foreground size-4" />
                   </Dialog.Trigger>
                   <Dialog.Content>
                     <Dialog.Header>
@@ -349,7 +349,7 @@
 <div class="flex justify-end gap-2">
   {#if step === 1}
     <Button
-      disabled={$createTable.isPending || $createRecords.isPending}
+      disabled={$createTable.isPending || $create记录.isPending}
       variant="outline"
       on:click={() => (step = 0)}
       size="sm"
@@ -362,19 +362,19 @@
     disabled={(step === 0 && !file) ||
       (step === 1 && (!schema || schema.length < 1)) ||
       $createTable.isPending ||
-      $createRecords.isPending ||
-      selectedFields.length < 1}
-    on:click={handleClickImport}
+      $create记录.isPending ||
+      selected字段.length < 1}
+    on:click={handleClick导入}
     class="min-w-32"
     size="sm"
   >
     {#if step === 0}
       {$LL.table.import.nextStep()} <ArrowRightIcon class="ml-2 h-4 w-4" />
     {:else}
-      {#if $createTable.isPending || $createRecords.isPending}
+      {#if $createTable.isPending || $create记录.isPending}
         <LoaderCircleIcon class="mr-2 h-4 w-4 animate-spin" />
       {/if}
-      <ImportIcon class="mr-2 size-4" />
+      <导入Icon class="mr-2 size-4" />
       {$LL.common.import()}
     {/if}
   </Button>

@@ -11,16 +11,16 @@
   import { closeModal, CREATE_DASHBOARD_MODAL } from "$lib/store/modal.store"
   import { currentBase, baseId } from "$lib/store/base.store"
   import { invalidateAll } from "$app/navigation"
-  import { getNextName } from "@undb/utils"
+  import { getNext名称 } from "@undb/utils"
   import { LL } from "@undb/i18n/client"
 
-  const schema = createDashboardCommand.omit({ baseId: true, baseName: true })
-  export let dashboardNames: string[]
+  const schema = createDashboardCommand.omit({ baseId: true, base名称: true })
+  export let dashboard名称s: string[]
 
   const form = superForm(
     defaults(
       {
-        name: getNextName(dashboardNames, "Dashboard"),
+        name: getNext名称(dashboard名称s, "Dashboard"),
       },
       zodClient(schema),
     ),
@@ -30,7 +30,7 @@
       dataType: "json",
       invalidateAll: false,
       resetForm: false,
-      onSubmit(data) {
+      on提交(data) {
         validateForm({ update: true })
       },
       onUpdate: ({ form: f }) => {
@@ -69,7 +69,7 @@
       <Form.Label>{$LL.common.name()}</Form.Label>
       <Input {...attrs} bind:value={$formData.name} />
     </Form.Control>
-    <Form.Description>{$LL.dashboard.nameDescription()}</Form.Description>
+    <Form.描述>{$LL.dashboard.name描述()}</Form.描述>
     <Form.FieldErrors />
   </Form.Field>
 

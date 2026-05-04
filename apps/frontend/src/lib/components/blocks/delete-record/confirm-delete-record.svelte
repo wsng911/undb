@@ -27,11 +27,11 @@
       })
     },
     onError(e) {
-      toast.error($LL.table.record.failedToDeleteRecord() + ": " + e.message)
+      toast.error($LL.table.record.failedTo删除Record() + ": " + e.message)
     },
   })
 
-  const onDelete = () => {
+  const on删除 = () => {
     if (!$deleteRecordId) return
 
     $deleteRecordMutation.mutate({
@@ -50,22 +50,22 @@
 >
   <AlertDialog.Content>
     <AlertDialog.Header>
-      <AlertDialog.Title>{$LL.table.record.confirmDeleteRecord()}</AlertDialog.Title>
-      <AlertDialog.Description>
-        {$LL.table.record.confirmDeleteRecordDescription()}
-      </AlertDialog.Description>
+      <AlertDialog.Title>{$LL.table.record.confirm删除Record()}</AlertDialog.Title>
+      <AlertDialog.描述>
+        {$LL.table.record.confirm删除Record描述()}
+      </AlertDialog.描述>
     </AlertDialog.Header>
     <AlertDialog.Footer>
-      <AlertDialog.Cancel
+      <AlertDialog.取消
         on:click={() => {
           closeModal(DELETE_RECORD_MODAL)
           $deleteRecordId = null
         }}
       >
         {$LL.common.cancel()}
-      </AlertDialog.Cancel>
+      </AlertDialog.取消>
       <AlertDialog.Action asChild>
-        <Button on:click={onDelete} variant="destructive" disabled={$deleteRecordMutation.isPending}>
+        <Button on:click={on删除} variant="destructive" disabled={$deleteRecordMutation.isPending}>
           {#if $deleteRecordMutation.isPending}
             <Loader2Icon class="mr-2 size-3 animate-spin" />
           {/if}

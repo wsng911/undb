@@ -7,8 +7,8 @@
 
   type $$Props = Props
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
   export let variant: VariantProps<typeof buttonVariants>["variant"] = "outline"
   export let size: VariantProps<typeof buttonVariants>["size"] = "icon"
 
@@ -21,7 +21,7 @@
   class={cn(
     "absolute h-8 w-8 touch-manipulation rounded-full",
     $orientation === "horizontal" ? "-left-12 top-1/2 -translate-y-1/2" : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
-    className,
+    class名称,
   )}
   disabled={!$canScrollPrev}
   on:click={scrollPrev}

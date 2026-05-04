@@ -59,26 +59,26 @@
   <Dialog.Trigger asChild let:builder>
     <Button builders={[builder]} {...$$restProps}>
       <PlusIcon class="mr-2 h-4 w-4" />
-      Create Api Token
+      创建 Api Token
     </Button>
   </Dialog.Trigger>
   <Dialog.Content>
     <Dialog.Header>
-      <Dialog.Title>Create Api Token</Dialog.Title>
-      <Dialog.Description>Create api token to access the API.</Dialog.Description>
+      <Dialog.Title>创建 Api Token</Dialog.Title>
+      <Dialog.描述>创建 api token to access the API.</Dialog.描述>
     </Dialog.Header>
 
     <form method="POST" use:enhance class="space-y-2">
       <Form.Field {form} name="name">
         <Form.Control let:attrs>
-          <Form.Label>Name</Form.Label>
+          <Form.Label>名称</Form.Label>
           <Input {...attrs} bind:value={$formData.name} placeholder="Set api token display name..." />
         </Form.Control>
-        <Form.Description>Public token diplay name.</Form.Description>
+        <Form.描述>Public token diplay name.</Form.描述>
         <Form.FieldErrors />
       </Form.Field>
 
-      <Form.Button>Create</Form.Button>
+      <Form.Button>创建</Form.Button>
     </form>
   </Dialog.Content>
 </Dialog.Root>

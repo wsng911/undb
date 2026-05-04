@@ -5,8 +5,8 @@
 
   type $$Props = SheetPrimitive.OverlayProps
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
   export let transition: $$Props["transition"] = fade
   export let transitionConfig: $$Props["transitionConfig"] = {
     duration: 150,
@@ -16,6 +16,6 @@
 <SheetPrimitive.Overlay
   {transition}
   {transitionConfig}
-  class={cn("bg-background/80 fixed inset-0 z-50 backdrop-blur-sm", className)}
+  class={cn("bg-background/80 fixed inset-0 z-50 backdrop-blur-sm", class名称)}
   {...$$restProps}
 />

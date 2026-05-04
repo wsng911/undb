@@ -1,13 +1,13 @@
 <script lang="ts">
   import { getTable } from "$lib/store/table.store"
   import { derived, writable, type Readable, type Writable } from "svelte/store"
-  import { type GalleryView, type IRecordsDTO, RecordDO, Records } from "@undb/table"
+  import { type GalleryView, type I记录DTO, RecordDO, 记录 } from "@undb/table"
   import { queryParam } from "sveltekit-search-params"
   import TableTools from "../table-tools/table-tools.svelte"
   import { trpc } from "$lib/trpc/client"
   import { createQuery } from "@tanstack/svelte-query"
   import GalleryViewCards from "./gallery-view-cards.svelte"
-  import { createRecordsStore, setRecordsStore } from "$lib/store/records.store"
+  import { create记录Store, set记录Store } from "$lib/store/records.store"
   import GalleryViewField from "./gallery-view-field.svelte"
   import ViewPagination from "../view/view-pagination.svelte"
   import { cn } from "$lib/utils"
@@ -33,7 +33,7 @@
 
   const dataService = getDataService()
 
-  const getRecords = async () => {
+  const get记录 = async () => {
     if (shareId) {
       return trpc.shareData.records.query({
         shareId,
@@ -43,7 +43,7 @@
         pagination: { limit: $perPage, page: $currentPage },
       })
     }
-    return dataService.records.getRecords({
+    return dataService.records.get记录({
       tableId: $table?.id.value,
       viewId: $viewId,
       q: $q ?? undefined,
@@ -51,32 +51,32 @@
     })
   }
 
-  const getRecordsQuery = createQuery(
+  const get记录Query = createQuery(
     derived([table, viewId, perPage, currentPage, q], ([$table, $viewId, $perPage, $currentPage, $q]) => {
       const view = $table.views.getViewById($viewId)
       return {
         queryKey: ["records", $table?.id.value, $viewId, $q, $currentPage, $perPage],
         enabled: view?.type === "gallery" && !disableRecordQuery,
-        queryFn: getRecords,
+        queryFn: get记录,
       }
     }),
   )
 
-  let isLoading = derived([getRecordsQuery], ([$getRecords]) => $getRecords.isLoading)
+  let isLoading = derived([get记录Query], ([$get记录]) => $get记录.isLoading)
 
-  const recordsStore = createRecordsStore()
-  setRecordsStore(recordsStore)
+  const recordsStore = create记录Store()
+  set记录Store(recordsStore)
 
-  let rs = derived([getRecordsQuery], ([$getRecords]) => {
-    return (($getRecords.data as any)?.records as IRecordsDTO) ?? []
+  let rs = derived([get记录Query], ([$get记录]) => {
+    return (($get记录.data as any)?.records as I记录DTO) ?? []
   })
   $: if (!disableRecordQuery) {
-    recordsStore.setRecords(Records.fromJSON($table, $rs), $getRecordsQuery.dataUpdatedAt)
+    recordsStore.set记录(记录.fromJSON($table, $rs), $get记录Query.dataUpdatedAt)
   } else {
-    recordsStore.setRecords(new Records(records ?? []), Date.now())
+    recordsStore.set记录(new 记录(records ?? []), Date.now())
   }
 
-  $: total = ($getRecordsQuery.data as any)?.total
+  $: total = ($get记录Query.data as any)?.total
 </script>
 
 <TableTools {r} {viewId} {readonly} {shareId}>

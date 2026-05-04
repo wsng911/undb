@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Button } from "$lib/components/ui/button"
-  import { SettingsIcon } from "lucide-svelte"
+  import { 设置Icon } from "lucide-svelte"
   import * as Popover from "$lib/components/ui/popover"
   import UpdateField from "./update-field.svelte"
   import type { Field } from "@undb/table"
@@ -14,7 +14,7 @@
   <Popover.Trigger asChild let:builder>
     <Button builders={[builder]} size="sm" variant="outline" {...$$restProps}>
       <slot>
-        <SettingsIcon class="mr-2 h-3 w-3" />
+        <设置Icon class="mr-2 h-3 w-3" />
         {$LL.table.field.update()}
       </slot>
     </Button>

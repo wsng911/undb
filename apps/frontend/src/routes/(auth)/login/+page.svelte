@@ -60,7 +60,7 @@
             d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"
           />
         </svg>
-        <span class="sr-only">Close banner</span>
+        <span class="sr-only">关闭 banner</span>
       </button>
     </div>
   </div>
@@ -73,7 +73,7 @@
 
   <div class="rounded-md border p-6 shadow-sm">
     <h3 class="text-xl font-semibold tracking-tight">Undb {$LL.auth.login()}</h3>
-    <p class="text-muted-foreground mb-4 mt-2 text-sm">{$LL.auth.loginWithEmailDescription()}</p>
+    <p class="text-muted-foreground mb-4 mt-2 text-sm">{$LL.auth.loginWith邮箱描述()}</p>
     <Login
       otpEnabled={!!data.otpEnabled}
       {registrationEnabled}

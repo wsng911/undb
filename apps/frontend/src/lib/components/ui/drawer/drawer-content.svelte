@@ -5,8 +5,8 @@
 
   type $$Props = DrawerPrimitive.ContentProps
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
 <DrawerPrimitive.Portal>
@@ -14,7 +14,7 @@
   <DrawerPrimitive.Content
     class={cn(
       "bg-background fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto flex-col rounded-t-[10px] border",
-      className,
+      class名称,
     )}
     {...$$restProps}
   >

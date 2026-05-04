@@ -5,7 +5,7 @@
   import { createMutation } from "@tanstack/svelte-query"
   import { trpc } from "$lib/trpc/client"
   import { getTable } from "$lib/store/table.store"
-  import { getRecordsStore } from "$lib/store/records.store"
+  import { get记录Store } from "$lib/store/records.store"
   import type { Writable } from "svelte/store"
   import { LL } from "@undb/i18n/client"
   import { TrashIcon } from "lucide-svelte"
@@ -14,11 +14,11 @@
 
   const table = getTable()
   export let r: Writable<string | null>
-  const recordsStore = getRecordsStore()
+  const recordsStore = get记录Store()
 
-  $: canDelete = $hasPermission("record:delete")
+  $: can删除 = $hasPermission("record:delete")
 
-  $: display = canDelete
+  $: display = can删除
 
   const deleteRecordMutation = createMutation({
     mutationFn: trpc.record.delete.mutate,
@@ -33,8 +33,8 @@
       <EllipsisIcon class="size-5" />
     </DropdownMenu.Trigger>
     <DropdownMenu.Content class="w-[200px] font-normal">
-      <DropdownMenu.Group>
-        {#if canDelete}
+      <DropdownMenu.分组>
+        {#if can删除}
           <DropdownMenu.Item
             class="cursor-pointer text-xs text-red-500 hover:!bg-red-100 hover:!text-red-500"
             on:click={() => {
@@ -45,7 +45,7 @@
             {$LL.table.record.delete()}
           </DropdownMenu.Item>
         {/if}
-      </DropdownMenu.Group>
+      </DropdownMenu.分组>
     </DropdownMenu.Content>
   </DropdownMenu.Root>
 {/if}
@@ -53,13 +53,13 @@
 <AlertDialog.Root portal="body" bind:open>
   <AlertDialog.Content>
     <AlertDialog.Header>
-      <AlertDialog.Title>{$LL.table.record.confirmDeleteRecord()}</AlertDialog.Title>
-      <AlertDialog.Description>
-        {$LL.table.record.confirmDeleteRecordDescription()}
-      </AlertDialog.Description>
+      <AlertDialog.Title>{$LL.table.record.confirm删除Record()}</AlertDialog.Title>
+      <AlertDialog.描述>
+        {$LL.table.record.confirm删除Record描述()}
+      </AlertDialog.描述>
     </AlertDialog.Header>
     <AlertDialog.Footer>
-      <AlertDialog.Cancel>{$LL.common.cancel()}</AlertDialog.Cancel>
+      <AlertDialog.取消>{$LL.common.cancel()}</AlertDialog.取消>
       <AlertDialog.Action asChild>
         <Button
           variant="destructive"

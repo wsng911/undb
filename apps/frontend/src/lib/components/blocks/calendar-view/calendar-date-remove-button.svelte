@@ -2,7 +2,7 @@
   import { Trash2Icon } from "lucide-svelte"
   import { dropTargetForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter"
   import { type RecordDO, CalendarView, DateFieldValue, FieldIdVo } from "@undb/table"
-  import { getRecordsStore } from "$lib/store/records.store"
+  import { get记录Store } from "$lib/store/records.store"
   import { getTable } from "$lib/store/table.store"
   import { createMutation } from "@tanstack/svelte-query"
   import { useQueryClient } from "@tanstack/svelte-query"
@@ -13,7 +13,7 @@
 
   export let view: CalendarView
 
-  const store = getRecordsStore()
+  const store = get记录Store()
   const t = getTable()
 
   let fieldId = view.field.into(undefined)

@@ -4,10 +4,10 @@
 
   type $$Props = AvatarPrimitive.ImageProps
 
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let src: $$Props["src"] = undefined
   export let alt: $$Props["alt"] = undefined
-  export { className as class }
+  export { class名称 as class }
 </script>
 
-<AvatarPrimitive.Image {src} {alt} class={cn("aspect-square h-full w-full", className)} {...$$restProps} />
+<AvatarPrimitive.Image {src} {alt} class={cn("aspect-square h-full w-full", class名称)} {...$$restProps} />

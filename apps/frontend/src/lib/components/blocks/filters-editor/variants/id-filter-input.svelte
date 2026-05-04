@@ -4,18 +4,18 @@
   import { cn } from "$lib/utils"
   import IdField from "../../field-value/id-field.svelte"
 
-  let isEditing = false
+  let is编辑ing = false
   export let value: string | undefined
   export let disabled = false
 </script>
 
-{#if isEditing}
+{#if is编辑ing}
   <Input
     autofocus
     {disabled}
     bind:value
-    on:blur={() => (isEditing = false)}
-    on:change={() => (isEditing = false)}
+    on:blur={() => (is编辑ing = false)}
+    on:change={() => (is编辑ing = false)}
     class={$$restProps.class}
   />
 {:else}
@@ -23,7 +23,7 @@
     variant="outline"
     size="sm"
     on:click={() => {
-      isEditing = true
+      is编辑ing = true
     }}
     {disabled}
     class={cn($$restProps.class, "justify-start")}

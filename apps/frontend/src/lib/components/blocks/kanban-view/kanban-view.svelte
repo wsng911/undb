@@ -5,10 +5,10 @@
   import SelectKanbanField from "./select-kanban-field.svelte"
   import SelectKanbanView from "./select-kanban-view.svelte"
   import TableTools from "../table-tools/table-tools.svelte"
-  import { FieldIdVo, Records } from "@undb/table"
+  import { FieldIdVo, 记录 } from "@undb/table"
   import SelectKanbanRequiresSingle from "./select-kanban-requires-single.svelte"
   import KanbanOptionButton from "./kanban-option-button.svelte"
-  import { createRecordsStore, setRecordsStore } from "$lib/store/records.store"
+  import { create记录Store, set记录Store } from "$lib/store/records.store"
 
   const table = getTable()
   export let viewId: Readable<string | undefined>
@@ -23,10 +23,10 @@
   $: fieldId = view.type === "kanban" ? view.field.into(undefined) : undefined
   $: field = fieldId ? $table.schema.getFieldById(new FieldIdVo(fieldId)).into(undefined) : undefined
 
-  const recordsStore = createRecordsStore()
-  setRecordsStore(recordsStore)
+  const recordsStore = create记录Store()
+  set记录Store(recordsStore)
   if (records) {
-    recordsStore.setRecords(new Records(records), Date.now())
+    recordsStore.set记录(new 记录(records), Date.now())
   }
 </script>
 

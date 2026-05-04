@@ -10,10 +10,10 @@
   import { page } from "$app/stores"
 
   export let data: LayoutData
-  $: tableStore = data.getViewShareData
+  $: tableStore = data.getView分享Data
 
   $: fetching = $tableStore.fetching
-  $: tableDTO = $tableStore.data?.tableByShare
+  $: tableDTO = $tableStore.data?.tableBy分享
   $: share = $tableStore.data?.share
 
   const table = writable<TableDo>()

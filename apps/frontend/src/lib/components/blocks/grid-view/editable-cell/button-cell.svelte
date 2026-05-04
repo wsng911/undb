@@ -5,7 +5,7 @@
   import { gridViewStore } from "../grid-view.store"
   import { Button } from "$lib/components/ui/button"
   import { LoaderCircleIcon } from "lucide-svelte"
-  import { getRecordsStore } from "$lib/store/records.store"
+  import { get记录Store } from "$lib/store/records.store"
   import { getTable } from "$lib/store/table.store"
   import * as AlertDialog from "$lib/components/ui/alert-dialog"
   import FieldPicker from "../../field-picker/field-picker.svelte"
@@ -20,7 +20,7 @@
   export let readonly = false
 
   const table = getTable()
-  const recordsStore = getRecordsStore()
+  const recordsStore = get记录Store()
 
   const dataService = getDataService()
 
@@ -28,7 +28,7 @@
     mutationKey: ["record", tableId, field.id.value, recordId, "trigger"],
     mutationFn: dataService.records.triggerRecordButton,
     async onSuccess(data, variables, context) {
-      gridViewStore.exitEditing()
+      gridViewStore.exit编辑ing()
       await recordsStore?.invalidateRecord(dataService, $table, recordId)
     },
     onError(error: Error) {
@@ -37,7 +37,7 @@
   })
 
   function handleClick() {
-    if (field.shouldConfirm) {
+    if (field.should确认) {
       confirm = true
     } else {
       handleUpdate()
@@ -60,7 +60,7 @@
 <div class={$$restProps.class}>
   <Button disabled={$trigger.isPending || disabled} on:click={handleClick} size="xs" variant="outline">
     {#if $trigger.isPending}
-      <LoaderCircleIcon className="h-2 w-2 animate-spin" />
+      <LoaderCircleIcon class名称="h-2 w-2 animate-spin" />
     {:else}
       {field.label ?? "Button"}
     {/if}
@@ -71,7 +71,7 @@
   <AlertDialog.Content>
     <AlertDialog.Header>
       <AlertDialog.Title>{$LL.table.record.button.confirmToUpdate()}</AlertDialog.Title>
-      <AlertDialog.Description>{$LL.table.record.button.confirmToUpdateDescription()}</AlertDialog.Description>
+      <AlertDialog.描述>{$LL.table.record.button.confirmToUpdate描述()}</AlertDialog.描述>
     </AlertDialog.Header>
 
     {#if field.option.isSome()}
@@ -95,7 +95,7 @@
     {/if}
 
     <AlertDialog.Footer>
-      <AlertDialog.Cancel on:click={() => (confirm = false)}>{$LL.common.cancel()}</AlertDialog.Cancel>
+      <AlertDialog.取消 on:click={() => (confirm = false)}>{$LL.common.cancel()}</AlertDialog.取消>
       <AlertDialog.Action disabled={readonly || $trigger.isPending} on:click={handleUpdate}
         >{$LL.common.continue()}</AlertDialog.Action
       >

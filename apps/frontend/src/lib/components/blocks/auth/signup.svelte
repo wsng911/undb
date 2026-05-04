@@ -10,7 +10,7 @@
   import { zodClient } from "sveltekit-superforms/adapters"
   import * as Form from "$lib/components/ui/form"
   import { Separator } from "$lib/components/ui/separator"
-  import PasswordInput from "$lib/components/ui/input/password-input.svelte"
+  import 密码Input from "$lib/components/ui/input/password-input.svelte"
   import { LoaderCircleIcon } from "lucide-svelte"
   import { cn } from "$lib/utils"
   import { LL } from "@undb/i18n/client"
@@ -31,10 +31,10 @@
   const formSchema = schema
     .merge(
       z.object({
-        confirmPassword: z.string(),
+        confirm密码: z.string(),
       }),
     )
-    .refine((data) => data.password === data.confirmPassword, {
+    .refine((data) => data.password === data.confirm密码, {
       message: $LL.auth.passwordDoesNotMatch(),
     })
 
@@ -72,7 +72,7 @@
       {
         email: email || "",
         password: "",
-        confirmPassword: "",
+        confirm密码: "",
         username: "",
       },
       zodClient(formSchema),
@@ -89,7 +89,7 @@
           return
         }
 
-        const { confirmPassword, ...data } = event.form.data
+        const { confirm密码, ...data } = event.form.data
         $signupMutation.mutate(data)
       },
     },
@@ -106,12 +106,12 @@
           <Form.Label for="username">{$LL.auth.username()}</Form.Label>
           <Input
             {...attrs}
-            placeholder={$LL.auth.enterYourDisplayUsername()}
+            placeholder={$LL.auth.enterYourDisplay用户名()}
             id="username"
             bind:value={$formData.username}
           />
         </Form.Control>
-        <Form.Description />
+        <Form.描述 />
         <Form.FieldErrors />
       </Form.Field>
     </div>
@@ -130,11 +130,11 @@
             id="email"
             type="email"
             class={cn(!!invitationId && "border-2 border-green-500")}
-            placeholder={$LL.auth.enterYourWorkEmail()}
+            placeholder={$LL.auth.enterYourWork邮箱()}
             bind:value={$formData.email}
           />
         </Form.Control>
-        <Form.Description />
+        <Form.描述 />
         <Form.FieldErrors />
       </Form.Field>
     </div>
@@ -144,7 +144,7 @@
           <div class="flex justify-between">
             <Form.Label for="password">{$LL.auth.password()}</Form.Label>
           </div>
-          <PasswordInput
+          <密码Input
             {...attrs}
             id="password"
             type="password"
@@ -152,25 +152,25 @@
             bind:value={$formData.password}
           />
         </Form.Control>
-        <Form.Description />
+        <Form.描述 />
         <Form.FieldErrors />
       </Form.Field>
     </div>
     <div class="grid gap-2">
-      <Form.Field {form} name="confirmPassword">
+      <Form.Field {form} name="confirm密码">
         <Form.Control let:attrs>
           <div class="flex justify-between">
-            <Form.Label for="confirmPassword">{$LL.auth.confirmPassword()}</Form.Label>
+            <Form.Label for="confirm密码">{$LL.auth.confirm密码()}</Form.Label>
           </div>
-          <PasswordInput
+          <密码Input
             {...attrs}
-            id="confirmPassword"
+            id="confirm密码"
             type="password"
             placeholder="******"
-            bind:value={$formData.confirmPassword}
+            bind:value={$formData.confirm密码}
           />
         </Form.Control>
-        <Form.Description />
+        <Form.描述 />
         <Form.FieldErrors />
       </Form.Field>
     </div>

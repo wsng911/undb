@@ -34,8 +34,8 @@
     {/if}
   {/if}
 
-  {#await import("$lib/components/blocks/create-record/create-record-sheet.svelte") then { default: CreateRecordSheet }}
-    <CreateRecordSheet />
+  {#await import("$lib/components/blocks/create-record/create-record-sheet.svelte") then { default: 创建RecordSheet }}
+    <创建RecordSheet />
   {/await}
 
   {#await import("$lib/components/blocks/record-detail/table-record-detail-sheet.svelte") then { default: TableRecordDetailSheet }}

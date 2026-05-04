@@ -7,8 +7,8 @@
   }
 
   export let el: $$Props["el"] = undefined
-  export let className: $$Props["class"] = undefined
-  export { className as class }
+  export let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
 <span
@@ -16,7 +16,7 @@
   role="link"
   aria-disabled="true"
   aria-current="page"
-  class={cn("text-foreground font-normal", className)}
+  class={cn("text-foreground font-normal", class名称)}
   {...$$restProps}
 >
   <slot />

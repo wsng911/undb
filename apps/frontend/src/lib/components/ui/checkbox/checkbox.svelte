@@ -7,15 +7,15 @@
   type $$Props = CheckboxPrimitive.Props
   type $$Events = CheckboxPrimitive.Events
 
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let checked: $$Props["checked"] = false
-  export { className as class }
+  export { class名称 as class }
 </script>
 
 <CheckboxPrimitive.Root
   class={cn(
     "border-primary focus-visible:ring-ring data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground peer box-content h-4 w-4 shrink-0 rounded-sm border shadow focus-visible:outline-none focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-50 data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50",
-    className,
+    class名称,
   )}
   bind:checked
   on:click

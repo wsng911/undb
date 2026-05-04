@@ -4,10 +4,10 @@
 
   type $$Props = RangeCalendarPrimitive.GridProps
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
-<RangeCalendarPrimitive.Grid class={cn("w-full border-collapse space-y-1", className)} {...$$restProps}>
+<RangeCalendarPrimitive.Grid class={cn("w-full border-collapse space-y-1", class名称)} {...$$restProps}>
   <slot />
 </RangeCalendarPrimitive.Grid>

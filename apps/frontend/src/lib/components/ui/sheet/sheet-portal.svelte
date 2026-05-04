@@ -4,10 +4,10 @@
 
   type $$Props = SheetPrimitive.PortalProps
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
-<SheetPrimitive.Portal class={cn(className)} {...$$restProps}>
+<SheetPrimitive.Portal class={cn(class名称)} {...$$restProps}>
   <slot />
 </SheetPrimitive.Portal>

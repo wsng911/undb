@@ -1,12 +1,12 @@
 <script lang="ts">
   import { type Readable } from "svelte/store"
-  import ShareGridView from "./share-grid-view.svelte"
+  import 分享GridView from "./share-grid-view.svelte"
   import { getTable } from "$lib/store/table.store"
-  import ShareKanbanView from "./share-kanban-view.svelte"
-  import ShareGalleryView from "./share-gallery-view.svelte"
-  import ShareListView from "./share-list-view.svelte"
-  import ShareCalendarView from "./share-calendar-view.svelte"
-  import SharePivotView from "./share-pivot-view.svelte"
+  import 分享KanbanView from "./share-kanban-view.svelte"
+  import 分享GalleryView from "./share-gallery-view.svelte"
+  import 分享ListView from "./share-list-view.svelte"
+  import 分享CalendarView from "./share-calendar-view.svelte"
+  import 分享PivotView from "./share-pivot-view.svelte"
 
   const table = getTable()
   export let viewId: Readable<string>
@@ -16,15 +16,15 @@
 </script>
 
 {#if view.type === "grid"}
-  <ShareGridView {viewId} {shareId} />
+  <分享GridView {viewId} {shareId} />
 {:else if view.type === "kanban"}
-  <ShareKanbanView {viewId} {shareId} />
+  <分享KanbanView {viewId} {shareId} />
 {:else if view.type === "gallery"}
-  <ShareGalleryView {viewId} {shareId} />
+  <分享GalleryView {viewId} {shareId} />
 {:else if view.type === "list"}
-  <ShareListView {viewId} {shareId} />
+  <分享ListView {viewId} {shareId} />
 {:else if view.type === "calendar"}
-  <ShareCalendarView {viewId} {shareId} />
+  <分享CalendarView {viewId} {shareId} />
 {:else if view.type === "pivot"}
-  <SharePivotView {viewId} {shareId} />
+  <分享PivotView {viewId} {shareId} />
 {/if}

@@ -2,7 +2,7 @@
   import { CREATE_DASHBOARD_MODAL, CREATE_TABLE_MODAL, IMPORT_TABLE_MODAL, openModal } from "$lib/store/modal.store"
   import {
     DatabaseIcon,
-    ImportIcon,
+    导入Icon,
     PlusCircleIcon,
     PlusIcon,
     SquareMousePointer,
@@ -94,7 +94,7 @@
             </Button>
           </DropdownMenu.Trigger>
           <DropdownMenu.Content class="w-[200px]">
-            <DropdownMenu.Group>
+            <DropdownMenu.分组>
               <DropdownMenu.Item
                 on:click={() => {
                   baseId.set(base.id)
@@ -113,10 +113,10 @@
                 }}
                 class="text-xs text-gray-700"
               >
-                <ImportIcon class="mr-2 size-4" />
+                <导入Icon class="mr-2 size-4" />
                 {$LL.table.common.import()}
               </DropdownMenu.Item>
-            </DropdownMenu.Group>
+            </DropdownMenu.分组>
           </DropdownMenu.Content>
         </DropdownMenu.Root>
       {/if}
@@ -167,7 +167,7 @@
                     openModal(IMPORT_TABLE_MODAL)
                   }}
                 >
-                  <ImportIcon class="mr-2 h-4 w-4" />
+                  <导入Icon class="mr-2 h-4 w-4" />
                   {$LL.table.common.import()}
                 </Button>
               {/if}

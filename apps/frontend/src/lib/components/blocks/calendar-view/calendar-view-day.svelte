@@ -2,7 +2,7 @@
   import { type CalendarView, type DateField, type DateRangeField } from "@undb/table"
   import { derived, get, readable, type Readable } from "svelte/store"
   import type { Writable } from "svelte/store"
-  import CalendarViewMonthRecords from "./calendar-view-month-records.svelte"
+  import CalendarViewMonth记录 from "./calendar-view-month-records.svelte"
   import { cn } from "$lib/utils"
   import { format } from "date-fns"
   import CalendarViewMiniDay from "./calendar-view-mini-day.svelte"
@@ -92,7 +92,7 @@
   <!-- 右侧面板 -->
   <div class="flex h-full w-[300px] flex-col divide-y border-l border-gray-200">
     <div class="flex-1 overflow-y-auto">
-      <CalendarViewMonthRecords bind:view {r} {viewId} {field} {shareId} {readonly} />
+      <CalendarViewMonth记录 bind:view {r} {viewId} {field} {shareId} {readonly} />
     </div>
   </div>
 </div>

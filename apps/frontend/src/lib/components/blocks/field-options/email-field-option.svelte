@@ -6,14 +6,14 @@
   import * as Alert from "$lib/components/ui/alert/index.js"
   import { LL } from "@undb/i18n/client"
 
-  import { EmailFieldConstraint, type IEmailFieldConstraint } from "@undb/table"
+  import { 邮箱FieldConstraint, type I邮箱FieldConstraint } from "@undb/table"
 
-  export let constraint: IEmailFieldConstraint | undefined
+  export let constraint: I邮箱FieldConstraint | undefined
   export let display: boolean | undefined
   export let defaultValue: string | undefined
   export let disabled: boolean | undefined
 
-  $: c = constraint ? new EmailFieldConstraint(constraint) : undefined
+  $: c = constraint ? new 邮箱FieldConstraint(constraint) : undefined
   $: isDefaultValueValid = c && defaultValue ? c.schema.safeParse(defaultValue).success : true
 </script>
 
@@ -33,7 +33,7 @@
   {#if !isDefaultValueValid}
     <Alert.Root class="border-yellow-500 bg-yellow-50">
       <Alert.Title>{$LL.table.field.defaultValue.invalid()}</Alert.Title>
-      <Alert.Description>{$LL.table.field.defaultValue.invalidDescription()}</Alert.Description>
+      <Alert.描述>{$LL.table.field.defaultValue.invalid描述()}</Alert.描述>
     </Alert.Root>
   {/if}
   {#if constraint}

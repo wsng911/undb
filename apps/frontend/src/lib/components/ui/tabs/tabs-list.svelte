@@ -4,12 +4,12 @@
 
   type $$Props = TabsPrimitive.ListProps
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
 <TabsPrimitive.List
-  class={cn("bg-muted text-muted-foreground inline-flex h-9 items-center justify-center rounded-lg p-1", className)}
+  class={cn("bg-muted text-muted-foreground inline-flex h-9 items-center justify-center rounded-lg p-1", class名称)}
   {...$$restProps}
 >
   <slot />

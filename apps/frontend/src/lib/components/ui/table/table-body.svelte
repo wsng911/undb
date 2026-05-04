@@ -4,10 +4,10 @@
 
   type $$Props = HTMLAttributes<HTMLTableSectionElement>
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
-<tbody class={cn(className)} {...$$restProps}>
+<tbody class={cn(class名称)} {...$$restProps}>
   <slot />
 </tbody>

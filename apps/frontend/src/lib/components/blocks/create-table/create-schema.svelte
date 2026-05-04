@@ -6,16 +6,16 @@
     getIsDisplayFieldType,
     systemFieldTypes,
     type IButtonFieldOption,
-    type ICreateSchemaDTO,
+    type I创建SchemaDTO,
     type NoneSystemFieldType,
   } from "@undb/table"
-  import { getNextName } from "@undb/utils"
+  import { getNext名称 } from "@undb/utils"
   import * as Popover from "$lib/components/ui/popover"
   import * as Card from "$lib/components/ui/card"
   import * as Form from "$lib/components/ui/form"
   import { Input } from "$lib/components/ui/input"
   import { getFormField } from "formsnap"
-  import { BetweenHorizonalEnd, SettingsIcon } from "lucide-svelte"
+  import { BetweenHorizonalEnd, 设置Icon } from "lucide-svelte"
   import FieldIcon from "../field-icon/field-icon.svelte"
   import * as Accordion from "$lib/components/ui/accordion"
   import FieldOptions from "../field-options/field-options.svelte"
@@ -43,7 +43,7 @@
       .with("select", (type) => ({
         id: fieldId,
         type,
-        name: getNextName(
+        name: getNext名称(
           $formData.schema.map((field) => field.name),
           $LL.table.fieldTypes[type](),
         ),
@@ -58,7 +58,7 @@
       .with("currency", () => ({
         id: fieldId,
         type: "currency",
-        name: getNextName(
+        name: getNext名称(
           $formData.schema.map((field) => field.name),
           $LL.table.fieldTypes[type](),
         ),
@@ -71,7 +71,7 @@
       .with("button", () => ({
         id: fieldId,
         type,
-        name: getNextName(
+        name: getNext名称(
           $formData.schema.map((field) => field.name),
           $LL.table.fieldTypes[type](),
         ),
@@ -88,7 +88,7 @@
       .otherwise((type) => ({
         id: fieldId,
         type,
-        name: getNextName(
+        name: getNext名称(
           $formData.schema.map((field) => field.name),
           $LL.table.fieldTypes[type](),
         ),
@@ -103,22 +103,22 @@
 
     activeFieldId = fieldId
     const el = document.querySelector(`[data-field-id="${fieldId}"]`) as HTMLInputElement
-    if (el.tagName === "INPUT") {
+    if (el.tag名称 === "INPUT") {
       el.focus()
       el.select()
     }
   }
 
   const removeField = (fieldId?: string) => {
-    $formData.schema = $formData.schema.filter((field) => field.id !== fieldId) as ICreateSchemaDTO
+    $formData.schema = $formData.schema.filter((field) => field.id !== fieldId) as I创建SchemaDTO
   }
 
   let activeFieldId: string | undefined
 </script>
 
 <Form.Legend>{$LL.table.schema.label()}</Form.Legend>
-<Form.Description>
-  {$LL.table.schema.systemFields()}:
+<Form.描述>
+  {$LL.table.schema.system字段()}:
   <div class="mt-2 flex flex-wrap items-center gap-2">
     {#each systemFieldTypes as type}
       <span
@@ -128,7 +128,7 @@
       </span>
     {/each}
   </div>
-</Form.Description>
+</Form.描述>
 <Accordion.Root bind:value={activeFieldId}>
   {#each $formData.schema as field, i (field.id)}
     <Form.ElementField {form} name="schema">
@@ -148,7 +148,7 @@
                 }}
               />
               <Input
-                placeholder={$LL.table.schema.fieldName()}
+                placeholder={$LL.table.schema.field名称()}
                 {...attrs}
                 class="bg-background no-underline"
                 bind:value={field.name}
@@ -172,7 +172,7 @@
               </div>
             </Form.Label>
             <Accordion.Trigger>
-              <SettingsIcon class="text-muted-foreground h-4 w-4 shrink-0 transition-transform duration-200" />
+              <设置Icon class="text-muted-foreground h-4 w-4 shrink-0 transition-transform duration-200" />
             </Accordion.Trigger>
 
             <DropdownMenu.Root>

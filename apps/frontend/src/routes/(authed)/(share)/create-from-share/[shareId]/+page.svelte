@@ -9,7 +9,7 @@
   import * as Form from "$lib/components/ui/form"
   import * as Alert from "$lib/components/ui/alert/index.js"
   import { LoaderCircleIcon, SirenIcon, Store } from "lucide-svelte"
-  import { createFromShareCommand } from "@undb/commands"
+  import { createFrom分享Command } from "@undb/commands"
   import { Checkbox } from "$lib/components/ui/checkbox"
   import { trpc } from "$lib/trpc/client"
   import { page } from "$app/stores"
@@ -39,8 +39,8 @@
     })
   }
 
-  const createFromShareMutation = createMutation({
-    mutationFn: trpc.base.createFromShare.mutate,
+  const createFrom分享Mutation = createMutation({
+    mutationFn: trpc.base.createFrom分享.mutate,
     onError(error, variables, context) {
       toast.error(error.message)
     },
@@ -60,15 +60,15 @@
         name: template?.name,
         includeData: true,
       },
-      zodClient(createFromShareCommand),
+      zodClient(createFrom分享Command),
     ),
     {
       SPA: true,
       dataType: "json",
-      validators: zodClient(createFromShareCommand),
+      validators: zodClient(createFrom分享Command),
       resetForm: false,
       invalidateAll: false,
-      onSubmit(input) {
+      on提交(input) {
         validateForm()
       },
       async onUpdate(event) {
@@ -77,7 +77,7 @@
           return
         }
 
-        await $createFromShareMutation.mutateAsync(event.form.data)
+        await $createFrom分享Mutation.mutateAsync(event.form.data)
       },
     },
   )
@@ -99,15 +99,15 @@
   <form method="POST" use:enhance>
     <Card.Root class="mx-auto">
       <Card.Header>
-        <Card.Title class="text-2xl">Create from share</Card.Title>
-        <Card.Description>Create a new base from a shared base.</Card.Description>
+        <Card.Title class="text-2xl">创建 from share</Card.Title>
+        <Card.描述>创建 a new base from a shared base.</Card.描述>
       </Card.Header>
       <Card.Content>
         <div class="grid gap-2">
           <div class="grid gap-2">
             <Form.Field {form} name="name">
               <Form.Control let:attrs>
-                <Form.Label for="name">Name</Form.Label>
+                <Form.Label for="name">名称</Form.Label>
                 <div class="flex items-center gap-2">
                   <Input
                     {...attrs}
@@ -127,7 +127,7 @@
                   </Dialog.Root>
                 </div>
               </Form.Control>
-              <Form.Description />
+              <Form.描述 />
               <Form.FieldErrors />
             </Form.Field>
           </div>
@@ -151,7 +151,7 @@
               </Select.Root>
               <input hidden bind:value={$formData.targetSpaceId} name={attrs.name} />
             </Form.Control>
-            <Form.Description>Select a space to create the new base in.</Form.Description>
+            <Form.描述>Select a space to create the new base in.</Form.描述>
             <Form.FieldErrors />
           </Form.Field>
 
@@ -164,23 +164,23 @@
               <Checkbox {...attrs} bind:checked={$formData.includeData} />
               <div class="space-y-1 leading-none">
                 <Form.Label>Include data</Form.Label>
-                <Form.Description>Include data in the new base.</Form.Description>
+                <Form.描述>Include data in the new base.</Form.描述>
               </div>
               <input name={attrs.name} value={$formData.includeData} hidden />
             </Form.Control>
           </Form.Field>
 
           <Alert.Root>
-            <Alert.Description class="flex items-center text-xs">
+            <Alert.描述 class="flex items-center text-xs">
               <SirenIcon class="mr-2 h-4 w-4" />
               System fields will be updated to the current user and timestamp.
-            </Alert.Description>
+            </Alert.描述>
           </Alert.Root>
-          <Form.Button type="submit" class="w-full" disabled={$createFromShareMutation.isPending}>
-            {#if $createFromShareMutation.isPending}
+          <Form.Button type="submit" class="w-full" disabled={$createFrom分享Mutation.isPending}>
+            {#if $createFrom分享Mutation.isPending}
               <LoaderCircleIcon class="mr-2 h-5 w-5 animate-spin" />
             {/if}
-            Create
+            创建
           </Form.Button>
         </div>
       </Card.Content>

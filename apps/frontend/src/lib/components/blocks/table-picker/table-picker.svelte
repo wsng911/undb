@@ -1,6 +1,6 @@
 <script lang="ts">
   import Check from "svelte-radix/Check.svelte"
-  import CaretSort from "svelte-radix/CaretSort.svelte"
+  import Caret排序 from "svelte-radix/Caret排序.svelte"
   import { tick } from "svelte"
   import * as Command from "$lib/components/ui/command/index.js"
   import * as Popover from "$lib/components/ui/popover/index.js"
@@ -17,16 +17,16 @@
 
   const dataService = getDataService()
 
-  const getTables = createQuery({
+  const get数据表 = createQuery({
     queryFn: async () => {
-      return dataService.table.getTables({ baseId })
+      return dataService.table.get数据表({ baseId })
     },
     queryKey: ["tables", baseId],
   })
 
   let open = false
-  $: open && $getTables.refetch()
-  $: tables = $getTables.data?.filter((t) => !!t) ?? []
+  $: open && $get数据表.refetch()
+  $: tables = $get数据表.data?.filter((t) => !!t) ?? []
 
   $: selectedValue = tables.find((t) => t.id === value)?.name ?? ""
 
@@ -57,7 +57,7 @@
       {:else}
         <span class="text-muted-foreground"> {$LL.table.common.select()} </span>
       {/if}
-      <CaretSort class="ml-2 h-4 w-4 shrink-0 opacity-50" />
+      <Caret排序 class="ml-2 h-4 w-4 shrink-0 opacity-50" />
     </Button>
   </Popover.Trigger>
   <Popover.Content class="max-h-[300px] overflow-y-auto p-0" sameWidth>
@@ -68,8 +68,8 @@
       }}
     >
       <Command.Input placeholder={$LL.table.common.search()} class="h-9 text-xs" />
-      <Command.Empty>{$LL.table.common.noTablesFound()}</Command.Empty>
-      <Command.Group>
+      <Command.Empty>{$LL.table.common.no数据表Found()}</Command.Empty>
+      <Command.分组>
         {#each tables as t}
           {#if t}
             <Command.Item
@@ -88,7 +88,7 @@
             </Command.Item>
           {/if}
         {/each}
-      </Command.Group>
+      </Command.分组>
     </Command.Root>
   </Popover.Content>
 </Popover.Root>

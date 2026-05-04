@@ -1,7 +1,7 @@
 <script lang="ts">
   import { getTable } from "$lib/store/table.store"
   import { hasPermission } from "$lib/store/space-member.store"
-  import CreateFormButton from "./create-form-button.svelte"
+  import 创建FormButton from "./create-form-button.svelte"
   import { SquareMousePointer } from "lucide-svelte"
   import { LL } from "@undb/i18n/client"
 
@@ -16,11 +16,11 @@
   >
     <div class="flex flex-col items-center gap-1 text-center">
       <SquareMousePointer class="text-primary h-10 w-10" />
-      <h3 class="text-sm font-bold tracking-tight">{$LL.table.form.noForms({tableName: $table.name.value})} </h3>
+      <h3 class="text-sm font-bold tracking-tight">{$LL.table.form.noForms({table名称: $table.name.value})} </h3>
 
       {#if $hasPermission("table:update")}
-        <p class="text-muted-foreground text-sm">{$LL.table.form.noFormsDescription()}</p>
-        <CreateFormButton />
+        <p class="text-muted-foreground text-sm">{$LL.table.form.noForms描述()}</p>
+        <创建FormButton />
       {/if}
     </div>
   </div>

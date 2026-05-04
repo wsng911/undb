@@ -1,6 +1,6 @@
 <script lang="ts">
   import { getTable } from "$lib/store/table.store"
-  import { getRecordsStore } from "$lib/store/records.store"
+  import { get记录Store } from "$lib/store/records.store"
   import { DateIsSameDay, type RecordDO, type DateField, type DateRangeField, DateFieldValue } from "@undb/table"
   import { type Writable } from "svelte/store"
   import { onMount } from "svelte"
@@ -26,7 +26,7 @@
   export let viewId: Readable<string | undefined>
 
   const table = getTable()
-  const store = getRecordsStore()
+  const store = get记录Store()
 
   const records = store.records
 
@@ -44,7 +44,7 @@
   $: selected = $isSelected(date)
   $: isSameMonth = $getIsSameMonth(date)
 
-  $: dateRecords = $records.filter((r) => {
+  $: date记录 = $records.filter((r) => {
     const spec = new DateIsSameDay(date, field.id)
     return spec.isSatisfiedBy(r)
   })
@@ -52,7 +52,7 @@
   $: displayField = $table.schema.getDefaultDisplayField().into(undefined)
 
   let containerEl: HTMLElement
-  let visibleRecords: RecordDO[] = []
+  let visible记录: RecordDO[] = []
   let remainingCount = 0
 
   function updateVisibleItems() {
@@ -62,8 +62,8 @@
     const containerHeight = containerEl.clientHeight
     const maxItems = Math.floor(containerHeight / itemHeight)
 
-    visibleRecords = dateRecords.slice(0, maxItems)
-    remainingCount = Math.max(0, dateRecords.length - maxItems)
+    visible记录 = date记录.slice(0, maxItems)
+    remainingCount = Math.max(0, date记录.length - maxItems)
   }
 
   onMount(() => {
@@ -80,7 +80,7 @@
 
   $: {
     // 当记录变化时重新计算
-    if (dateRecords) {
+    if (date记录) {
       updateVisibleItems()
     }
   }
@@ -149,7 +149,7 @@
     }
   }
 
-  function onCreateRecord(date: Date) {
+  function on创建Record(date: Date) {
     if (readonly || shareId) return
     defaultRecordValues.set({
       [field.id.value]: format(date, "yyyy-MM-dd"),
@@ -164,7 +164,7 @@
 <div
   use:setupDropTarget={date}
   on:click={() => calendarStore.select(date)}
-  on:dblclick={() => onCreateRecord(date)}
+  on:dblclick={() => on创建Record(date)}
   class={cn(
     "group relative h-full border-b border-r border-gray-200 bg-white p-2",
     ($calendarStore.dates.indexOf(date) + 1) % 7 === 0 && "border-r-0",
@@ -181,7 +181,7 @@
       on:click={(e) => {
         e.stopPropagation()
 
-        onCreateRecord(date)
+        on创建Record(date)
       }}
       class={cn(
         "absolute left-1 top-1 flex size-5 items-center justify-center rounded-sm border bg-white text-lg font-light text-gray-500 opacity-0 transition hover:bg-gray-100 group-hover:opacity-100",
@@ -214,7 +214,7 @@
           class="opacity-50"
         />
       {/if}
-      {#each visibleRecords as record (record.id.value)}
+      {#each visible记录 as record (record.id.value)}
         <CalendarViewMonthDateRecord {color} {date} {r} {record} {displayField} {field} {shareId} {readonly} />
       {/each}
     </div>

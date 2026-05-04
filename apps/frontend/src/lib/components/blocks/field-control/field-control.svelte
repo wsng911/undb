@@ -8,7 +8,7 @@
   import ReferenceControl from "./reference-control.svelte"
   import SelectControl from "./select-control.svelte"
   import RatingControl from "./rating-control.svelte"
-  import EmailControl from "./email-control.svelte"
+  import 邮箱Control from "./email-control.svelte"
   import AttachmentControl from "./attachment-control.svelte"
   import JsonControl from "./json-control.svelte"
   import CheckboxControl from "./checkbox-control.svelte"
@@ -57,7 +57,7 @@
     rollup: RollupField,
     select: SelectControl,
     rating: RatingControl,
-    email: EmailControl,
+    email: 邮箱Control,
     url: UrlControl,
     attachment: AttachmentControl,
     date: DateControl,

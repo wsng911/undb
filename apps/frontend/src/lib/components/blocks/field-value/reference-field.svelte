@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { ReferenceField } from "@undb/table"
-  import ForeignRecordsPickerDropdown from "../reference/foreign-records-picker-dropdown.svelte"
+  import Foreign记录PickerDropdown from "../reference/foreign-records-picker-dropdown.svelte"
   import { Button } from "$lib/components/ui/button"
   import { writable, type Writable } from "svelte/store"
   import { onMount } from "svelte"
@@ -28,7 +28,7 @@
 </script>
 
 <div class="flex gap-1 overflow-hidden">
-  <ForeignRecordsPickerDropdown
+  <Foreign记录PickerDropdown
     shouldUpdate
     onOpenChange={(open) => {
       if (!open) {
@@ -60,5 +60,5 @@
         + {$LL.table.record.reference.link()}
       </Button>
     {/if}
-  </ForeignRecordsPickerDropdown>
+  </Foreign记录PickerDropdown>
 </div>

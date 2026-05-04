@@ -4,12 +4,12 @@
   import { Loader2 } from "lucide-svelte"
   import * as Form from "$lib/components/ui/form"
   import { Input } from "$lib/components/ui/input"
-  import { addDashboardWidgetCommand, type IAddDashboardWidgetCommand } from "@undb/commands"
+  import { addDashboardWidgetCommand, type I添加DashboardWidgetCommand } from "@undb/commands"
   import { defaults } from "sveltekit-superforms"
   import { PlugIcon } from "lucide-svelte"
   import { createMutation } from "@tanstack/svelte-query"
   import { derived } from "svelte/store"
-  import { getNextName } from "@undb/utils"
+  import { getNext名称 } from "@undb/utils"
   import { toast } from "svelte-sonner"
   import { getDashboard, getDashboardWidgetItemsStore } from "$lib/store/dashboard.store"
   import { DashboardWidget, DashboardLayouts, COLS } from "@undb/dashboard"
@@ -24,8 +24,8 @@
   const dataService = getDataService()
 
   let widgets = derived([dashboard], ([$dashboard]) => $dashboard?.widgets.value ?? [])
-  let widgetNames = derived([widgets], ([$widgets]) => $widgets.map((w) => w.widget.name))
-  let name = derived([widgetNames], ([$widgetNames]) => getNextName($widgetNames, "Count"))
+  let widget名称s = derived([widgets], ([$widgets]) => $widgets.map((w) => w.widget.name))
+  let name = derived([widget名称s], ([$widget名称s]) => getNext名称($widget名称s, "Count"))
 
   export let onSuccess: () => void = () => {}
 
@@ -55,7 +55,7 @@
       validators: zodClient(addDashboardWidgetCommand),
       taintedMessage: null,
       invalidateAll: false,
-      onSubmit(input) {
+      on提交(input) {
         validateForm({ update: true })
       },
       onUpdate(event) {
@@ -82,7 +82,7 @@
       } else {
         await invalidate(`undb:dashboard:${$dashboard.id.value}`)
       }
-      toast.success("Created")
+      toast.success("创建d")
     },
     onError(error, variables, context) {
       toast.error(error.message)

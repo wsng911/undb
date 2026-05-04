@@ -26,10 +26,10 @@
   $: includeTime = field.includeTime
   $: internalDate = isString(value) ? parse(value) : isDate(value) ? parse(value.toISOString()) : undefined
   export let recordId: string
-  export let isEditing: boolean
+  export let is编辑ing: boolean
   export let onValueChange = (value: string | undefined) => {}
 
-  $: shouldConfirm = includeTime && value
+  $: should确认 = includeTime && value
 
   function save(value: string | Date | null) {
     $updateCell.mutate({
@@ -54,20 +54,20 @@
   })
 
   let el: HTMLInputElement
-  $: if (isEditing) {
+  $: if (is编辑ing) {
     if (el) {
       el.focus()
     }
   }
 
   let open = false
-  $: if (isEditing) {
+  $: if (is编辑ing) {
     open = true
   }
 </script>
 
 <div class={$$restProps.class}>
-  {#if isEditing}
+  {#if is编辑ing}
     <Popover.Root bind:open openFocus>
       <Popover.Trigger class="h-full w-full text-left outline-none ring-0">
         {#if value}
@@ -84,7 +84,7 @@
               value = undefined
             }
             onValueChange(value)
-            if (!shouldConfirm && value) {
+            if (!should确认 && value) {
               save(value)
             }
           }}
@@ -100,7 +100,7 @@
                 if (!value) return
                 value = new Date(new Date(value).setHours(v.hour, v.minute, 0, 0)).toISOString()
                 onValueChange(value)
-                if (!shouldConfirm) {
+                if (!should确认) {
                   save(value)
                 }
               }}
@@ -133,7 +133,7 @@
             >
           {/if}
         </div>
-        {#if shouldConfirm}
+        {#if should确认}
           <div class="flex items-center gap-1.5 border-t px-2 py-1">
             <Button
               class="w-full"

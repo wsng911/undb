@@ -1,6 +1,6 @@
 <script lang="ts">
   import { TableFactory, type IWidgetDTO } from "@undb/table"
-  import { GetDashboardWidgetShareTableStore } from "$houdini"
+  import { GetDashboardWidget分享TableStore } from "$houdini"
   import Widget from "../widget/widget.svelte"
   import { setTable } from "$lib/store/table.store"
   import { writable } from "svelte/store"
@@ -16,7 +16,7 @@
 
   const dataService = getDataService()
 
-  const shareStore = new GetDashboardWidgetShareTableStore()
+  const shareStore = new GetDashboardWidget分享TableStore()
 
   $: if (tableId) {
     if (shareId) {
@@ -30,7 +30,7 @@
     enabled: !!tableId && !shareId,
   })
 
-  $: table = shareId ? $shareStore.data?.tableByShareDashboard : $getTable.data
+  $: table = shareId ? $shareStore.data?.tableBy分享Dashboard : $getTable.data
   $: tableDo = table ? new TableFactory().fromJSON(table) : undefined
 
   $: if (tableDo) {

@@ -1,6 +1,6 @@
 <script lang="ts">
   import * as Tabs from "$lib/components/ui/tabs"
-  import { SettingsIcon, UsersIcon } from "lucide-svelte"
+  import { 设置Icon, UsersIcon } from "lucide-svelte"
   import type { LayoutData } from "./$types"
   import { queryParam, ssp } from "sveltekit-search-params"
   import { onMount } from "svelte"
@@ -34,7 +34,7 @@
   <main class="space-y-2 p-6">
     <div class="space-y-2">
       <h3 class="flex items-center text-xl">
-        <SettingsIcon class="mr-2 h-4 w-4" />
+        <设置Icon class="mr-2 h-4 w-4" />
         {$LL.setting.setting()}
       </h3>
     </div>
@@ -46,7 +46,7 @@
           {$LL.setting.members()}
         </Tabs.Trigger>
         <Tabs.Trigger value="settings">
-          <SettingsIcon class="mr-2 h-4 w-4" />
+          <设置Icon class="mr-2 h-4 w-4" />
           {$LL.setting.setting()}
         </Tabs.Trigger>
       </Tabs.List>

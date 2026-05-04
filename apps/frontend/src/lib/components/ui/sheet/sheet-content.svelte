@@ -9,9 +9,9 @@
     side?: Side
   }
 
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let side: $$Props["side"] = "right"
-  export { className as class }
+  export { class名称 as class }
   export let inTransition: $$Props["inTransition"] = fly
   export let inTransitionConfig: $$Props["inTransitionConfig"] = sheetTransitions[side ?? "right"].in
   export let outTransition: $$Props["outTransition"] = fly
@@ -25,15 +25,15 @@
     {inTransitionConfig}
     {outTransition}
     {outTransitionConfig}
-    class={cn(sheetVariants({ side }), className)}
+    class={cn(sheetVariants({ side }), class名称)}
     {...$$restProps}
   >
     <slot />
-    <SheetPrimitive.Close
+    <SheetPrimitive.关闭
       class="ring-offset-background focus:ring-ring data-[state=open]:bg-secondary absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:pointer-events-none"
     >
       <Cross2 class="h-4 w-4" />
-      <span class="sr-only">Close</span>
-    </SheetPrimitive.Close>
+      <span class="sr-only">关闭</span>
+    </SheetPrimitive.关闭>
   </SheetPrimitive.Content>
 </SheetPortal>

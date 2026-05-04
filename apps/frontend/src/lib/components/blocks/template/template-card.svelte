@@ -66,9 +66,9 @@
         </div>
       </div>
     </Card.Title>
-    <Card.Description class="line-clamp-2" title={template.description}>
+    <Card.描述 class="line-clamp-2" title={template.description}>
       {template.description}
-    </Card.Description>
+    </Card.描述>
   </Card.Header>
   <!-- <Card.Content class="p-0">
     <p>Card Content</p>
@@ -96,9 +96,9 @@
                 {template.name}
               </span>
             </Dialog.Title>
-            <Dialog.Description class="max-w-4xl">
+            <Dialog.描述 class="max-w-4xl">
               {template.description}
-            </Dialog.Description>
+            </Dialog.描述>
           </div>
           <div class="mr-10 flex flex-row gap-2">
             <div class="space-y-2">

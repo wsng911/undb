@@ -6,11 +6,11 @@ import Footer from "./dialog-footer.svelte"
 import Header from "./dialog-header.svelte"
 import Overlay from "./dialog-overlay.svelte"
 import Content from "./dialog-content.svelte"
-import Description from "./dialog-description.svelte"
+import 描述 from "./dialog-description.svelte"
 
 const Root = DialogPrimitive.Root
 const Trigger = DialogPrimitive.Trigger
-const Close = DialogPrimitive.Close
+const 关闭 = DialogPrimitive.关闭
 
 export {
   Root,
@@ -21,8 +21,8 @@ export {
   Trigger,
   Overlay,
   Content,
-  Description,
-  Close,
+  描述,
+  关闭,
   //
   Root as Dialog,
   Title as DialogTitle,
@@ -32,6 +32,6 @@ export {
   Trigger as DialogTrigger,
   Overlay as DialogOverlay,
   Content as DialogContent,
-  Description as DialogDescription,
-  Close as DialogClose,
+  描述 as Dialog描述,
+  关闭 as Dialog关闭,
 }

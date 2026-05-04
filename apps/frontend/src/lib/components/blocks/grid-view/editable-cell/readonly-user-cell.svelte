@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { CreatedByField, UpdatedByField, type ISingleUserFieldValue, type IUserFieldDisplayValue } from "@undb/table"
+  import { 创建dByField, UpdatedByField, type ISingleUserFieldValue, type IUserFieldDisplayValue } from "@undb/table"
   import UserFieldComponent from "$lib/components/blocks/field-value/user-field.svelte"
 
   export let tableId: string
-  export let field: CreatedByField | UpdatedByField
+  export let field: 创建dByField | UpdatedByField
   export let value: ISingleUserFieldValue
   export let displayValue: IUserFieldDisplayValue | null
   export let recordId: string

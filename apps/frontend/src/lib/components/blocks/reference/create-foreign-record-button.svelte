@@ -4,7 +4,7 @@
   import type { Readable } from "svelte/store"
   import type { TableDo } from "@undb/table"
   import { Button } from "$lib/components/ui/button"
-  import CreateRecord from "../create-record/create-record.svelte"
+  import 创建Record from "../create-record/create-record.svelte"
   import { ScrollArea } from "$lib/components/ui/scroll-area"
   import { formId } from "$lib/store/tab.store"
 
@@ -20,7 +20,7 @@
   <Sheet.Trigger asChild let:builder>
     <Button variant="outline" size="xs" builders={[builder]}>
       <PlusIcon class="mr-1 h-4 w-4" />
-      Create New Record
+      创建 New Record
     </Button>
   </Sheet.Trigger>
   <Sheet.Content
@@ -30,7 +30,7 @@
     <Sheet.Header class="border-b px-6 pb-2">
       <Sheet.Title class="flex items-center gap-1">
         <span>
-          Create Record for {$foreignTable.name.value}
+          创建 Record for {$foreignTable.name.value}
         </span>
 
         <span
@@ -43,7 +43,7 @@
 
     <div class="flex-1 overflow-hidden">
       <ScrollArea class="h-full overflow-auto px-6">
-        <CreateRecord
+        <创建Record
           onSuccess={(id) => {
             open = false
             onSuccess(id)
@@ -57,8 +57,8 @@
     </div>
 
     <Sheet.Footer class="border-t px-6 pt-4">
-      <Button variant="outline" type="button" on:click={() => (open = false)}>Cancel</Button>
-      <Button type="submit" form="createRecord">Create</Button>
+      <Button variant="outline" type="button" on:click={() => (open = false)}>取消</Button>
+      <Button type="submit" form="createRecord">创建</Button>
     </Sheet.Footer>
   </Sheet.Content>
 </Sheet.Root>

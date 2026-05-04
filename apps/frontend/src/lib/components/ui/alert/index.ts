@@ -1,7 +1,7 @@
 import { type VariantProps, tv } from "tailwind-variants"
 
 import Root from "./alert.svelte"
-import Description from "./alert-description.svelte"
+import 描述 from "./alert-description.svelte"
 import Title from "./alert-title.svelte"
 
 export const alertVariants = tv({
@@ -22,10 +22,10 @@ export type HeadingLevel = "h1" | "h2" | "h3" | "h4" | "h5" | "h6"
 
 export {
   Root,
-  Description,
+  描述,
   Title,
   //
   Root as Alert,
-  Description as AlertDescription,
+  描述 as Alert描述,
   Title as AlertTitle,
 }

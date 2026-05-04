@@ -1,7 +1,7 @@
 <script lang="ts">
   import { getTable } from "$lib/store/table.store"
   import { hasPermission } from "$lib/store/space-member.store"
-  import CreateRlsButton from "./create-rls-button.svelte"
+  import 创建RlsButton from "./create-rls-button.svelte"
   import { SquareMousePointer } from "lucide-svelte"
   import { LL } from '@undb/i18n/client'
 
@@ -21,9 +21,9 @@
       </h3>
       {#if $hasPermission("table:update")}
         <p class="text-muted-foreground text-sm">
-          {$LL.table.authz.noRecordLevelSecurityDescription()}
+          {$LL.table.authz.noRecordLevelSecurity描述()}
         </p>
-        <CreateRlsButton />
+        <创建RlsButton />
       {/if}
     </div>
   </div>

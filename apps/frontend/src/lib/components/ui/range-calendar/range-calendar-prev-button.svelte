@@ -7,8 +7,8 @@
   type $$Props = RangeCalendarPrimitive.PrevButtonProps
   type $$Events = RangeCalendarPrimitive.PrevButtonEvents
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
 <RangeCalendarPrimitive.PrevButton
@@ -16,7 +16,7 @@
   class={cn(
     buttonVariants({ variant: "outline" }),
     "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100",
-    className,
+    class名称,
   )}
   {...$$restProps}
   let:builder

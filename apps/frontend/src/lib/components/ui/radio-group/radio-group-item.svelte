@@ -1,30 +1,30 @@
 <script lang="ts">
-  import { RadioGroup as RadioGroupPrimitive } from "bits-ui"
+  import { Radio分组 as Radio分组Primitive } from "bits-ui"
   import Check from "svelte-radix/Check.svelte"
   import { cn } from "$lib/utils.js"
 
-  type $$Props = RadioGroupPrimitive.ItemProps & {
+  type $$Props = Radio分组Primitive.ItemProps & {
     value: string
   }
-  type $$Events = RadioGroupPrimitive.ItemEvents
+  type $$Events = Radio分组Primitive.ItemEvents
 
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let value: $$Props["value"]
-  export { className as class }
+  export { class名称 as class }
 </script>
 
-<RadioGroupPrimitive.Item
+<Radio分组Primitive.Item
   {value}
   class={cn(
     "border-primary text-primary focus-visible:ring-ring aspect-square h-4 w-4 rounded-full border shadow focus:outline-none focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-50",
-    className,
+    class名称,
   )}
   {...$$restProps}
   on:click
 >
   <div class="flex items-center justify-center">
-    <RadioGroupPrimitive.ItemIndicator>
+    <Radio分组Primitive.ItemIndicator>
       <Check class="fill-primary h-3.5 w-3.5" />
-    </RadioGroupPrimitive.ItemIndicator>
+    </Radio分组Primitive.ItemIndicator>
   </div>
-</RadioGroupPrimitive.Item>
+</Radio分组Primitive.Item>

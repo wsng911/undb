@@ -8,23 +8,23 @@
   import * as FormPrimitive from "formsnap"
   import { cn } from "$lib/utils.js"
 
-  type $$Props = FormPrimitive.FieldsetProps<T, U>
+  type $$Props = FormPrimitive.字段etProps<T, U>
 
   export let form: SuperForm<T>
   export let name: U
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
-<FormPrimitive.Fieldset
+<FormPrimitive.字段et
   {form}
   {name}
   let:constraints
   let:errors
   let:tainted
   let:value
-  class={cn("space-y-2", className)}
+  class={cn("space-y-2", class名称)}
 >
   <slot {constraints} {errors} {tainted} {value} />
-</FormPrimitive.Fieldset>
+</FormPrimitive.字段et>

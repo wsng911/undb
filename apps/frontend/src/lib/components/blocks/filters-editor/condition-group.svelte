@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { TableDo, FieldIdVo, type IConditionGroup, isFieldCondition, isGroup } from "@undb/table"
+  import { TableDo, FieldIdVo, type ICondition分组, isFieldCondition, is分组 } from "@undb/table"
   import FilterField from "./filter-field.svelte"
   import OpPicker from "./op-picker.svelte"
   import FilterInput from "./filter-input.svelte"
@@ -7,7 +7,7 @@
   import ConjunctionPicker from "./conjunction-picker.svelte"
 
   export let table: TableDo
-  export let value: IConditionGroup<any> | undefined = undefined
+  export let value: ICondition分组<any> | undefined = undefined
 </script>
 
 <div class={cn("space-y-2", $$restProps.class)}>
@@ -47,7 +47,7 @@
               />
             </div>
           </div>
-        {:else if isGroup(child)}
+        {:else if is分组(child)}
           <div class="space-y-2">
             <div class="grid grid-cols-12 gap-2">
               <ConjunctionPicker disabled class="col-span-2 bg-white text-center text-xs" value={value.conjunction} />

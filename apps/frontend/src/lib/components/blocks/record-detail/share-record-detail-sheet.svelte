@@ -16,7 +16,7 @@
 
   const record = createQuery(
     derived([table, r, page], ([$table, $recordId, $page]) => ({
-      queryKey: [$recordId, "get", $preferences.showHiddenFields],
+      queryKey: [$recordId, "get", $preferences.showHidden字段],
       queryFn: () => {
         return trpc.shareData.record.query({
           shareId: $page.params.shareId,

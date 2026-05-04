@@ -1,9 +1,9 @@
 <script lang="ts">
   import type { ReferenceField } from "@undb/table"
-  import ForeignRecordsPickerDropdown from "../../reference/foreign-records-picker-dropdown.svelte"
+  import Foreign记录PickerDropdown from "../../reference/foreign-records-picker-dropdown.svelte"
   import { Button } from "$lib/components/ui/button"
   import { writable, type Readable, type Writable } from "svelte/store"
-  import { getRecordsStore } from "$lib/store/records.store"
+  import { get记录Store } from "$lib/store/records.store"
   import { getTable } from "$lib/store/table.store"
   import { cn } from "$lib/utils"
   import { LL } from "@undb/i18n/client"
@@ -16,7 +16,7 @@
   export let value: string[] = []
   export let displayValue: string[]
   export let viewId: Readable<string | undefined>
-  export let isEditing: boolean
+  export let is编辑ing: boolean
   export let isSelected: boolean
   export let recordId: string
   export let onValueChange = (value: string[]) => {}
@@ -36,7 +36,7 @@
     hasValue = hasValueReactive
   }
 
-  const recordStore = getRecordsStore()
+  const recordStore = get记录Store()
 
   function onSuccess(id?: string) {
     if (id) {
@@ -48,7 +48,7 @@
 <div class={cn("overflow-hidden", $$restProps.class)}>
   <div class="flex w-full items-center justify-between gap-1">
     <div class="flex flex-1 items-center gap-1 truncate">
-      <ForeignRecordsPickerDropdown
+      <Foreign记录PickerDropdown
         shouldUpdate
         {readonly}
         onOpenChange={(open) => {
@@ -75,11 +75,11 @@
             >+ {$LL.table.record.reference.link()}</Button
           >
         {/if}
-      </ForeignRecordsPickerDropdown>
+      </Foreign记录PickerDropdown>
     </div>
 
-    {#if (isSelected || isEditing) && hasValueReactive && !readonly}
-      <ForeignRecordsPickerDropdown
+    {#if (isSelected || is编辑ing) && hasValueReactive && !readonly}
+      <Foreign记录PickerDropdown
         {readonly}
         {onValueChange}
         {onSuccess}
@@ -93,7 +93,7 @@
         let:builder
       >
         <Button variant="link" class="px-2" builders={[builder]}>+</Button>
-      </ForeignRecordsPickerDropdown>
+      </Foreign记录PickerDropdown>
     {/if}
   </div>
 </div>

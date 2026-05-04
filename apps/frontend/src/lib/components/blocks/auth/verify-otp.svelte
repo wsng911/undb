@@ -69,30 +69,30 @@
 </script>
 
 <section class="space-y-5">
-  <h1 class="text-center text-2xl font-bold">Enter One-time Password Code</h1>
+  <h1 class="text-center text-2xl font-bold">Enter One-time 密码 Code</h1>
   <OTPRoot
     bind:this={otpref}
     maxLength={6}
     bind:value
     autoFocus={true}
     onComplete={handleOtpComplete}
-    className="flex items-center gap-2"
+    class名称="flex items-center gap-2"
   >
     <div class="flex items-center">
       <OTPInput
         index={0}
-        className="relative flex h-20 w-16 items-center justify-center border-y border-r border-input text-3xl transition-all first:rounded-l-md first:border-l last:rounded-r-md"
-        focusClassName="z-10 ring-2 ring-ring ring-offset-background"
+        class名称="relative flex h-20 w-16 items-center justify-center border-y border-r border-input text-3xl transition-all first:rounded-l-md first:border-l last:rounded-r-md"
+        focusClass名称="z-10 ring-2 ring-ring ring-offset-background"
       />
       <OTPInput
         index={1}
-        className="relative flex h-20 w-16 items-center justify-center border-y border-r border-input text-3xl transition-all first:rounded-l-md first:border-l last:rounded-r-md"
-        focusClassName="z-10 ring-2 ring-ring ring-offset-background"
+        class名称="relative flex h-20 w-16 items-center justify-center border-y border-r border-input text-3xl transition-all first:rounded-l-md first:border-l last:rounded-r-md"
+        focusClass名称="z-10 ring-2 ring-ring ring-offset-background"
       />
       <OTPInput
         index={2}
-        className="relative flex h-20 w-16 items-center justify-center border-y border-r border-input text-3xl transition-all first:rounded-l-md first:border-l last:rounded-r-md"
-        focusClassName="z-10 ring-2 ring-ring ring-offset-background"
+        class名称="relative flex h-20 w-16 items-center justify-center border-y border-r border-input text-3xl transition-all first:rounded-l-md first:border-l last:rounded-r-md"
+        focusClass名称="z-10 ring-2 ring-ring ring-offset-background"
       />
     </div>
     <div class="mx-1">
@@ -101,18 +101,18 @@
     <div class="flex items-center">
       <OTPInput
         index={3}
-        className="relative flex h-20 w-16 items-center justify-center border-y border-r border-input text-3xl transition-all first:rounded-l-md first:border-l last:rounded-r-md"
-        focusClassName="z-10 ring-2 ring-ring ring-offset-background"
+        class名称="relative flex h-20 w-16 items-center justify-center border-y border-r border-input text-3xl transition-all first:rounded-l-md first:border-l last:rounded-r-md"
+        focusClass名称="z-10 ring-2 ring-ring ring-offset-background"
       />
       <OTPInput
         index={4}
-        className="relative flex h-20 w-16 items-center justify-center border-y border-r border-input text-3xl transition-all first:rounded-l-md first:border-l last:rounded-r-md"
-        focusClassName="z-10 ring-2 ring-ring ring-offset-background"
+        class名称="relative flex h-20 w-16 items-center justify-center border-y border-r border-input text-3xl transition-all first:rounded-l-md first:border-l last:rounded-r-md"
+        focusClass名称="z-10 ring-2 ring-ring ring-offset-background"
       />
       <OTPInput
         index={5}
-        className="relative flex h-20 w-16 items-center justify-center border-y border-r border-input text-3xl transition-all first:rounded-l-md first:border-l last:rounded-r-md"
-        focusClassName="z-10 ring-2 ring-ring ring-offset-background"
+        class名称="relative flex h-20 w-16 items-center justify-center border-y border-r border-input text-3xl transition-all first:rounded-l-md first:border-l last:rounded-r-md"
+        focusClass名称="z-10 ring-2 ring-ring ring-offset-background"
       />
     </div>
   </OTPRoot>

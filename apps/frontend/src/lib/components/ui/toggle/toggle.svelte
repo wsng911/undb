@@ -9,16 +9,16 @@
   }
   type $$Events = TogglePrimitive.Events
 
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let variant: $$Props["variant"] = "default"
   export let size: $$Props["size"] = "default"
   export let pressed: $$Props["pressed"] = undefined
-  export { className as class }
+  export { class名称 as class }
 </script>
 
 <TogglePrimitive.Root
   bind:pressed
-  class={cn(toggleVariants({ variant, size, className }))}
+  class={cn(toggleVariants({ variant, size, class名称 }))}
   {...$$restProps}
   on:click
   on:keydown

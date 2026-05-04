@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte"
-  import Sortable from "sortablejs"
+  import 排序able from "sortablejs"
   import {
     FieldIdVo,
     type IColors,
@@ -19,7 +19,7 @@
   import { PlusIcon } from "lucide-svelte"
   import { Button } from "$lib/components/ui/button"
   import * as Popover from "$lib/components/ui/popover"
-  import OptionEditor from "../option/option-editor.svelte"
+  import Option编辑or from "../option/option-editor.svelte"
   import { invalidate } from "$app/navigation"
   import type { Writable } from "svelte/store"
   import { LL } from "@undb/i18n/client"
@@ -55,7 +55,7 @@
 
   onMount(() => {
     if (!shareId) {
-      new Sortable(lanesContainer, {
+      new 排序able(lanesContainer, {
         animation: 150,
         ghostClass: "bg-gray-100",
         handle: ".lane-handle", // 添加一个句柄类，用于拖拽
@@ -141,7 +141,7 @@
             </Button>
           </Popover.Trigger>
           <Popover.Content sameWidth>
-            <OptionEditor bind:name bind:color />
+            <Option编辑or bind:name bind:color />
             <Button
               size="sm"
               disabled={!name || !color || $updateFieldMudation.isPending}

@@ -2,7 +2,7 @@
   import * as Popover from "$lib/components/ui/popover/index.js"
   import { Button } from "$lib/components/ui/button/index.js"
   import { FilterIcon, FilterXIcon } from "lucide-svelte"
-  import FiltersEditor from "../filters-editor/filters-editor.svelte"
+  import 筛选编辑or from "../filters-editor/filters-editor.svelte"
   import { getTable } from "$lib/store/table.store"
   import { LoaderCircleIcon } from "lucide-svelte"
   import { createMutation, useQueryClient } from "@tanstack/svelte-query"
@@ -12,9 +12,9 @@
   import {
     getIsFilterableFieldType,
     parseValidViewFilter,
-    type IViewFilterGroup,
+    type IViewFilter分组,
     type IViewFilterOptionSchema,
-    type MaybeConditionGroup,
+    type MaybeCondition分组,
   } from "@undb/table"
   import { hasPermission } from "$lib/store/space-member.store"
   import type { Readable } from "svelte/store"
@@ -29,10 +29,10 @@
   $: filter = view?.filter.into(undefined)
   $: count = filter?.count ?? 0
 
-  const value = writable<MaybeConditionGroup<IViewFilterOptionSchema> | undefined>()
+  const value = writable<MaybeCondition分组<IViewFilterOptionSchema> | undefined>()
   $: validValue = $value ? parseValidViewFilter($table.schema, $value) : undefined
 
-  $: $table, value.set(filter?.toMaybeConditionGroup())
+  $: $table, value.set(filter?.toMaybeCondition分组())
 
   let open = false
 
@@ -41,7 +41,7 @@
   const dataService = getDataService()
 
   const mutation = createMutation({
-    mutationKey: ["table", $table.id.value, "setFilters"],
+    mutationKey: ["table", $table.id.value, "set筛选"],
     mutationFn: dataService.table.view.setFilter,
     onSuccess: async () => {
       await invalidate(`undb:table:${$table.id.value}`)
@@ -51,7 +51,7 @@
     },
   })
 
-  const handleSubmit = (filter?: IViewFilterGroup) => {
+  const handle提交 = (filter?: IViewFilter分组) => {
     if (!filter) return
     $mutation.mutate({
       filter,
@@ -81,18 +81,18 @@
     {#if $value?.children.length}
       <div class="text-muted-foreground px-4 py-3 pb-0 text-xs">{$LL.table.common.filters()}</div>
     {/if}
-    <FiltersEditor
+    <筛选编辑or
       {readonly}
       bind:value={$value}
       table={$table}
-      on:submit={(e) => handleSubmit(e.detail)}
+      on:submit={(e) => handle提交(e.detail)}
       filter={(field) => getIsFilterableFieldType(field.type)}
     >
       <Button
         size="sm"
         disabled={readonly || $mutation.isPending}
         variant="outline"
-        on:click={() => handleSubmit(validValue)}
+        on:click={() => handle提交(validValue)}
         slot="footer"
       >
         {#if $mutation.isPending}
@@ -107,6 +107,6 @@
           {$LL.table.common.filter.empty()}
         </h3>
       </div>
-    </FiltersEditor>
+    </筛选编辑or>
   </Popover.Content>
 </Popover.Root>

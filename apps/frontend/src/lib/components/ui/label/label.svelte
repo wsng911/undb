@@ -4,12 +4,12 @@
 
   type $$Props = LabelPrimitive.Props
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
 <LabelPrimitive.Root
-  class={cn("text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70", className)}
+  class={cn("text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70", class名称)}
   {...$$restProps}
 >
   <slot />

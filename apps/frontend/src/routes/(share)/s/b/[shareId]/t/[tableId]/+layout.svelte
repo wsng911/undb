@@ -7,10 +7,10 @@
   import { goto } from "$app/navigation"
 
   export let data: LayoutData
-  $: tableStore = data.getBaseTableShareData
+  $: tableStore = data.getBaseTable分享Data
 
   $: fetching = $tableStore.fetching
-  $: tableDTO = $tableStore.data?.tableByShareBase
+  $: tableDTO = $tableStore.data?.tableBy分享Base
   $: hasError = $tableStore.errors?.length
   $: share = $tableStore.data?.share
 

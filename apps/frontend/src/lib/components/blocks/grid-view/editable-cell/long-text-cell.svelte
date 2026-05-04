@@ -14,7 +14,7 @@
   export let field: LongTextField
   export let value: string
   export let recordId: string
-  export let isEditing: boolean
+  export let is编辑ing: boolean
   export let isSelected: boolean
   export let readonly: boolean
   export let onValueChange: (value: string) => void
@@ -27,7 +27,7 @@
     onSuccess(data, variables, context) {
       el?.blur()
       open = false
-      gridViewStore.exitEditing()
+      gridViewStore.exit编辑ing()
       onValueChange(value)
     },
     onError(error: Error) {
@@ -36,7 +36,7 @@
   })
 
   let el: HTMLTextAreaElement
-  $: if (isEditing) {
+  $: if (is编辑ing) {
     if (el) {
       el.focus()
     }
@@ -47,7 +47,7 @@
 
 {#if field.allowRichText}
   <div class={cn("relative h-full overflow-hidden", $$restProps.class)}>
-    {#if isEditing || isSelected}
+    {#if is编辑ing || isSelected}
       <div class="flex h-full w-full items-center justify-between gap-1 overflow-hidden">
         <button
           type="button"
@@ -69,15 +69,15 @@
     {/if}
   </div>
 {:else}
-  <div class={cn("relative", $$restProps.class, isEditing && "border-none")}>
-    {#if isEditing}
+  <div class={cn("relative", $$restProps.class, is编辑ing && "border-none")}>
+    {#if is编辑ing}
       <div class="absolute -bottom-10 left-0 right-0 top-0">
         <textarea
           rows={3}
           bind:this={el}
           bind:value
           on:blur={() => {
-            gridViewStore.exitEditing()
+            gridViewStore.exit编辑ing()
           }}
           class={cn(
             $$restProps.class,

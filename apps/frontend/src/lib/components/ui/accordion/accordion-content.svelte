@@ -5,17 +5,17 @@
 
   type $$Props = AccordionPrimitive.ContentProps
 
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let transition: $$Props["transition"] = slide
   export let transitionConfig: $$Props["transitionConfig"] = {
     duration: 200,
   }
 
-  export { className as class }
+  export { class名称 as class }
 </script>
 
 <AccordionPrimitive.Content
-  class={cn("overflow-hidden text-sm", className)}
+  class={cn("overflow-hidden text-sm", class名称)}
   {transition}
   {transitionConfig}
   {...$$restProps}

@@ -1,6 +1,6 @@
 <script lang="ts">
   import Check from "svelte-radix/Check.svelte"
-  import CaretSort from "svelte-radix/CaretSort.svelte"
+  import Caret排序 from "svelte-radix/Caret排序.svelte"
   import { tick } from "svelte"
   import * as Command from "$lib/components/ui/command/index.js"
   import * as Popover from "$lib/components/ui/popover/index.js"
@@ -60,17 +60,17 @@
             <UserMacro {value} />
           {/if}
         </div>
-        <CaretSort class="ml-2 h-4 w-4 shrink-0 opacity-50" />
+        <Caret排序 class="ml-2 h-4 w-4 shrink-0 opacity-50" />
       </Button>
     </slot>
   </Popover.Trigger>
   <Popover.Content class="max-h-[400px] p-0" {sameWidth}>
     <Command.Root shouldFilter={false}>
-      <Command.Input bind:value={q} placeholder="Search user by email or username..." class="h-9" />
+      <Command.Input bind:value={q} placeholder="搜索 user by email or username..." class="h-9" />
       {#if !$store.fetching}
         <Command.Empty>No User found.</Command.Empty>
       {/if}
-      <Command.Group>
+      <Command.分组>
         {#if $store.fetching}
           <div class="space-y-2">
             <Skeleton class="h-[20px]" />
@@ -123,7 +123,7 @@
             </div>
           </Command.Item>
         {/each}
-      </Command.Group>
+      </Command.分组>
     </Command.Root>
   </Popover.Content>
 </Popover.Root>

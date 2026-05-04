@@ -4,10 +4,10 @@
 
   type $$Props = HTMLAttributes<HTMLDivElement>
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
-<div class={cn("flex flex-col space-y-1.5 p-6", className)} {...$$restProps}>
+<div class={cn("flex flex-col space-y-1.5 p-6", class名称)} {...$$restProps}>
   <slot />
 </div>

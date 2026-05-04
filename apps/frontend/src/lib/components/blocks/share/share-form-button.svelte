@@ -1,7 +1,7 @@
 <script lang="ts">
-  import ShareButton from "./share-button.svelte"
+  import 分享Button from "./share-button.svelte"
 
   export let formId: string
 </script>
 
-<ShareButton type="form" id={formId} />
+<分享Button type="form" id={formId} />

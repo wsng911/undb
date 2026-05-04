@@ -3,14 +3,14 @@
   import DashboardWidgets from "$lib/components/blocks/dashboard/dashboard-widgets.svelte"
   import { getDashboard } from "$lib/store/dashboard.store"
   import { GaugeIcon } from "lucide-svelte"
-  import { setShareId } from "$lib/store/share.store.svelte"
+  import { set分享Id } from "$lib/store/share.store.svelte"
 
   const dashboard = getDashboard()
 
   const shareId = $page.params.shareId
 
   $: if (shareId) {
-    setShareId(shareId)
+    set分享Id(shareId)
   }
 </script>
 

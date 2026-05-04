@@ -47,7 +47,7 @@
           }
         }}
       />
-      <Label for="single" class="text-xs font-normal">{$LL.table.field.user.allowAddMultiple()}</Label>
+      <Label for="single" class="text-xs font-normal">{$LL.table.field.user.allow添加Multiple()}</Label>
     </div>
 
     <div use:autoAnimate>
@@ -55,8 +55,8 @@
         {#if initialMultiple && !multiple}
           <Alert.Root class="border-yellow-500 bg-yellow-50">
             <Alert.Title>{$LL.table.field.user.changeFromMultipleToSingle()}</Alert.Title>
-            <Alert.Description class="text-xs"
-              >{$LL.table.field.user.changeFromMultipleToSingleDescription()}</Alert.Description
+            <Alert.描述 class="text-xs"
+              >{$LL.table.field.user.changeFromMultipleToSingle描述()}</Alert.描述
             >
           </Alert.Root>
         {/if}

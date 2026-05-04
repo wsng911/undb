@@ -8,26 +8,26 @@
   import { defaults, superForm } from "sveltekit-superforms"
   import { zodClient } from "sveltekit-superforms/adapters"
   import * as Form from "$lib/components/ui/form"
-  import PasswordInput from "$lib/components/ui/input/password-input.svelte"
+  import 密码Input from "$lib/components/ui/input/password-input.svelte"
   import { LoaderCircleIcon } from "lucide-svelte"
   import { page } from "$app/stores"
 
   const schema = z
     .object({
       password: z.string(),
-      confirmPassword: z.string(),
+      confirm密码: z.string(),
     })
     .refine((data) => {
-      if (data.password !== data.confirmPassword) {
-        throw new Error("Passwords do not match")
+      if (data.password !== data.confirm密码) {
+        throw new Error("密码s do not match")
       }
       return data
     })
 
-  type ResetPasswordSchema = z.infer<typeof schema>
+  type Reset密码Schema = z.infer<typeof schema>
 
-  const resetPasswordMutation = createMutation({
-    mutationFn: async (input: ResetPasswordSchema) => {
+  const reset密码Mutation = createMutation({
+    mutationFn: async (input: Reset密码Schema) => {
       const { ok } = await fetch("/api/reset-password/" + $page.params.token, {
         method: "POST",
         body: JSON.stringify({ password: input.password }),
@@ -46,7 +46,7 @@
     defaults(
       {
         password: "",
-        confirmPassword: "",
+        confirm密码: "",
       },
       zodClient(schema),
     ),
@@ -62,7 +62,7 @@
           return
         }
 
-        await $resetPasswordMutation.mutateAsync(event.form.data)
+        await $reset密码Mutation.mutateAsync(event.form.data)
       },
     },
   )
@@ -78,7 +78,7 @@
     <Card.Root class="mx-auto">
       <Card.Header>
         <Card.Title class="text-2xl">Reset password</Card.Title>
-        <Card.Description>Enter your new password to reset your password.</Card.Description>
+        <Card.描述>Enter your new password to reset your password.</Card.描述>
       </Card.Header>
       <Card.Content>
         <div class="grid gap-4">
@@ -86,33 +86,33 @@
             <Form.Field {form} name="password">
               <Form.Control let:attrs>
                 <div class="flex justify-between">
-                  <Label for="password">Password</Label>
+                  <Label for="password">密码</Label>
                 </div>
-                <PasswordInput {...attrs} id="password" placeholder="*****" bind:value={$formData.password} />
+                <密码Input {...attrs} id="password" placeholder="*****" bind:value={$formData.password} />
               </Form.Control>
-              <Form.Description />
+              <Form.描述 />
               <Form.FieldErrors />
             </Form.Field>
           </div>
           <div class="grid gap-2">
-            <Form.Field {form} name="confirmPassword">
+            <Form.Field {form} name="confirm密码">
               <Form.Control let:attrs>
                 <div class="flex justify-between">
-                  <Label for="confirmPassword">Confirm Password</Label>
+                  <Label for="confirm密码">确认 密码</Label>
                 </div>
-                <PasswordInput
+                <密码Input
                   {...attrs}
-                  id="confirmPassword"
+                  id="confirm密码"
                   placeholder="*****"
-                  bind:value={$formData.confirmPassword}
+                  bind:value={$formData.confirm密码}
                 />
               </Form.Control>
-              <Form.Description />
+              <Form.描述 />
               <Form.FieldErrors />
             </Form.Field>
           </div>
-          <Form.Button type="submit" class="w-full" disabled={$resetPasswordMutation.isPending}>
-            {#if $resetPasswordMutation.isPending}
+          <Form.Button type="submit" class="w-full" disabled={$reset密码Mutation.isPending}>
+            {#if $reset密码Mutation.isPending}
               <LoaderCircleIcon class="mr-2 h-5 w-5 animate-spin" />
             {/if}
             Reset password

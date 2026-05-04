@@ -19,7 +19,7 @@ export class TemplateStore {
   templates = $state<Record<string, TemplateDTO>>({})
   savedTemplateIds = $state<string[]>([])
 
-  isTemplateSaved = (id: string) => {
+  isTemplate保存d = (id: string) => {
     return this.savedTemplateIds.includes(id)
   }
 

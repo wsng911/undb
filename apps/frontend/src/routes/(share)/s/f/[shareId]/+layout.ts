@@ -1,14 +1,14 @@
-import { GetFormShareDataStore } from "$houdini"
+import { GetForm分享DataStore } from "$houdini"
 import type { LayoutLoad } from "./$types"
 
 export const prerender = "auto"
 
 export const load: LayoutLoad = async (event) => {
-  const getFormShareData = new GetFormShareDataStore()
+  const getForm分享Data = new GetForm分享DataStore()
 
-  await getFormShareData.fetch({ event, variables: { shareId: event.params.shareId } })
+  await getForm分享Data.fetch({ event, variables: { shareId: event.params.shareId } })
 
   return {
-    getFormShareData,
+    getForm分享Data,
   }
 }

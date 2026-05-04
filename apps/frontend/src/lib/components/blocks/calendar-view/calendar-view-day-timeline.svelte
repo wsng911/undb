@@ -1,7 +1,7 @@
 <script lang="ts">
   import {
-    type IRecordsDTO,
-    Records,
+    type I记录DTO,
+    记录,
     type CalendarView,
     type DateField,
     type DateRangeField,
@@ -11,7 +11,7 @@
   import { derived, type Readable } from "svelte/store"
   import type { Writable } from "svelte/store"
   import { calendarStore, HOURS } from "$lib/store/calendar.store"
-  import { createRecordsStore, defaultRecordValues, setRecordsStore } from "$lib/store/records.store"
+  import { create记录Store, defaultRecordValues, set记录Store } from "$lib/store/records.store"
   import { trpc } from "$lib/trpc/client"
   import { createQuery } from "@tanstack/svelte-query"
   import { queryParam } from "sveltekit-search-params"
@@ -107,7 +107,7 @@
 
   const dataService = getDataService()
 
-  const getRecords = createQuery(
+  const get记录 = createQuery(
     derived([t, viewId, q, date], ([$table, $viewId, $q, $date]) => {
       const view = $table.views.getViewById($viewId)
       return {
@@ -127,7 +127,7 @@
               },
             })
           }
-          return dataService.records.getRecords({
+          return dataService.records.get记录({
             tableId: $table?.id.value,
             viewId: $viewId,
             filters: {
@@ -140,13 +140,13 @@
     }),
   )
 
-  $: records = (($getRecords.data as any)?.records as IRecordsDTO) ?? []
+  $: records = (($get记录.data as any)?.records as I记录DTO) ?? []
 
-  const store = createRecordsStore()
-  setRecordsStore(store)
+  const store = create记录Store()
+  set记录Store(store)
 
-  $: if ($getRecords.isSuccess) {
-    store.setRecords(Records.fromJSON($t, records), $getRecords.dataUpdatedAt)
+  $: if ($get记录.isSuccess) {
+    store.set记录(记录.fromJSON($t, records), $get记录.dataUpdatedAt)
   }
 
   // 添加新的类型和函数
@@ -220,7 +220,7 @@
     const groups: EventPosition[][] = []
 
     for (const position of positions) {
-      let foundGroup = false
+      let found分组 = false
       for (const group of groups) {
         const hasOverlap = group.some(
           (groupEvent) => !(position.end <= groupEvent.start || position.start >= groupEvent.end),
@@ -228,12 +228,12 @@
 
         if (hasOverlap) {
           group.push(position)
-          foundGroup = true
+          found分组 = true
           break
         }
       }
 
-      if (!foundGroup) {
+      if (!found分组) {
         groups.push([position])
       }
     }

@@ -1,6 +1,6 @@
 <script lang="ts">
   import * as Popover from "$lib/components/ui/popover"
-  import ForeignRecordsPicker from "./foreign-records-picker.svelte"
+  import Foreign记录Picker from "./foreign-records-picker.svelte"
   import { derived, writable } from "svelte/store"
   import { ReferenceField, TableFactory } from "@undb/table"
   import Button from "$lib/components/ui/button/button.svelte"
@@ -56,7 +56,7 @@
       </div>
     {/if}
     {#if $foreignTable}
-      <ForeignRecordsPicker
+      <Foreign记录Picker
         {readonly}
         {r}
         {shouldUpdate}

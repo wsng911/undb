@@ -55,18 +55,18 @@
   <form class="space-y-4" method="POST" use:enhance>
     <Form.Field {form} name="name">
       <Form.Control let:attrs>
-        <Form.Label>Name</Form.Label>
+        <Form.Label>名称</Form.Label>
         <Input autofocus {...attrs} bind:value={$formData.name} />
       </Form.Control>
-      <Form.Description />
+      <Form.描述 />
       <Form.FieldErrors />
     </Form.Field>
 
     <Form.FormButton disabled={$updateTableMutation.isPending} class="w-full">
       {#if $updateTableMutation.isPending}
-        <Loader2 className="w-4 h-4 animate-spin" />
+        <Loader2 class名称="w-4 h-4 animate-spin" />
       {/if}
-      Submit
+      提交
     </Form.FormButton>
   </form>
 </div>

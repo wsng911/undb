@@ -4,11 +4,11 @@
 
   type $$Props = CalendarPrimitive.HeadingProps
 
-  let className: string | undefined | null = undefined
-  export { className as class }
+  let class名称: string | undefined | null = undefined
+  export { class名称 as class }
 </script>
 
-<CalendarPrimitive.Heading let:headingValue class={cn("text-sm font-medium", className)} {...$$restProps}>
+<CalendarPrimitive.Heading let:headingValue class={cn("text-sm font-medium", class名称)} {...$$restProps}>
   <slot {headingValue}>
     {headingValue}
   </slot>

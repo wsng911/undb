@@ -2,7 +2,7 @@
   import * as Resizable from "$lib/components/ui/resizable"
 
   import FormDisplay from "./form-display.svelte"
-  import FormFieldsEditor from "./form-fields-editor.svelte"
+  import Form字段编辑or from "./form-fields-editor.svelte"
   import { getTable } from "$lib/store/table.store"
   import ScrollArea from "$lib/components/ui/scroll-area/scroll-area.svelte"
   import { formId } from "$lib/store/tab.store"
@@ -13,7 +13,7 @@
   $: form = $formId ? forms?.props.find((f) => f.id === $formId) : forms?.props?.[0]
 </script>
 
-<Resizable.PaneGroup direction="horizontal">
+<Resizable.Pane分组 direction="horizontal">
   <Resizable.Pane defaultSize={70}>
     {#if form}
       <FormDisplay bind:form />
@@ -21,11 +21,11 @@
   </Resizable.Pane>
   <Resizable.Handle />
   <Resizable.Pane defaultSize={30}>
-    <Resizable.PaneGroup direction="vertical">
+    <Resizable.Pane分组 direction="vertical">
       <Resizable.Pane defaultSize={50}>
         {#if form}
           <ScrollArea class="h-full w-full">
-            <FormFieldsEditor bind:form />
+            <Form字段编辑or bind:form />
           </ScrollArea>
         {/if}
       </Resizable.Pane>
@@ -35,6 +35,6 @@
           <FormOption bind:form />
         {/if}
       </Resizable.Pane>
-    </Resizable.PaneGroup>
+    </Resizable.Pane分组>
   </Resizable.Pane>
-</Resizable.PaneGroup>
+</Resizable.Pane分组>

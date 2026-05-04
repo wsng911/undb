@@ -18,12 +18,12 @@
 
   const record = createQuery(
     derived([table, r, preferences], ([$table, $recordId, $preferences]) => ({
-      queryKey: [$recordId, "get", $preferences.showHiddenFields],
+      queryKey: [$recordId, "get", $preferences.showHidden字段],
       queryFn: () =>
         dataService.records.getRecordById({
           tableId: $table?.id.value,
           id: $recordId!,
-          ignoreView: $preferences.showHiddenFields,
+          ignoreView: $preferences.showHidden字段,
         }),
       enabled: !!$recordId,
     })),

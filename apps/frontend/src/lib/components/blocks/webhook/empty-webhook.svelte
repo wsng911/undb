@@ -1,6 +1,6 @@
 <script lang="ts">
   import { getTable } from "$lib/store/table.store"
-  import CreateWebhookButton from "./create-webhook-button.svelte"
+  import 创建WebhookButton from "./create-webhook-button.svelte"
   import { hasPermission } from "$lib/store/space-member.store"
   import { SquareMousePointer } from "lucide-svelte"
   import { LL } from "@undb/i18n/client"
@@ -18,8 +18,8 @@
       <SquareMousePointer class="text-primary h-10 w-10" />
       <h3 class="text-xs font-bold tracking-tight">{$LL.webhook.noWebhooks({ table: $table.name.value })}</h3>
       {#if $hasPermission("table:update")}
-        <p class="text-muted-foreground text-sm">{$LL.webhook.noWebhooksDescription()}</p>
-        <CreateWebhookButton />
+        <p class="text-muted-foreground text-sm">{$LL.webhook.noWebhooks描述()}</p>
+        <创建WebhookButton />
       {/if}
     </div>
   </div>

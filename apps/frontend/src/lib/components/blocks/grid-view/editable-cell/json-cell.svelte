@@ -3,7 +3,7 @@
   import type { JsonField, JsonValue } from "@undb/table"
   import { Maximize2Icon } from "lucide-svelte"
   import * as Dialog from "$lib/components/ui/dialog"
-  import { type OnChange, type Content, JSONEditor, Mode } from "svelte-jsoneditor"
+  import { type OnChange, type Content, JSON编辑or, Mode } from "svelte-jsoneditor"
   import { trpc } from "$lib/trpc/client"
   import { createMutation } from "@tanstack/svelte-query"
   import { toast } from "svelte-sonner"
@@ -82,7 +82,7 @@
         </button>
       </Dialog.Trigger>
       <Dialog.Content class="max-h-[calc(100vh-40px)] max-w-3xl overflow-y-auto p-2 md:w-[700px]">
-        <JSONEditor
+        <JSON编辑or
           {content}
           onChange={handleChange}
           mode={Mode.text}

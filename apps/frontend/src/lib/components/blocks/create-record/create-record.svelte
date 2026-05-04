@@ -10,10 +10,10 @@
   import { FormIdVO, ID_TYPE, RecordDO, RecordIdVO, TableDo } from "@undb/table"
   import autoAnimate from "@formkit/auto-animate"
   import { cn } from "$lib/utils"
-  import { defaultRecordValues, getRecordsStore } from "$lib/store/records.store"
+  import { defaultRecordValues, get记录Store } from "$lib/store/records.store"
   import { useMediaQuery } from "$lib/store/media-query.store"
   import IdControl from "../field-control/id-control.svelte"
-  import type { ICreateRecordCommand, ICreateRecordCommandOutput } from "@undb/commands"
+  import type { I创建RecordCommand, I创建RecordCommandOutput } from "@undb/commands"
   import { onMount } from "svelte"
   import { LL } from "@undb/i18n/client"
   import { getDataService } from "$lib/store/data-service.store"
@@ -26,7 +26,7 @@
   //   }
   // })
 
-  const recordsStore = getRecordsStore()
+  const recordsStore = get记录Store()
   export let table: Readable<TableDo>
   const schema = $table.schema.getMutableSchema()
 
@@ -46,7 +46,7 @@
     derived([table], ([$table]) => ({
       mutationFn: dataService.records.createRecord,
       mutationKey: [$table.id.value, "createRecord"],
-      onSuccess: (data: ICreateRecordCommandOutput) => {
+      onSuccess: (data: I创建RecordCommandOutput) => {
         client.invalidateQueries({
           queryKey: ["records", $table.id.value],
         })
@@ -92,7 +92,7 @@
     validators: zodClient(schema),
     resetForm: false,
     invalidateAll: false,
-    onSubmit(event) {
+    on提交(event) {
       validateForm({ update: true })
     },
     // onChange(event) {
@@ -115,7 +115,7 @@
   $: disabled = !!$allErrors.length
 
   $: fields = $table
-    .getOrderedMutableFields(formId ? new FormIdVO(formId) : undefined)
+    .getOrderedMutable字段(formId ? new FormIdVO(formId) : undefined)
     // TODO: get creatable fields
     .filter((f) => f.type !== "button")
 

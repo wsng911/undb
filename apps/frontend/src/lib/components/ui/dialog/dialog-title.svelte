@@ -4,10 +4,10 @@
 
   type $$Props = DialogPrimitive.TitleProps
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
-<DialogPrimitive.Title class={cn("text-lg font-semibold leading-none tracking-tight", className)} {...$$restProps}>
+<DialogPrimitive.Title class={cn("text-lg font-semibold leading-none tracking-tight", class名称)} {...$$restProps}>
   <slot />
 </DialogPrimitive.Title>

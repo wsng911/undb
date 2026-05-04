@@ -5,7 +5,7 @@
   import FieldPicker from "../field-picker/field-picker.svelte"
   import { defaults, superForm } from "sveltekit-superforms"
   import { zodClient } from "sveltekit-superforms/adapters"
-  import CreateFieldButton from "../create-field/create-field-button.svelte"
+  import 创建FieldButton from "../create-field/create-field-button.svelte"
   import { trpc } from "$lib/trpc/client"
   import { createMutation } from "@tanstack/svelte-query"
   import { toast } from "svelte-sonner"
@@ -18,7 +18,7 @@
   const table = getTable()
   export let readonly = false
 
-  $: fields = $table.schema.getGalleryFields()
+  $: fields = $table.schema.getGallery字段()
 
   export let view: GalleryView
 
@@ -83,7 +83,7 @@
   </form>
 
   {#if !readonly}
-    <CreateFieldButton class="w-full" variant="secondary" />
+    <创建FieldButton class="w-full" variant="secondary" />
 
     <div class="flex w-full justify-end">
       <Button

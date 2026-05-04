@@ -1,6 +1,6 @@
 <script lang="ts">
   import type {
-    CreatedByField,
+    创建dByField,
     ISingleUserFieldValue,
     IUserFieldDisplayValue,
     UpdatedByField,
@@ -9,7 +9,7 @@
   import UserFieldComponent from "$lib/components/blocks/field-value/user-field.svelte"
   import { GetUserFilterValueStore } from "$houdini"
 
-  export let field: UserField | CreatedByField | UpdatedByField
+  export let field: UserField | 创建dByField | UpdatedByField
   export let value: ISingleUserFieldValue
   export let user: IUserFieldDisplayValue | undefined
 

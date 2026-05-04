@@ -2,7 +2,7 @@
   import { Button } from "$lib/components/ui/button"
   import { BetweenVerticalStartIcon } from "lucide-svelte"
   import * as Popover from "$lib/components/ui/popover"
-  import CreateField from "./create-field.svelte"
+  import 创建Field from "./create-field.svelte"
   import { LL } from "@undb/i18n/client"
   import { hasPermission } from "$lib/store/space-member.store"
 
@@ -20,7 +20,7 @@
       </Button>
     </Popover.Trigger>
     <Popover.Content class="w-[400px] shadow-2xl">
-      <CreateField
+      <创建Field
         onSuccess={() => {
           open = false
         }}

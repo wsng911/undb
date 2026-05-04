@@ -5,7 +5,7 @@
   import FieldPicker from "../field-picker/field-picker.svelte"
   import { defaults, superForm } from "sveltekit-superforms"
   import { zodClient } from "sveltekit-superforms/adapters"
-  import CreateFieldButton from "../create-field/create-field-button.svelte"
+  import 创建FieldButton from "../create-field/create-field-button.svelte"
   import { createMutation } from "@tanstack/svelte-query"
   import { toast } from "svelte-sonner"
   import { invalidate } from "$app/navigation"
@@ -18,7 +18,7 @@
 
   const table = getTable()
 
-  $: fields = $table.schema.getKanbanFields()
+  $: fields = $table.schema.getKanban字段()
 
   export let view: KanbanView
 
@@ -83,7 +83,7 @@
   </form>
 
   {#if !readonly && $hasPermission("field:update")}
-    <CreateFieldButton class="w-full" variant="secondary" />
+    <创建FieldButton class="w-full" variant="secondary" />
   {/if}
 
   {#if !readonly}

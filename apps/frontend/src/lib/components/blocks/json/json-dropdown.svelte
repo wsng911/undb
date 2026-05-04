@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { JsonField, JsonValue } from "@undb/table"
-  import { type OnChange, type Content, JSONEditor, Mode } from "svelte-jsoneditor"
+  import { type OnChange, type Content, JSON编辑or, Mode } from "svelte-jsoneditor"
   import * as Popover from "$lib/components/ui/popover"
   import { Button } from "$lib/components/ui/button"
   import { cn } from "$lib/utils"
@@ -35,7 +35,7 @@
     </Button>
   </Popover.Trigger>
   <Popover.Content>
-    <JSONEditor
+    <JSON编辑or
       {content}
       onChange={handleChange}
       mode={Mode.text}

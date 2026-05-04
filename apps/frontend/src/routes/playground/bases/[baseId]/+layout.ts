@@ -15,7 +15,7 @@ export const load: LayoutLoad = async (event) => {
   }
 
   const [tables, dashboards] = await Promise.all([
-    dataService.table.getTables({ baseId }),
+    dataService.table.get数据表({ baseId }),
     dataService.dashboard.getDashboards({ baseId }),
   ])
 

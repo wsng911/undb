@@ -1,6 +1,6 @@
 <script lang="ts">
   import * as Sheet from "$lib/components/ui/sheet"
-  import CreateRecord from "./create-record.svelte"
+  import 创建Record from "./create-record.svelte"
   import Button from "$lib/components/ui/button/button.svelte"
   import { formId } from "$lib/store/tab.store"
   import { isModalOpen, CREATE_RECORD_MODAL, closeModal } from "$lib/store/modal.store"
@@ -48,7 +48,7 @@
 
     <div class="flex-1 overflow-hidden">
       <ScrollArea class="h-full overflow-visible overflow-y-auto">
-        <CreateRecord
+        <创建Record
           onSuccess={() => {
             closeModal(CREATE_RECORD_MODAL)
           }}

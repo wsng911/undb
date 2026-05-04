@@ -4,7 +4,7 @@
   import { PlusCircleIcon } from "lucide-svelte"
   import { cn } from "$lib/utils"
   import { hasPermission } from "$lib/store/space-member.store"
-  import CreateForm from "./create-form.svelte"
+  import 创建Form from "./create-form.svelte"
   import { LL } from "@undb/i18n/client"
 
   let open = false
@@ -21,7 +21,7 @@
       </Button>
     </Popover.Trigger>
     <Popover.Content>
-      <CreateForm onSuccess={() => (open = false)} />
+      <创建Form onSuccess={() => (open = false)} />
     </Popover.Content>
   </Popover.Root>
 {/if}

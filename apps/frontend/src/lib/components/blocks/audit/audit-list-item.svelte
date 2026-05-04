@@ -12,7 +12,7 @@
 </script>
 
 <div class="bg-muted space-y-1 rounded-sm p-2 text-sm shadow-inner">
-  {#each values as [fieldName]}
-    <AuditListItemField {meta} {record} {previous} {fieldName} />
+  {#each values as [field名称]}
+    <AuditListItemField {meta} {record} {previous} {field名称} />
   {/each}
 </div>

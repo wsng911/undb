@@ -2,7 +2,7 @@
   import * as Dialog from "$lib/components/ui/dialog"
   import { CREATE_RLS_MODAL, isModalOpen, toggleModal } from "$lib/store/modal.store"
   import { FingerprintIcon } from "lucide-svelte"
-  import CreateRLS from "./create-rls.svelte"
+  import 创建RLS from "./create-rls.svelte"
   import { LL } from '@undb/i18n/client'
 </script>
 
@@ -20,6 +20,6 @@
       </Dialog.Title>
     </Dialog.Header>
 
-    <CreateRLS />
+    <创建RLS />
   </Dialog.Content>
 </Dialog.Root>

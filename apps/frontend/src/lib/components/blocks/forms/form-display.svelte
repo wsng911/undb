@@ -1,7 +1,7 @@
 <script lang="ts">
   import { getTable } from "$lib/store/table.store"
   import type { FormVO } from "@undb/table"
-  import { FormFieldsVO } from "@undb/table"
+  import { Form字段VO } from "@undb/table"
   import FieldControl from "../field-control/field-control.svelte"
   import FormFieldOptions from "./form-field-options.svelte"
   import FieldIcon from "$lib/components/blocks/field-icon/field-icon.svelte"
@@ -16,7 +16,7 @@
   import autoAnimate from "@formkit/auto-animate"
   import Button from "$lib/components/ui/button/button.svelte"
   import { PlusIcon, GripVerticalIcon } from "lucide-svelte"
-  import { SortableList } from "@jhubbardsf/svelte-sortablejs"
+  import { 排序ableList } from "@jhubbardsf/svelte-sortablejs"
   import { isNumber } from "radash"
   import { getFormBgColor } from "./form-bg-color"
   import { invalidate } from "$app/navigation"
@@ -31,7 +31,7 @@
 
   export let form: FormVO
 
-  $: formFields = form.visibleFields
+  $: form字段 = form.visible字段
 
   const setFormMutation = createMutation({
     mutationKey: ["table", $table.id.value, "setForm"],
@@ -49,23 +49,23 @@
     })
   }
 
-  let isEditingFormName = false
+  let is编辑ingForm名称 = false
 
   let el: HTMLDivElement | undefined
   $: if ($selectedFieldId) {
     el?.querySelector(`[data-field-id="${$selectedFieldId}"]`)?.scrollIntoView({ behavior: "smooth" })
   }
 
-  let isAddingDescription = false
-  const addDescription = () => {
-    isAddingDescription = true
+  let is添加ing描述 = false
+  const add描述 = () => {
+    is添加ing描述 = true
   }
 
   const swap = async (oldIndex: number, newIndex: number) => {
-    const newFormFields = [...form.fields.props]
-    const [removed] = newFormFields.splice(oldIndex, 1)
-    newFormFields.splice(newIndex, 0, removed)
-    form.fields = new FormFieldsVO(newFormFields)
+    const newForm字段 = [...form.fields.props]
+    const [removed] = newForm字段.splice(oldIndex, 1)
+    newForm字段.splice(newIndex, 0, removed)
+    form.fields = new Form字段VO(newForm字段)
     await tick()
     await setForm()
   }
@@ -81,14 +81,14 @@
   data-form-id={form.id}
 >
   <div class="bg-background mx-auto mb-6 mt-12 max-w-[800px] rounded-2xl px-10 py-6 shadow-2xl">
-    {#if isEditingFormName}
+    {#if is编辑ingForm名称}
       <input
         class="block w-full text-4xl font-extrabold tracking-tight"
         bind:value={form.name}
         {readonly}
         on:change={() => {
           setForm()
-          isEditingFormName = false
+          is编辑ingForm名称 = false
         }}
       />
     {:else}
@@ -96,7 +96,7 @@
         class="text-4xl font-extrabold tracking-tight"
         on:click={() => {
           if (!readonly) {
-            isEditingFormName = true
+            is编辑ingForm名称 = true
           }
         }}
       >
@@ -104,20 +104,20 @@
       </h2>
     {/if}
 
-    {#if form.description || isAddingDescription}
+    {#if form.description || is添加ing描述}
       <div class="my-2">
         <Label>{$LL.common.description()}</Label>
         <Input {readonly} class="text-sm" bind:value={form.description} on:change={setForm}></Input>
       </div>
     {:else if !readonly}
-      <Button variant="link" size="sm" class="-mx-4" on:click={addDescription}>
+      <Button variant="link" size="sm" class="-mx-4" on:click={add描述}>
         <PlusIcon class="mr-2 h-4 w-4" />
-        {$LL.table.form.addDescription()}
+        {$LL.table.form.add描述()}
       </Button>
     {/if}
 
     <div class="space-y-2" bind:this={el} use:autoAnimate>
-      <SortableList
+      <排序ableList
         class="space-y-2 pb-2"
         handle=".handler"
         disabled={readonly}
@@ -128,9 +128,9 @@
           }
         }}
       >
-        {#each formFields as _, i (formFields[i].fieldId)}
-          {@const formField = formFields[i]}
-          {@const field = $table.schema.getFieldByIdOrName(formField.fieldId).into(undefined)}
+        {#each form字段 as _, i (form字段[i].fieldId)}
+          {@const formField = form字段[i]}
+          {@const field = $table.schema.getFieldByIdOr名称(formField.fieldId).into(undefined)}
           {#if field}
             {@const required = formField.getRequired(field)}
             {@const isSelected = $selectedFieldId === field.id.value}
@@ -201,13 +201,13 @@
                   />
                 </div>
                 <Collapsible.Content>
-                  <FormFieldOptions {field} bind:formField={formFields[i]} bind:form class="-mx-4" />
+                  <FormFieldOptions {field} bind:formField={form字段[i]} bind:form class="-mx-4" />
                 </Collapsible.Content>
               </Collapsible.Root>
             </label>
           {/if}
         {/each}
-      </SortableList>
+      </排序ableList>
 
       <div class="flex justify-between">
         <div></div>

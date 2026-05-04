@@ -10,7 +10,7 @@
   export let tableId: string
   export let field: NumberField
   export let value: number
-  export let isEditing: boolean
+  export let is编辑ing: boolean
   export let recordId: string
   export let onValueChange: (value: number) => void
 
@@ -21,7 +21,7 @@
     mutationFn: dataService.records.updateRecord,
     onSuccess(data, variables, context) {
       el?.blur()
-      gridViewStore.exitEditing()
+      gridViewStore.exit编辑ing()
     },
     onError(error: Error) {
       toast.error(error.message)
@@ -29,7 +29,7 @@
   })
 
   let el: HTMLInputElement
-  $: if (isEditing) {
+  $: if (is编辑ing) {
     if (el) {
       el.focus()
     }
@@ -46,7 +46,7 @@
   }
 </script>
 
-{#if isEditing}
+{#if is编辑ing}
   <input
     bind:this={el}
     max={field.max}

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { ReferenceField } from "@undb/table"
-  import ForeignRecordsPickerDropdown from "../reference/foreign-records-picker-dropdown.svelte"
+  import Foreign记录PickerDropdown from "../reference/foreign-records-picker-dropdown.svelte"
   import { writable, type Writable } from "svelte/store"
   import { Button } from "$lib/components/ui/button"
   import { onMount } from "svelte"
@@ -29,7 +29,7 @@
 </script>
 
 <div class="flex gap-1 overflow-hidden">
-  <ForeignRecordsPickerDropdown
+  <Foreign记录PickerDropdown
     let:builder
     {r}
     {readonly}
@@ -49,9 +49,9 @@
         + {$LL.table.record.reference.link()}
       </Button>
     {/if}
-  </ForeignRecordsPickerDropdown>
+  </Foreign记录PickerDropdown>
   {#if hasValueReactive && !readonly}
-    <ForeignRecordsPickerDropdown
+    <Foreign记录PickerDropdown
       {onValueChange}
       {r}
       {field}
@@ -62,6 +62,6 @@
       let:builder
     >
       <Button variant="link" class="px-2" size="xs" builders={[builder]}>+ {$LL.table.record.reference.link()}</Button>
-    </ForeignRecordsPickerDropdown>
+    </Foreign记录PickerDropdown>
   {/if}
 </div>

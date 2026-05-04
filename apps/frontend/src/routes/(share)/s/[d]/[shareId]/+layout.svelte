@@ -8,7 +8,7 @@
   export let data: LayoutData
 
   $: dashboardStore = data.dashboardStore
-  $: dashboard = $dashboardStore.data?.dashboardByShare
+  $: dashboard = $dashboardStore.data?.dashboardBy分享
   $: share = dashboard?.share
 
   $: if (dashboard) {

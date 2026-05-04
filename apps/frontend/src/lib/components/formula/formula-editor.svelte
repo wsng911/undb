@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from "svelte"
   import Fuse from "fuse.js"
-  import { EditorState } from "@codemirror/state"
-  import { EditorView, keymap } from "@codemirror/view"
+  import { 编辑orState } from "@codemirror/state"
+  import { 编辑orView, keymap } from "@codemirror/view"
   import { defaultKeymap } from "@codemirror/commands"
   import { syntaxHighlighting, HighlightStyle } from "@codemirror/language"
   import { tags } from "@lezer/highlight"
@@ -37,7 +37,7 @@
   )
   export let value: string = ""
 
-  let editor: EditorView
+  let editor: 编辑orView
   let formulaSuggestions: string[] = []
   let fieldSuggestions: string[] = []
 
@@ -65,7 +65,7 @@
   ])
 
   onMount(() => {
-    const state = EditorState.create({
+    const state = 编辑orState.create({
       doc: value,
       extensions: [
         keymap.of([
@@ -188,7 +188,7 @@
             },
           },
           {
-            key: "Backspace",
+            key: "返回space",
             run: (editor) => {
               const cursor = editor.state.selection.main.head
               const content = editor.state.doc.toString()
@@ -198,13 +198,13 @@
               // 检查是否在变量内部或者最后一个 } 后面
               const lastOpenBrace = textBeforeCursor.lastIndexOf("{{")
               if (lastOpenBrace !== -1) {
-                const nextCloseBrace = content.indexOf("}}", lastOpenBrace)
-                if (nextCloseBrace !== -1 && cursor <= nextCloseBrace + 2 && cursor > lastOpenBrace) {
+                const next关闭Brace = content.indexOf("}}", lastOpenBrace)
+                if (next关闭Brace !== -1 && cursor <= next关闭Brace + 2 && cursor > lastOpenBrace) {
                   // 删除整个变量
                   editor.dispatch({
                     changes: {
                       from: lastOpenBrace,
-                      to: nextCloseBrace + 2,
+                      to: next关闭Brace + 2,
                       insert: "",
                     },
                   })
@@ -218,8 +218,8 @@
         ]),
         syntaxHighlighting(highlightStyle),
         templateVariablePlugin($table),
-        EditorView.lineWrapping,
-        EditorView.updateListener.of((update) => {
+        编辑orView.lineWrapping,
+        编辑orView.updateListener.of((update) => {
           const formula = editor.state.doc.toString()
           value = formula
 
@@ -232,7 +232,7 @@
       ],
     })
 
-    editor = new EditorView({
+    editor = new 编辑orView({
       state,
       parent: document.getElementById("editor-container")!,
     })
@@ -303,8 +303,8 @@
 
     // 检查是否在括号内
     const lastOpenParen = textBeforeCursor.lastIndexOf("(")
-    const lastCloseParen = textBeforeCursor.lastIndexOf(")")
-    const isInsideParens = lastOpenParen > lastCloseParen
+    const last关闭Paren = textBeforeCursor.lastIndexOf(")")
+    const isInsideParens = lastOpenParen > last关闭Paren
 
     // 获取当前输入词的起始位置
     let insertStart
@@ -327,11 +327,11 @@
         const functionNode = visitor.getNearestFunctionNode()
         if (functionNode) {
           const functionStart = functionNode.start.tokenIndex
-          const functionNameLength = functionNode.IDENTIFIER().getText().length
+          const function名称Length = functionNode.IDENTIFIER().getText().length
           const transaction = editor.state.update({
             changes: {
               from: functionStart,
-              to: functionStart + functionNameLength,
+              to: functionStart + function名称Length,
               insert: suggestion,
             },
             selection: {
@@ -511,7 +511,7 @@
     </div>
     {#each fieldSuggestions as suggestion}
       {@const isSelected = suggestion === selectedSuggestion}
-      {@const field = $table.schema.getFieldByIdOrName(suggestion).into(null)}
+      {@const field = $table.schema.getFieldByIdOr名称(suggestion).into(null)}
       <button
         type="button"
         on:mouseenter={() => {

@@ -64,7 +64,7 @@
       validators: zodClient(createFromTemplateCommand),
       SPA: true,
       dataType: "json",
-      onSubmit(event) {
+      on提交(event) {
         validateForm({ update: true })
       },
       onUpdate(event) {
@@ -109,7 +109,7 @@
       <Dialog.Content>
         <Dialog.Header>
           <Dialog.Title>{$LL.template.whichSpace()}</Dialog.Title>
-          <Dialog.Description>{$LL.template.whichSpaceDescription()}</Dialog.Description>
+          <Dialog.描述>{$LL.template.whichSpace描述()}</Dialog.描述>
         </Dialog.Header>
 
         <form method="POST" use:enhance>
@@ -134,7 +134,7 @@
               </Select.Root>
               <input hidden bind:value={$formData.spaceId} name={attrs.name} />
             </Form.Control>
-            <Form.Description>{$LL.template.selectATemplateToCreateABase()}</Form.Description>
+            <Form.描述>{$LL.template.selectATemplateTo创建ABase()}</Form.描述>
             <Form.FieldErrors />
           </Form.Field>
 
@@ -147,7 +147,7 @@
               <Checkbox {...attrs} bind:checked={$formData.includeData} />
               <div class="space-y-1 leading-none">
                 <Form.Label>{$LL.table.record.includeData()}</Form.Label>
-                <Form.Description>{$LL.template.includeDataDescription()}</Form.Description>
+                <Form.描述>{$LL.template.includeData描述()}</Form.描述>
               </div>
               <input name={attrs.name} value={$formData.includeData} hidden />
             </Form.Control>
@@ -164,7 +164,7 @@
     </Dialog.Root>
   {:else}
     <Button href={`/login?redirect=${encodeURIComponent(`/templates/${template.id}`)}`}
-      >{$LL.template.loginToCreateNewBaseOrTable()}</Button
+      >{$LL.template.loginTo创建NewBaseOrTable()}</Button
     >
   {/if}
 </header>

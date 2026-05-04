@@ -7,8 +7,8 @@
   type $$Props = CalendarPrimitive.NextButtonProps
   type $$Events = CalendarPrimitive.NextButtonEvents
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
 <CalendarPrimitive.NextButton
@@ -16,7 +16,7 @@
   class={cn(
     buttonVariants({ variant: "outline" }),
     "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100",
-    className,
+    class名称,
   )}
   {...$$restProps}
   let:builder

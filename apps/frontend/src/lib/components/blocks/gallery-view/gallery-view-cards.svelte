@@ -1,6 +1,6 @@
 <script lang="ts">
   import GalleryViewCard from "./gallery-view-card.svelte"
-  import { getRecordsStore } from "$lib/store/records.store"
+  import { get记录Store } from "$lib/store/records.store"
   import { getTable } from "$lib/store/table.store"
   import type { Readable, Writable } from "svelte/store"
   import GalleryViewEmpty from "./gallery-view-empty.svelte"
@@ -9,12 +9,12 @@
   export let viewId: Readable<string | undefined>
   export let fieldId: string | undefined
   export let r: Writable<string | null>
-  const recordsStore = getRecordsStore()
+  const recordsStore = get记录Store()
 
   $: view = $table.views.getViewById($viewId)
   $: color = view.color.into(undefined)
 
-  $: fields = $table.getOrderedVisibleFields($viewId) ?? []
+  $: fields = $table.getOrderedVisible字段($viewId) ?? []
 
   let records = recordsStore.records
 </script>

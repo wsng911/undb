@@ -29,12 +29,12 @@
 
   const record = createQuery(
     derived([foreignTable, recordId, preferences, open], ([$table, $recordId, $preferences, $open]) => ({
-      queryKey: [$recordId, "get", $preferences.showHiddenFields, $open],
+      queryKey: [$recordId, "get", $preferences.showHidden字段, $open],
       queryFn: () =>
         dataService.records.getRecordById({
           tableId: $table?.id.value,
           id: $recordId!,
-          select: $preferences.showHiddenFields ? undefined : $table?.getOrderedVisibleFields().map((f) => f.id.value),
+          select: $preferences.showHidden字段 ? undefined : $table?.getOrderedVisible字段().map((f) => f.id.value),
         }),
       enabled: !!$recordId && !!$open,
     })),
@@ -120,7 +120,7 @@
     </div>
 
     <Sheet.Footer class="border-t px-6 pt-4">
-      <Button variant="outline" type="button">Cancel</Button>
+      <Button variant="outline" type="button">取消</Button>
       <Button type="submit" form={`${$foreignTable.id.value}:updateRecord`} {disabled}>Update</Button>
     </Sheet.Footer>
   </Sheet.Content>

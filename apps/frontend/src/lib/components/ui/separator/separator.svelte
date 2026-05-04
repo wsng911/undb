@@ -4,14 +4,14 @@
 
   type $$Props = SeparatorPrimitive.Props
 
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let orientation: $$Props["orientation"] = "horizontal"
   export let decorative: $$Props["decorative"] = undefined
-  export { className as class }
+  export { class名称 as class }
 </script>
 
 <SeparatorPrimitive.Root
-  class={cn("bg-border shrink-0", orientation === "horizontal" ? "h-[1px] w-full" : "h-full w-[1px]", className)}
+  class={cn("bg-border shrink-0", orientation === "horizontal" ? "h-[1px] w-full" : "h-full w-[1px]", class名称)}
   {orientation}
   {decorative}
   {...$$restProps}

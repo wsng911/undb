@@ -5,7 +5,7 @@
   import FieldPicker from "../field-picker/field-picker.svelte"
   import { defaults, superForm } from "sveltekit-superforms"
   import { zodClient } from "sveltekit-superforms/adapters"
-  import CreateFieldButton from "../create-field/create-field-button.svelte"
+  import 创建FieldButton from "../create-field/create-field-button.svelte"
   import { trpc } from "$lib/trpc/client"
   import { createMutation } from "@tanstack/svelte-query"
   import { toast } from "svelte-sonner"
@@ -20,7 +20,7 @@
 
   const table = getTable()
 
-  $: fields = $table.schema.getCalendarFields()
+  $: fields = $table.schema.getCalendar字段()
 
   export let view: CalendarView
 
@@ -46,7 +46,7 @@
       validators: zodClient(updateCalendarViewDTO),
       resetForm: false,
       invalidateAll: false,
-      onSubmit(event) {
+      on提交(event) {
         validateForm({ update: true })
       },
       onUpdate(event) {
@@ -96,7 +96,7 @@
               filter={(f) => fields.map((f) => f.id.value).includes(f.id)}
             />
           </Form.Control>
-          <Form.Description />
+          <Form.描述 />
           <Form.FieldErrors />
         </Form.Field>
       </div>
@@ -104,7 +104,7 @@
   </form>
 
   {#if !readonly && $hasPermission("field:update")}
-    <CreateFieldButton class="w-full" variant="secondary" />
+    <创建FieldButton class="w-full" variant="secondary" />
   {/if}
 
   {#if !readonly}

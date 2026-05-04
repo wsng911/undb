@@ -44,13 +44,13 @@
 
   const record = createQuery(
     derived([currentTable, r, preferences], ([$table, $recordId, $preferences]) => ({
-      queryKey: [$recordId, "get", $preferences.showHiddenFields],
+      queryKey: [$recordId, "get", $preferences.showHidden字段],
       enabled: !!$table && !!$recordId,
       queryFn: async () => {
         return dataService.records.getRecordById({
           tableId: $table?.id.value,
           id: $recordId!,
-          ignoreView: $preferences.showHiddenFields,
+          ignoreView: $preferences.showHidden字段,
         })
       },
     })),
@@ -76,7 +76,7 @@
 
   let saved = false
   onMount(async () => {
-    if (templateStore.isTemplateSaved(template.id)) {
+    if (templateStore.isTemplate保存d(template.id)) {
       saved = true
       return
     }
@@ -96,7 +96,7 @@
             {#each bases as base}
               {#if base}
                 {@const active = base.id.value === $currentTable?.baseId && !$currentTableId && !$currentViewId}
-                {@const baseTables = tables.filter((t) => t?.baseId === base.id.value)}
+                {@const base数据表 = tables.filter((t) => t?.baseId === base.id.value)}
                 {@const baseDashboards = dashboards.filter((d) => d.baseId === base.id.value)}
                 <Collapsible.Root bind:open={open[base.id.value]}>
                   <div
@@ -162,7 +162,7 @@
                         </button>
                       </div>
                     {/each}
-                    {#each baseTables as table}
+                    {#each base数据表 as table}
                       {#if table}
                         {@const active = table.id.value === $currentTableId && !$currentViewId}
                         {@const views = table.views.views.filter((view) => !view.isDefault)}

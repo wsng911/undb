@@ -10,12 +10,12 @@
 
   type $$Events = PaginationPrimitive.PageEvents
 
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let page: $$Props["page"]
   export let size: $$Props["size"] = "icon"
   export let isActive: $$Props["isActive"] = false
 
-  export { className as class }
+  export { class名称 as class }
 </script>
 
 <PaginationPrimitive.Page
@@ -25,7 +25,7 @@
       variant: isActive ? "outline" : "ghost",
       size,
     }),
-    className,
+    class名称,
   )}
   {...$$restProps}
   on:click

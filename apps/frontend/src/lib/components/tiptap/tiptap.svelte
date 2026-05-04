@@ -1,13 +1,13 @@
 <script lang="ts">
   import "./tiptap.css"
   import { onMount, onDestroy, createEventDispatcher } from "svelte"
-  import { Editor } from "@tiptap/core"
+  import { 编辑or } from "@tiptap/core"
   import StarterKit from "@tiptap/starter-kit"
   import { Button } from "../ui/button"
   import { BoldIcon, CodeIcon, ItalicIcon } from "lucide-svelte"
 
   let element: HTMLDivElement
-  let editor: Editor
+  let editor: 编辑or
   export let onValueChange: (value: string) => void
 
   export let readonly = false
@@ -17,7 +17,7 @@
   export let value: string | undefined
 
   onMount(() => {
-    editor = new Editor({
+    editor = new 编辑or({
       element: element,
       editable: !readonly,
       extensions: [StarterKit],

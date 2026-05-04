@@ -1,10 +1,10 @@
 <script lang="ts">
   import * as Dialog from "$lib/components/ui/dialog"
   import { closeModal, CREATE_BASE_MODAL, isModalOpen, toggleModal } from "$lib/store/modal.store"
-  import CreateBase from "./create-base.svelte"
+  import 创建Base from "./create-base.svelte"
   import { LL } from "@undb/i18n/client"
 
-  export let baseNames: string[]
+  export let base名称s: string[]
 </script>
 
 <Dialog.Root
@@ -20,6 +20,6 @@
       <Dialog.Title>{$LL.base.createBase()}</Dialog.Title>
     </Dialog.Header>
 
-    <CreateBase {baseNames} />
+    <创建Base {base名称s} />
   </Dialog.Content>
 </Dialog.Root>

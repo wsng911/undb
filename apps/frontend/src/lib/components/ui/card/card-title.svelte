@@ -7,11 +7,11 @@
     tag?: HeadingLevel
   }
 
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let tag: $$Props["tag"] = "h3"
-  export { className as class }
+  export { class名称 as class }
 </script>
 
-<svelte:element this={tag} class={cn("font-semibold leading-none tracking-tight", className)} {...$$restProps}>
+<svelte:element this={tag} class={cn("font-semibold leading-none tracking-tight", class名称)} {...$$restProps}>
   <slot />
 </svelte:element>

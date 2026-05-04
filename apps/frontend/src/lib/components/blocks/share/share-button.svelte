@@ -5,12 +5,12 @@
   import { getTable } from "$lib/store/table.store"
   import { trpc } from "$lib/trpc/client"
   import { createMutation } from "@tanstack/svelte-query"
-  import { CopyIcon, ShareIcon, CopyCheckIcon, ExternalLinkIcon, QrCodeIcon } from "lucide-svelte"
+  import { CopyIcon, 分享Icon, CopyCheckIcon, ExternalLinkIcon, QrCodeIcon } from "lucide-svelte"
   import * as Popover from "$lib/components/ui/popover"
   import { shareStore } from "$lib/store/share.store.svelte"
   import { invalidate } from "$app/navigation"
   import { Input } from "$lib/components/ui/input"
-  import { getIframe, getShareUrl, type IShareTarget } from "@undb/share"
+  import { getIframe, get分享Url, type I分享Target } from "@undb/share"
   import { copyToClipboard } from "@svelte-put/copy"
   import { toast } from "svelte-sonner"
   import { cn } from "$lib/utils"
@@ -22,12 +22,12 @@
   import * as HoverCard from "$lib/components/ui/hover-card"
   import { LL } from "@undb/i18n/client"
 
-  export let type: IShareTarget["type"]
-  export let id: IShareTarget["id"]
+  export let type: I分享Target["type"]
+  export let id: I分享Target["id"]
 
   export let onSuccess: () => void = () => {}
 
-  const enableShareMutation = createMutation({
+  const enable分享Mutation = createMutation({
     mutationKey: ["share", "enable", type, id],
     mutationFn: trpc.share.enable.mutate,
     async onSuccess(data, variables, context) {
@@ -41,8 +41,8 @@
     },
   })
 
-  const enableShare = async () => {
-    $enableShareMutation.mutate({
+  const enable分享 = async () => {
+    $enable分享Mutation.mutate({
       target: {
         type,
         id,
@@ -51,7 +51,7 @@
   }
 
   const t = getTable()
-  const disableShareMutation = createMutation({
+  const disable分享Mutation = createMutation({
     mutationFn: trpc.share.disable.mutate,
     async onSuccess(data, variables, context) {
       if ($t) {
@@ -61,8 +61,8 @@
     },
   })
 
-  const disableShare = async () => {
-    $disableShareMutation.mutate({
+  const disable分享 = async () => {
+    $disable分享Mutation.mutate({
       target: {
         type,
         id,
@@ -74,7 +74,7 @@
   $: enabled = share?.enabled
   let open = false
 
-  $: url = share?.id ? getShareUrl(type, window.location.origin, share.id) : ""
+  $: url = share?.id ? get分享Url(type, window.location.origin, share.id) : ""
   let copied = false
   const copy = () => {
     copyToClipboard(url)
@@ -106,7 +106,7 @@
     .otherwise(() => false)
 
   let shareIdCopied = false
-  const copyShareId = async () => {
+  const copy分享Id = async () => {
     if (!share?.id) return
     await copyToClipboard(share.id)
     shareIdCopied = true
@@ -121,20 +121,20 @@
   <Popover.Root bind:open>
     <Popover.Trigger asChild let:builder>
       <Button
-        disabled={$enableShareMutation.isPending || $disableShareMutation.isPending}
+        disabled={$enable分享Mutation.isPending || $disable分享Mutation.isPending}
         builders={[builder]}
         variant={open || enabled ? "secondary" : "ghost"}
         size="sm"
         {...$$restProps}
       >
-        <ShareIcon class="mr-1 h-4 w-4" />
+        <分享Icon class="mr-1 h-4 w-4" />
         {$LL.share.button()}
       </Button>
     </Popover.Trigger>
     <Popover.Content class="w-[500px]">
       <div class={cn("-mx-4 flex items-center justify-between px-4", enabled && "pb-2")}>
         <h3 class="flex items-center text-sm font-semibold">
-          <ShareIcon class="mr-2 h-4 w-4" />
+          <分享Icon class="mr-2 h-4 w-4" />
           {$LL.share.title()}
         </h3>
         <Label class="flex items-center gap-2">
@@ -142,9 +142,9 @@
             checked={enabled}
             onCheckedChange={(checked) => {
               if (checked) {
-                enableShare()
+                enable分享()
               } else {
-                disableShare()
+                disable分享()
               }
             }}
           />
@@ -216,7 +216,7 @@
             <div class="flex items-center gap-2">
               <Input
                 on:click={(e) => {
-                  copyShareId()
+                  copy分享Id()
                   e.target.select()
                 }}
                 value={share?.id}
@@ -226,7 +226,7 @@
               <button
                 type="button"
                 on:click={(e) => {
-                  copyShareId()
+                  copy分享Id()
                 }}
               >
                 {#if shareIdCopied}

@@ -21,8 +21,8 @@
   export let readonly = false
   export let onSuccess: (() => void) | undefined = undefined
 
-  let columnFields = derived(table, ($table) => $table.schema.getPivotFields("column"))
-  let rowFields = derived(table, ($table) => $table.schema.getPivotFields("row"))
+  let column字段 = derived(table, ($table) => $table.schema.getPivot字段("column"))
+  let row字段 = derived(table, ($table) => $table.schema.getPivot字段("row"))
 
   export let view: PivotView
 
@@ -34,9 +34,9 @@
         type: "pivot",
         name: view.name.value,
         pivot: view.pivot.unwrapOrElse(() => ({
-          columnLabel: $columnFields.at(0)?.id.value,
-          rowLabel: $rowFields.at(0)?.id.value,
-          value: $table.schema.getPivotValueFields("sum").at(0)?.id.value,
+          columnLabel: $column字段.at(0)?.id.value,
+          rowLabel: $row字段.at(0)?.id.value,
+          value: $table.schema.getPivotValue字段("sum").at(0)?.id.value,
           aggregate: view.pivotAggregate.unwrapOr("sum"),
         })),
       },
@@ -61,8 +61,8 @@
   $: columnLabel = $formData.pivot?.columnLabel
   $: rowLabel = $formData.pivot?.rowLabel
 
-  $: columnField = $columnFields.find((f) => f.id.value === columnLabel)
-  $: rowField = $rowFields.find((f) => f.id.value === rowLabel)
+  $: columnField = $column字段.find((f) => f.id.value === columnLabel)
+  $: rowField = $row字段.find((f) => f.id.value === rowLabel)
 
   $: swapEnabled =
     columnField &&
@@ -104,10 +104,10 @@
                   $formData.pivot = { columnLabel: field }
                 }
               }}
-              filter={(f) => $columnFields.map((f) => f.id.value).includes(f.id) && f.id !== $formData.pivot?.rowLabel}
+              filter={(f) => $column字段.map((f) => f.id.value).includes(f.id) && f.id !== $formData.pivot?.rowLabel}
             />
           </Form.Control>
-          <Form.Description />
+          <Form.描述 />
           <Form.FieldErrors />
         </Form.Field>
 
@@ -145,7 +145,7 @@
               value={$formData.pivot?.rowLabel}
               disabled={readonly}
               class="w-full"
-              filter={(f) => $rowFields.map((f) => f.id.value).includes(f.id) && f.id !== $formData.pivot?.columnLabel}
+              filter={(f) => $row字段.map((f) => f.id.value).includes(f.id) && f.id !== $formData.pivot?.columnLabel}
               onValueChange={(field) => {
                 if ($formData.pivot) {
                   $formData.pivot.rowLabel = field
@@ -155,7 +155,7 @@
               }}
             />
           </Form.Control>
-          <Form.Description />
+          <Form.描述 />
           <Form.FieldErrors />
         </Form.Field>
 
@@ -181,7 +181,7 @@
               }}
             />
           </Form.Control>
-          <Form.Description />
+          <Form.描述 />
           <Form.FieldErrors />
         </Form.Field>
 
@@ -196,8 +196,8 @@
                 disabled={readonly}
                 class="w-full"
                 filter={(f) => {
-                  const valueFields = $table.schema.getPivotValueFields($formData.pivot?.aggregate ?? "sum")
-                  return valueFields.map((f) => f.id.value).includes(f.id)
+                  const value字段 = $table.schema.getPivotValue字段($formData.pivot?.aggregate ?? "sum")
+                  return value字段.map((f) => f.id.value).includes(f.id)
                 }}
                 onValueChange={(field) => {
                   if ($formData.pivot) {
@@ -208,7 +208,7 @@
                 }}
               />
             </Form.Control>
-            <Form.Description />
+            <Form.描述 />
             <Form.FieldErrors />
           </Form.Field>
         {/if}

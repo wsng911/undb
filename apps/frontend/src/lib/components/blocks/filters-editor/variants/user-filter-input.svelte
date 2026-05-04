@@ -1,7 +1,7 @@
 <script lang="ts">
   import {
     isUserFieldMacro,
-    type CreatedByField,
+    type 创建dByField,
     type IUserFieldConditionValue,
     type UpdatedByField,
     type UserField,
@@ -16,7 +16,7 @@
   import { isString } from "radash"
   import UserMacro from "../../user/user-macro.svelte"
 
-  export let field: UserField | CreatedByField | UpdatedByField
+  export let field: UserField | 创建dByField | UpdatedByField
   export let value: IUserFieldConditionValue
   export let disabled = false
 </script>

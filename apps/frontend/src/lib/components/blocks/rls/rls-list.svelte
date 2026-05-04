@@ -1,11 +1,11 @@
 <script lang="ts">
   import { getTable } from "$lib/store/table.store"
-  import CreateRlsButton from "./create-rls-button.svelte"
+  import 创建RlsButton from "./create-rls-button.svelte"
   import RlsCard from "./rls-card.svelte"
 
   const table = getTable()
 
-  $: rlsGroup = $table.rls.into(undefined)?.props ?? []
+  $: rls分组 = $table.rls.into(undefined)?.props ?? []
 </script>
 
 <div
@@ -13,10 +13,10 @@
 "
 >
   <div class="flex w-full justify-end">
-    <CreateRlsButton variant="list" size="sm" />
+    <创建RlsButton variant="list" size="sm" />
   </div>
   <div class="space-y-2">
-    {#each rlsGroup as rls}
+    {#each rls分组 as rls}
       <RlsCard {rls} />
     {/each}
   </div>

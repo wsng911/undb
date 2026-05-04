@@ -15,12 +15,12 @@
   import Button from "$lib/components/ui/button/button.svelte"
   import { preferences } from "$lib/store/persisted.store"
   import { cn } from "$lib/utils"
-  import { getRecordsStore } from "$lib/store/records.store"
+  import { get记录Store } from "$lib/store/records.store"
   import { type Writable, type Readable } from "svelte/store"
   import { LL } from "@undb/i18n/client"
   import { getDataService } from "$lib/store/data-service.store"
 
-  const recordsStore = getRecordsStore()
+  const recordsStore = get记录Store()
 
   export let readonly = false
   export let r: Writable<string | null>
@@ -40,7 +40,7 @@
   export let onSuccess: () => void = () => {}
 
   export let table: Readable<TableDo>
-  const fields = $table.getOrderedVisibleFields($viewId).filter((f) => f.type !== "button")
+  const fields = $table.getOrderedVisible字段($viewId).filter((f) => f.type !== "button")
   const schema = $table.schema.getMutableSchema(fields)
 
   export let disabled: boolean = false
@@ -84,7 +84,7 @@
     validators: zodClient(schema),
     resetForm: false,
     invalidateAll: false,
-    onSubmit(input) {
+    on提交(input) {
       validateForm({ update: true })
     },
     onChange(event) {
@@ -105,13 +105,13 @@
 
   const { form: formData, enhance, allErrors, tainted, reset, errors, validateForm } = form
 
-  $: mutableFields = fields.filter((f) => f.isMutable)
+  $: mutable字段 = fields.filter((f) => f.isMutable)
   $: taintedKeys = Object.keys($tainted ?? {})
-  $: mutableFieldTainted = taintedKeys.some((key) => mutableFields.some((f) => f.id.value === key))
+  $: mutableFieldTainted = taintedKeys.some((key) => mutable字段.some((f) => f.id.value === key))
   $: dirty = mutableFieldTainted
   $: disabled = !$tainted || !!$allErrors.length
 
-  $: hiddenFields = $table.getOrderedHiddenFields($viewId).filter((f) => f.type !== "button")
+  $: hidden字段 = $table.getOrderedHidden字段($viewId).filter((f) => f.type !== "button")
 </script>
 
 <form
@@ -174,23 +174,23 @@
     </Form.Field>
   {/each}
 
-  {#if hiddenFields.length}
-    <Collapsible.Root bind:open={$preferences.showHiddenFields} class="my-4 w-full">
+  {#if hidden字段.length}
+    <Collapsible.Root bind:open={$preferences.showHidden字段} class="my-4 w-full">
       <div class="flex w-full items-center gap-1">
         <div class="h-[1px] flex-1 bg-gray-100"></div>
         <Collapsible.Trigger asChild let:builder>
           <Button builders={[builder]} variant="outline" size="sm" class="text-muted-foreground">
-            {#if $preferences.showHiddenFields}
-              {$LL.table.record.hideHiddenFields({ n: hiddenFields.length })}
+            {#if $preferences.showHidden字段}
+              {$LL.table.record.hideHidden字段({ n: hidden字段.length })}
             {:else}
-              {$LL.table.record.showHiddenFields({ n: hiddenFields.length })}
+              {$LL.table.record.showHidden字段({ n: hidden字段.length })}
             {/if}
           </Button>
         </Collapsible.Trigger>
         <div class="h-[1px] flex-1 bg-gray-100"></div>
       </div>
       <Collapsible.Content class="mt-4 space-y-4">
-        {#each hiddenFields as field}
+        {#each hidden字段 as field}
           {@const dirty = $tainted && $tainted[field.id.value]}
           <Form.Field class="space-y-2" {form} name={field.id.value}>
             <Form.Control let:attrs>

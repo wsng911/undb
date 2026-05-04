@@ -52,6 +52,6 @@
       fill="currentFill"
     />
   </svg>
-  <span class="sr-only">Loading...</span>
+  <span class="sr-only">加载中...</span>
   <span class="text-muted-foreground text-xs font-thin">Saving...</span>
 </div>

@@ -2,10 +2,10 @@
   import { page } from "$app/stores"
   import { getTable } from "$lib/store/table.store"
   import { derived } from "svelte/store"
-  import ShareButton from "./share-button.svelte"
+  import 分享Button from "./share-button.svelte"
 
   const t = getTable()
   const viewId = derived([page, t], ([$page, $table]) => $page.params.viewId ?? $table.views.getDefaultView().id.value)
 </script>
 
-<ShareButton type="view" id={$viewId} />
+<分享Button type="view" id={$viewId} />

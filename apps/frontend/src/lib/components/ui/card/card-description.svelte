@@ -4,10 +4,10 @@
 
   type $$Props = HTMLAttributes<HTMLParagraphElement>
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
-<p class={cn("text-muted-foreground text-sm", className)} {...$$restProps}>
+<p class={cn("text-muted-foreground text-sm", class名称)} {...$$restProps}>
   <slot />
 </p>

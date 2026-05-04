@@ -84,11 +84,11 @@
       </div>
     </Select.Trigger>
     <Select.Content>
-      <Select.Group>
+      <Select.分组>
         {#each options as option}
           <Select.Item class="text-xs" value={option.value} label={option.label}>{option.label}</Select.Item>
         {/each}
-      </Select.Group>
+      </Select.分组>
     </Select.Content>
     <Select.Input name="favoriteFruit" />
   </Select.Root>

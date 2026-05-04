@@ -16,7 +16,7 @@
     ViewIcon,
   } from "lucide-svelte"
   import { page } from "$app/stores"
-  import CreateViewButton from "$lib/components/blocks/view/create-view-button.svelte"
+  import 创建ViewButton from "$lib/components/blocks/view/create-view-button.svelte"
   import { LL } from "@undb/i18n/client"
   import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js"
   import { DELETE_VIEW, DUPLICATE_VIEW, SET_DEFAULT_VIEW, toggleModal, UPDATE_VIEW } from "$lib/store/modal.store"
@@ -56,7 +56,7 @@
 
 <main class="flex flex-1 flex-col overflow-hidden">
   <PlaygroundMenubar {bases} {isLoggedIn} />
-  <Resizable.PaneGroup class="flex-1" direction="horizontal">
+  <Resizable.Pane分组 class="flex-1" direction="horizontal">
     <Resizable.Pane
       bind:pane={panelLeft}
       collapsible
@@ -133,14 +133,14 @@
                   </div>
                 </div>
                 <Collapsible.Content>
-                  <CreateViewButton
+                  <创建ViewButton
                     tableId={table.id}
-                    viewNames={table.views.map((v) => v.name)}
+                    view名称s={table.views.map((v) => v.name)}
                     variant="link"
                     class="mt-0 h-8 p-0 pl-14 text-xs"
                   >
                     <span class="text-xs font-normal">+ {$LL.table.view.create()}</span>
-                  </CreateViewButton>
+                  </创建ViewButton>
 
                   {#each table.views.filter((view) => !view.isDefault) as view}
                     {@const active = view.id === viewId}
@@ -172,7 +172,7 @@
                             <DropdownMenu.Content>
                               <DropdownMenu.Item class="text-xs" on:click={() => toggleModal(UPDATE_VIEW)}>
                                 <PencilIcon class="mr-2 h-3 w-3" />
-                                {$LL.table.view.updateName()}
+                                {$LL.table.view.update名称()}
                               </DropdownMenu.Item>
                               <DropdownMenu.Item class="text-xs" on:click={() => toggleModal(DUPLICATE_VIEW)}>
                                 <CopyPlusIcon class="mr-2 h-3 w-3" />
@@ -208,13 +208,13 @@
     <Resizable.Pane class="grid flex-1" defaultSize={RIGHT_SIZE}>
       <slot />
     </Resizable.Pane>
-  </Resizable.PaneGroup>
+  </Resizable.Pane分组>
 </main>
 
-{#await import("$lib/components/blocks/import-table/import-table-dialog.svelte") then { default: ImportTableDialog }}
-  <ImportTableDialog tableNames={tables.map((t) => t.name)} />
+{#await import("$lib/components/blocks/import-table/import-table-dialog.svelte") then { default: 导入TableDialog }}
+  <导入TableDialog table名称s={tables.map((t) => t.name)} />
 {/await}
 
-{#await import("$lib/components/blocks/create-table/create-table-sheet.svelte") then { default: CreateTableSheet }}
-  <CreateTableSheet tableNames={tables.map((t) => t.name)} />
+{#await import("$lib/components/blocks/create-table/create-table-sheet.svelte") then { default: 创建TableSheet }}
+  <创建TableSheet table名称s={tables.map((t) => t.name)} />
 {/await}

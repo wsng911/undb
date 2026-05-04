@@ -1,11 +1,11 @@
 <script lang="ts">
   import { DropdownMenu as DropdownMenuPrimitive } from "bits-ui"
 
-  type $$Props = DropdownMenuPrimitive.RadioGroupProps
+  type $$Props = DropdownMenuPrimitive.Radio分组Props
 
   export let value: $$Props["value"] = undefined
 </script>
 
-<DropdownMenuPrimitive.RadioGroup {...$$restProps} bind:value>
+<DropdownMenuPrimitive.Radio分组 {...$$restProps} bind:value>
   <slot />
-</DropdownMenuPrimitive.RadioGroup>
+</DropdownMenuPrimitive.Radio分组>

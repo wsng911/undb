@@ -4,10 +4,10 @@
 
   type $$Props = HTMLTableAttributes
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
-<table class={cn("w-full caption-bottom text-sm", className)} {...$$restProps}>
+<table class={cn("w-full caption-bottom text-sm", class名称)} {...$$restProps}>
   <slot />
 </table>

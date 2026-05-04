@@ -7,14 +7,14 @@ import Trigger from "./select-trigger.svelte"
 import Separator from "./select-separator.svelte"
 
 const Root = SelectPrimitive.Root
-const Group = SelectPrimitive.Group
+const 分组 = SelectPrimitive.分组
 const Input = SelectPrimitive.Input
 const Value = SelectPrimitive.Value
 
 export {
   Root,
   Item,
-  Group,
+  分组,
   Input,
   Label,
   Value,
@@ -24,7 +24,7 @@ export {
   //
   Root as Select,
   Item as SelectItem,
-  Group as SelectGroup,
+  分组 as Select分组,
   Input as SelectInput,
   Label as SelectLabel,
   Value as SelectValue,

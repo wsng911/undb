@@ -82,7 +82,7 @@
       validators: zodClient(updateFieldDTO),
       resetForm: false,
       invalidateAll: false,
-      onSubmit(input) {
+      on提交(input) {
         validateForm({ update: true })
       },
       async onUpdate(event) {
@@ -124,7 +124,7 @@
           }}
         />
       </Form.Control>
-      <Form.Description />
+      <Form.描述 />
       <Form.FieldErrors />
     </Form.Field>
 
@@ -132,7 +132,7 @@
       <Form.Control let:attrs>
         <Input {...attrs} bind:value={$formData.name} autofocus class="h-full" />
       </Form.Control>
-      <Form.Description />
+      <Form.描述 />
       <Form.FieldErrors />
     </Form.Field>
   </div>
@@ -156,7 +156,7 @@
             {...attrs}
           />
         </Form.Control>
-        <Form.Description />
+        <Form.描述 />
         <Form.FieldErrors />
       </Form.Field>
     {/if}

@@ -4,13 +4,13 @@
 
   type $$Props = HTMLAttributes<HTMLDivElement>
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
 <!-- svelte-ignore a11y-no-static-element-interactions -->
 <div
-  class={cn("bg-card text-card-foreground rounded-xl border shadow", className)}
+  class={cn("bg-card text-card-foreground rounded-xl border shadow", class名称)}
   {...$$restProps}
   on:click
   on:focusin

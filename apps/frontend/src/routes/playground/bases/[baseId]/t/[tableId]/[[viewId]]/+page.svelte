@@ -27,6 +27,6 @@
   <View {viewId} {r} shareId={undefined} readonly={false} />
 </main>
 
-{#await import("$lib/components/blocks/view/delete-view-dialog.svelte") then { default: DeleteViewDialog }}
-  <DeleteViewDialog {viewId} />
+{#await import("$lib/components/blocks/view/delete-view-dialog.svelte") then { default: 删除ViewDialog }}
+  <删除ViewDialog {viewId} />
 {/await}

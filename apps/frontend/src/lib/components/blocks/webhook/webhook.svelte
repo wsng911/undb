@@ -5,8 +5,8 @@
   import type { IWebhookDTO } from "@undb/webhook"
   import EmptyWebhook from "./empty-webhook.svelte"
   import WebhookCard from "./webhook-card.svelte"
-  import CreateWebhookDialog from "./create-webhook-dialog.svelte"
-  import CreateWebhookButton from "./create-webhook-button.svelte"
+  import 创建WebhookDialog from "./create-webhook-dialog.svelte"
+  import 创建WebhookButton from "./create-webhook-button.svelte"
 
   const table = getTable()
 
@@ -21,7 +21,7 @@
 {#if webhooks.length}
   <div class="mx-auto grid max-w-4xl gap-6 pt-6">
     <nav class="flex justify-end">
-      <CreateWebhookButton variant="link" size="sm" />
+      <创建WebhookButton variant="link" size="sm" />
     </nav>
     <div class="grid gap-3">
       {#each webhooks as webhook}
@@ -33,4 +33,4 @@
   <EmptyWebhook />
 {/if}
 
-<CreateWebhookDialog />
+<创建WebhookDialog />

@@ -2,16 +2,16 @@
   import { page } from "$app/stores"
   import BaseDetail from "$lib/components/blocks/base/base-detail.svelte"
   import type { PageData } from "./$types"
-  import { setShareId } from "$lib/store/share.store.svelte"
+  import { set分享Id } from "$lib/store/share.store.svelte"
 
   export let data: PageData
 
-  $: getBaseStore = data.getShareBaseStore
-  $: base = $getBaseStore.data?.baseByShare
+  $: getBaseStore = data.get分享BaseStore
+  $: base = $getBaseStore.data?.baseBy分享
   $: shareId = $page.params.shareId
 
   $: if (shareId) {
-    setShareId(shareId)
+    set分享Id(shareId)
   }
 </script>
 

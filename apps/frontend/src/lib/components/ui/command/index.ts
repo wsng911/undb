@@ -3,7 +3,7 @@ import { Command as CommandPrimitive } from "cmdk-sv"
 import Root from "./command.svelte"
 import Dialog from "./command-dialog.svelte"
 import Empty from "./command-empty.svelte"
-import Group from "./command-group.svelte"
+import 分组 from "./command-group.svelte"
 import Item from "./command-item.svelte"
 import Input from "./command-input.svelte"
 import List from "./command-list.svelte"
@@ -16,7 +16,7 @@ export {
   Root,
   Dialog,
   Empty,
-  Group,
+  分组,
   Item,
   Input,
   List,
@@ -27,7 +27,7 @@ export {
   Root as Command,
   Dialog as CommandDialog,
   Empty as CommandEmpty,
-  Group as CommandGroup,
+  分组 as Command分组,
   Item as CommandItem,
   Input as CommandInput,
   List as CommandList,

@@ -4,14 +4,14 @@
 
   type $$Props = ProgressPrimitive.Props
 
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let max: $$Props["max"] = 100
   export let value: $$Props["value"] = undefined
-  export { className as class }
+  export { class名称 as class }
 </script>
 
 <ProgressPrimitive.Root
-  class={cn("bg-primary/20 relative h-2 w-full overflow-hidden rounded-full", className)}
+  class={cn("bg-primary/20 relative h-2 w-full overflow-hidden rounded-full", class名称)}
   {...$$restProps}
 >
   <div

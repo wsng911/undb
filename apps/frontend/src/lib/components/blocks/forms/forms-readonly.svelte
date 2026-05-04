@@ -11,7 +11,7 @@
 </script>
 
 <main class="h-full w-full">
-  <Resizable.PaneGroup direction="horizontal">
+  <Resizable.Pane分组 direction="horizontal">
     <Resizable.Pane defaultSize={25} maxSize={30} minSize={20}>
       <ul class="h-full w-full space-y-3 px-2 py-4">
         {#each forms as form}
@@ -33,5 +33,5 @@
     <Resizable.Pane defaultSize={75}>
       <FormReadonly />
     </Resizable.Pane>
-  </Resizable.PaneGroup>
+  </Resizable.Pane分组>
 </main>

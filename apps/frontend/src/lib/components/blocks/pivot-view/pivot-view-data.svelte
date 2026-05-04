@@ -35,13 +35,13 @@
   $: valueFieldId = view.value.unwrap()!
   $: aggregate = view.pivotAggregate.unwrapOr("count")
 
-  $: columnField = $table.schema.getFieldByIdOrName(columnFieldId).into(undefined) as SelectField | undefined
-  $: rowField = $table.schema.getFieldByIdOrName(rowFieldId).into(undefined) as
+  $: columnField = $table.schema.getFieldByIdOr名称(columnFieldId).into(undefined) as SelectField | undefined
+  $: rowField = $table.schema.getFieldByIdOr名称(rowFieldId).into(undefined) as
     | SelectField
     | StringField
     | UserField
     | undefined
-  $: valueField = $table.schema.getFieldByIdOrName(valueFieldId).into(undefined)
+  $: valueField = $table.schema.getFieldByIdOr名称(valueFieldId).into(undefined)
   $: options = columnField?.options ?? []
 
   $: data = result.slice(0, -1)

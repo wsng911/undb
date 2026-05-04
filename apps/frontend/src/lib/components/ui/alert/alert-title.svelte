@@ -7,11 +7,11 @@
     level?: HeadingLevel
   }
 
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let level: $$Props["level"] = "h5"
-  export { className as class }
+  export { class名称 as class }
 </script>
 
-<svelte:element this={level} class={cn("mb-1 font-medium leading-none tracking-tight", className)} {...$$restProps}>
+<svelte:element this={level} class={cn("mb-1 font-medium leading-none tracking-tight", class名称)} {...$$restProps}>
   <slot />
 </svelte:element>

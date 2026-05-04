@@ -4,12 +4,12 @@
 
   type $$Props = CalendarPrimitive.HeadCellProps
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
 <CalendarPrimitive.HeadCell
-  class={cn("text-muted-foreground w-8 rounded-md text-[0.8rem] font-normal", className)}
+  class={cn("text-muted-foreground w-8 rounded-md text-[0.8rem] font-normal", class名称)}
   {...$$restProps}
 >
   <slot />

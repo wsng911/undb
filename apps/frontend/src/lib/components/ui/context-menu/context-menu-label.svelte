@@ -6,13 +6,13 @@
     inset?: boolean
   }
 
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let inset: $$Props["inset"] = undefined
-  export { className as class }
+  export { class名称 as class }
 </script>
 
 <ContextMenuPrimitive.Label
-  class={cn("text-foreground px-2 py-1.5 text-sm font-semibold", inset && "pl-8", className)}
+  class={cn("text-foreground px-2 py-1.5 text-sm font-semibold", inset && "pl-8", class名称)}
   {...$$restProps}
 >
   <slot />

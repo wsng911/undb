@@ -9,7 +9,7 @@
 <Card.Root class="w-[450px]">
   <Card.Header>
     <Card.Title>Config pivot view</Card.Title>
-    <Card.Description>Configure pivot view column label, row label, value and aggregate.</Card.Description>
+    <Card.描述>Configure pivot view column label, row label, value and aggregate.</Card.描述>
   </Card.Header>
   <Card.Content class="space-y-4">
     <PivotViewOptionForm {view} />

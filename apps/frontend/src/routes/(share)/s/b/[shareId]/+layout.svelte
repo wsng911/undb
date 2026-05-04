@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ShareBaseNav from "$lib/components/blocks/base/share-base-nav.svelte"
+  import 分享BaseNav from "$lib/components/blocks/base/share-base-nav.svelte"
   import * as Resizable from "$lib/components/ui/resizable"
   import type { PaneAPI } from "paneforge"
   import type { LayoutData } from "./$types"
@@ -10,8 +10,8 @@
 
   export let data: LayoutData
 
-  $: getShareBaseStore = data.getShareBaseStore
-  $: base = $getShareBaseStore.data?.baseByShare
+  $: get分享BaseStore = data.get分享BaseStore
+  $: base = $get分享BaseStore.data?.baseBy分享
 
   let panelLeft: PaneAPI
   let collapsed = false
@@ -19,7 +19,7 @@
 
 <main class="flex flex-col">
   {#if base}
-    <Resizable.PaneGroup direction="horizontal">
+    <Resizable.Pane分组 direction="horizontal">
       <Resizable.Pane
         bind:pane={panelLeft}
         onCollapse={() => (collapsed = true)}
@@ -42,7 +42,7 @@
             </Button>
           </div>
           <div class="w-full flex-1 overflow-y-auto">
-            <ShareBaseNav {base} />
+            <分享BaseNav {base} />
           </div>
         </div>
       </Resizable.Pane>
@@ -50,6 +50,6 @@
       <Resizable.Pane class="grid h-screen" defaultSize={85}>
         <slot />
       </Resizable.Pane>
-    </Resizable.PaneGroup>
+    </Resizable.Pane分组>
   {/if}
 </main>

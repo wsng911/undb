@@ -7,7 +7,7 @@
   import { ChevronDownIcon, CopyPlusIcon, LoaderCircleIcon, PencilIcon, Trash2Icon } from "lucide-svelte"
   import * as DropdownMenu from "$lib/components/ui/dropdown-menu"
   import * as Sheet from "$lib/components/ui/sheet"
-  import BulkUpdateRecords from "../bulk-update-records/bulk-update-records.svelte"
+  import BulkUpdate记录 from "../bulk-update-records/bulk-update-records.svelte"
   import { ID_TYPE } from "@undb/table"
   import { cn } from "$lib/utils"
   import { r } from "$lib/store/records.store"
@@ -27,26 +27,26 @@
   let updateOpen = false
 
   export let onDuplicateSuccess: () => void = () => {}
-  export let onDeleteSuccess: () => void = () => {}
+  export let on删除Success: () => void = () => {}
 
   const client = useQueryClient()
-  const deleteRecordsMutation = createMutation({
-    mutationFn: dataService.records.deleteRecords,
+  const delete记录Mutation = createMutation({
+    mutationFn: dataService.records.delete记录,
     onSuccess(data, variables, context) {
       client.invalidateQueries({
         queryKey: ["records", $table.id.value],
       })
       toast.success("Record has been deleted!")
-      onDeleteSuccess()
+      on删除Success()
       open = false
     },
   })
 
-  const deleteRecords = () => {
-    if ($deleteRecordsMutation.isPending) return
+  const delete记录 = () => {
+    if ($delete记录Mutation.isPending) return
     if (!ids.length) return
 
-    $deleteRecordsMutation.mutate({
+    $delete记录Mutation.mutate({
       tableId: $table.id.value,
       filter: {
         conjunction: "and",
@@ -55,8 +55,8 @@
     })
   }
 
-  const duplicateRecordsMutation = createMutation({
-    mutationFn: dataService.records.duplicateRecords,
+  const duplicate记录Mutation = createMutation({
+    mutationFn: dataService.records.duplicate记录,
     async onSuccess(data, variables, context) {
       await client.invalidateQueries({
         queryKey: ["records", $table.id.value],
@@ -66,11 +66,11 @@
     },
   })
 
-  const duplicateRecords = () => {
-    if ($duplicateRecordsMutation.isPending) return
+  const duplicate记录 = () => {
+    if ($duplicate记录Mutation.isPending) return
     if (!ids.length) return
 
-    $duplicateRecordsMutation.mutate({
+    $duplicate记录Mutation.mutate({
       tableId: $table.id.value,
       filter: {
         conjunction: "and",
@@ -95,7 +95,7 @@
           </Button>
         </DropdownMenu.Trigger>
         <DropdownMenu.Content class="w-[200px] p-0">
-          <DropdownMenu.Group>
+          <DropdownMenu.分组>
             <Sheet.Root bind:open={updateOpen}>
               <Sheet.Trigger asChild let:builder>
                 <DropdownMenu.Item asChild class="p-0">
@@ -106,17 +106,17 @@
                     builders={[builder]}
                   >
                     <PencilIcon class="mr-2 h-3 w-3" />
-                    {$LL.table.record.updateRecords({ n: ids.length })}
+                    {$LL.table.record.update记录({ n: ids.length })}
                   </Button>
                 </DropdownMenu.Item>
               </Sheet.Trigger>
               <Sheet.Content class="sm:max-w-1/2 flex h-full w-2/3 flex-col gap-0 px-0 py-4 transition-all">
                 <Sheet.Header class="flex flex-row items-center justify-between border-b px-6 pb-4">
-                  <Sheet.Title class="flex-1">{$LL.table.record.bulkUpdateRecords({ n: ids.length })}</Sheet.Title>
-                  <!-- <Button size="sm" class="mr-5" type="submit" form="bulkUpdateRecords">Bulk Update</Button> -->
+                  <Sheet.Title class="flex-1">{$LL.table.record.bulkUpdate记录({ n: ids.length })}</Sheet.Title>
+                  <!-- <Button size="sm" class="mr-5" type="submit" form="bulkUpdate记录">Bulk Update</Button> -->
                 </Sheet.Header>
 
-                <BulkUpdateRecords
+                <BulkUpdate记录
                   {viewId}
                   customFilter
                   onSuccess={() => {
@@ -143,25 +143,25 @@
                     builders={[builder]}
                   >
                     <Trash2Icon class="mr-2 h-3 w-3" />
-                    {$LL.table.record.deleteRecords({ n: ids.length })}
+                    {$LL.table.record.delete记录({ n: ids.length })}
                   </Button>
                 </DropdownMenu.Item>
               </AlertDialog.Trigger>
               <AlertDialog.Content>
                 <AlertDialog.Header>
-                  <AlertDialog.Title>{$LL.table.record.confirmDeleteRecords({ n: ids.length })}</AlertDialog.Title>
-                  <AlertDialog.Description>
-                    {$LL.table.record.confirmDeleteRecordsDescription({ table: $table.name.value })}
-                  </AlertDialog.Description>
+                  <AlertDialog.Title>{$LL.table.record.confirm删除记录({ n: ids.length })}</AlertDialog.Title>
+                  <AlertDialog.描述>
+                    {$LL.table.record.confirm删除记录描述({ table: $table.name.value })}
+                  </AlertDialog.描述>
                 </AlertDialog.Header>
                 <AlertDialog.Footer>
-                  <AlertDialog.Cancel>{$LL.common.cancel()}</AlertDialog.Cancel>
+                  <AlertDialog.取消>{$LL.common.cancel()}</AlertDialog.取消>
                   <AlertDialog.Action
-                    disabled={$deleteRecordsMutation.isPending}
-                    on:click={deleteRecords}
+                    disabled={$delete记录Mutation.isPending}
+                    on:click={delete记录}
                     class="text-background bg-red-500 hover:bg-red-700"
                   >
-                    {#if $deleteRecordsMutation.isPending}
+                    {#if $delete记录Mutation.isPending}
                       <LoaderCircleIcon class="mr-2 h-5 w-5 animate-spin" />
                     {/if}
                     {$LL.common.delete()}
@@ -169,21 +169,21 @@
                 </AlertDialog.Footer>
               </AlertDialog.Content>
             </AlertDialog.Root>
-          </DropdownMenu.Group>
+          </DropdownMenu.分组>
         </DropdownMenu.Content>
       </DropdownMenu.Root>
     </AlertDialog.Trigger>
     <AlertDialog.Content>
       <AlertDialog.Header>
-        <AlertDialog.Title>{$LL.table.record.confirmDuplicateRecords({ n: ids.length })}</AlertDialog.Title>
-        <AlertDialog.Description>
-          {$LL.table.record.confirmDuplicateRecordsDescription({ table: $table.name.value, n: ids.length })}
-        </AlertDialog.Description>
+        <AlertDialog.Title>{$LL.table.record.confirmDuplicate记录({ n: ids.length })}</AlertDialog.Title>
+        <AlertDialog.描述>
+          {$LL.table.record.confirmDuplicate记录描述({ table: $table.name.value, n: ids.length })}
+        </AlertDialog.描述>
       </AlertDialog.Header>
       <AlertDialog.Footer>
-        <AlertDialog.Cancel>{$LL.common.cancel()}</AlertDialog.Cancel>
-        <AlertDialog.Action disabled={$duplicateRecordsMutation.isPending} on:click={duplicateRecords}>
-          {#if $duplicateRecordsMutation.isPending}
+        <AlertDialog.取消>{$LL.common.cancel()}</AlertDialog.取消>
+        <AlertDialog.Action disabled={$duplicate记录Mutation.isPending} on:click={duplicate记录}>
+          {#if $duplicate记录Mutation.isPending}
             <LoaderCircleIcon class="mr-2 h-5 w-5 animate-spin" />
           {/if}
           {$LL.common.duplicate()}

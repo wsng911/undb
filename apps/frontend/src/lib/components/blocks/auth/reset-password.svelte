@@ -15,10 +15,10 @@
     email: z.string().email(),
   })
 
-  type RestPasswordSchema = z.infer<typeof schema>
+  type Rest密码Schema = z.infer<typeof schema>
 
-  const resetPasswordMutation = createMutation({
-    mutationFn: async (input: RestPasswordSchema) => {
+  const reset密码Mutation = createMutation({
+    mutationFn: async (input: Rest密码Schema) => {
       const { ok } = await fetch("/api/reset-password", { method: "POST", body: JSON.stringify(input) })
       if (!ok) {
         throw new Error("Failed to reset password")
@@ -49,24 +49,24 @@
           return
         }
 
-        await $resetPasswordMutation.mutateAsync(event.form.data)
+        await $reset密码Mutation.mutateAsync(event.form.data)
       },
     },
   )
   const { enhance, form: formData, tainted } = form
 </script>
 
-{#if $resetPasswordMutation.isSuccess}
+{#if $reset密码Mutation.isSuccess}
   <Alert.Root>
     <Alert.Title>{$LL.auth.emailSent()}</Alert.Title>
-    <Alert.Description>{$LL.auth.youCanCheckYourEmailAddressAndFollowTheStepsToResetYourPassword()}</Alert.Description>
+    <Alert.描述>{$LL.auth.youCanCheckYour邮箱添加ressAndFollowTheStepsToResetYour密码()}</Alert.描述>
   </Alert.Root>
 {:else}
   <form method="POST" use:enhance>
     <Card.Root class="mx-auto">
       <Card.Header>
-        <Card.Title class="text-2xl">{$LL.auth.resetPassword()}</Card.Title>
-        <Card.Description>{$LL.auth.enterYourEmailBelowToResetYourPassword()}</Card.Description>
+        <Card.Title class="text-2xl">{$LL.auth.reset密码()}</Card.Title>
+        <Card.描述>{$LL.auth.enterYour邮箱BelowToResetYour密码()}</Card.描述>
       </Card.Header>
       <Card.Content>
         <div class="grid gap-4">
@@ -78,19 +78,19 @@
                   {...attrs}
                   id="email"
                   type="email"
-                  placeholder={$LL.auth.enterYourEmailBelowToResetYourPassword()}
+                  placeholder={$LL.auth.enterYour邮箱BelowToResetYour密码()}
                   bind:value={$formData.email}
                 />
               </Form.Control>
-              <Form.Description />
+              <Form.描述 />
               <Form.FieldErrors />
             </Form.Field>
           </div>
-          <Form.Button type="submit" class="w-full" disabled={$resetPasswordMutation.isPending || !$tainted}>
-            {#if $resetPasswordMutation.isPending}
+          <Form.Button type="submit" class="w-full" disabled={$reset密码Mutation.isPending || !$tainted}>
+            {#if $reset密码Mutation.isPending}
               <LoaderCircleIcon class="mr-2 h-5 w-5 animate-spin" />
             {/if}
-            {$LL.auth.resetPassword()}
+            {$LL.auth.reset密码()}
           </Form.Button>
         </div>
       </Card.Content>

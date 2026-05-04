@@ -5,7 +5,7 @@
   import * as Form from "$lib/components/ui/form"
   import { Input } from "$lib/components/ui/input"
   import { Button } from "$lib/components/ui/button"
-  import { createViewWidgetCommand, type ICreateViewWidgetCommand } from "@undb/commands"
+  import { createViewWidgetCommand, type I创建ViewWidgetCommand } from "@undb/commands"
   import { defaults } from "sveltekit-superforms"
   import { getTable } from "$lib/store/table.store"
   import { WidgetVO } from "@undb/table"
@@ -14,7 +14,7 @@
   import { trpc } from "$lib/trpc/client"
   import { invalidate } from "$app/navigation"
   import { derived } from "svelte/store"
-  import { getNextName } from "@undb/utils"
+  import { getNext名称 } from "@undb/utils"
   import { toast } from "svelte-sonner"
   import { LL } from "@undb/i18n/client"
   import { getDataService } from "$lib/store/data-service.store"
@@ -27,8 +27,8 @@
 
   let view = derived([table], ([$table]) => $table?.views.getViewById(viewId))
   let widgets = derived([view], ([$view]) => $view?.widgets.unwrapOr([]))
-  let widgetNames = derived([widgets], ([$widgets]) => $widgets.map((w) => w.name))
-  let name = derived([widgetNames], ([$widgetNames]) => getNextName($widgetNames, "Count"))
+  let widget名称s = derived([widgets], ([$widgets]) => $widgets.map((w) => w.name))
+  let name = derived([widget名称s], ([$widget名称s]) => getNext名称($widget名称s, "Count"))
 
   export let onSuccess: () => void = () => {}
 
@@ -47,7 +47,7 @@
       validators: zodClient(createViewWidgetCommand),
       taintedMessage: null,
       invalidateAll: false,
-      onSubmit(input) {
+      on提交(input) {
         validateForm({ update: true })
       },
       onUpdate(event) {

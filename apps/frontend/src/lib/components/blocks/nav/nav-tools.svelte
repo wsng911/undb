@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Button } from "$lib/components/ui/button"
-  import { CirclePlusIcon, SearchIcon, SettingsIcon, PanelLeftCloseIcon, PackageIcon } from "lucide-svelte"
+  import { CirclePlusIcon, 搜索Icon, 设置Icon, PanelLeft关闭Icon, PackageIcon } from "lucide-svelte"
   import { commandOpen } from "../command/command.store"
   import { CREATE_BASE_MODAL, IMPORT_TEMPLATE_MODAL, toggleModal } from "$lib/store/modal.store"
   import { page } from "$app/stores"
@@ -24,7 +24,7 @@
       />
     {/if}
     <button on:click={() => preferences.update((p) => ({ ...p, panelLeftCollapsed: true, panelLeftWidth: 0 }))}>
-      <PanelLeftCloseIcon class="text-muted-foreground size-4" />
+      <PanelLeft关闭Icon class="text-muted-foreground size-4" />
     </button>
   </div>
 
@@ -35,7 +35,7 @@
     on:click={() => ($commandOpen = true)}
   >
     <span class="inline-flex items-center text-muted-foreground">
-      <SearchIcon class="text-muted-foreground mr-2 h-3 w-3" />
+      <搜索Icon class="text-muted-foreground mr-2 h-3 w-3" />
       {$LL.common.search()}
     </span>
     <span>
@@ -53,7 +53,7 @@
       variant="link"
       size="xs"
     >
-      <SettingsIcon class="mr-2 size-4" />
+      <设置Icon class="mr-2 size-4" />
       {#if space?.isPersonal}
         {$LL.setting.setting()}
       {:else}

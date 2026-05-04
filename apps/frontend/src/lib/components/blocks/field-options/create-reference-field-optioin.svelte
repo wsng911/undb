@@ -3,10 +3,10 @@
     getIsFilterableFieldType,
     parseValidViewFilter,
     TableFactory,
-    type ICreateReferenceFieldDTO,
+    type I创建ReferenceFieldDTO,
     type IReferenceFieldConstraint,
     type IViewFilterOptionSchema,
-    type MaybeConditionGroup,
+    type MaybeCondition分组,
   } from "@undb/table"
   import NumberInput from "$lib/components/ui/input/number-input.svelte"
   import { Label } from "$lib/components/ui/label/index.js"
@@ -14,7 +14,7 @@
   import { ExternalLinkIcon } from "lucide-svelte"
   import Checkbox from "$lib/components/ui/checkbox/checkbox.svelte"
   import { Separator } from "$lib/components/ui/separator"
-  import FiltersEditor from "../filters-editor/filters-editor.svelte"
+  import 筛选编辑or from "../filters-editor/filters-editor.svelte"
   import { writable } from "svelte/store"
   import autoAnimate from "@formkit/auto-animate"
   import { isEqual } from "radash"
@@ -27,7 +27,7 @@
   export let constraint: IReferenceFieldConstraint | undefined = {
     required: false,
   }
-  export let option: Partial<ICreateReferenceFieldDTO["option"]> = {
+  export let option: Partial<I创建ReferenceFieldDTO["option"]> = {
     foreignTableId: undefined,
     createSymmetricField: true,
     condition: undefined,
@@ -52,7 +52,7 @@
   // @ts-ignore
   $: foreignTable = ft ? new TableFactory().fromJSON(ft) : undefined
 
-  const value = writable<MaybeConditionGroup<IViewFilterOptionSchema> | undefined>()
+  const value = writable<MaybeCondition分组<IViewFilterOptionSchema> | undefined>()
   $: if ($value && foreignTable) {
     const validValue = parseValidViewFilter(foreignTable.schema, $value)
     if (!isEqual(validValue, option.condition)) {
@@ -126,7 +126,7 @@
 
     <div use:autoAnimate>
       {#if allowCondition && foreignTable}
-        <FiltersEditor
+        <筛选编辑or
           {disabled}
           bind:value={$value}
           class="rounded-sm border"

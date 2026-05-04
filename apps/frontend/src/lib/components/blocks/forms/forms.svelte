@@ -1,7 +1,7 @@
 <script lang="ts">
   import { getTable } from "$lib/store/table.store"
   import EmptyForms from "./empty-forms.svelte"
-  import FormEditor from "./form-editor.svelte"
+  import Form编辑or from "./form-editor.svelte"
   import FormsReadonly from "./forms-readonly.svelte"
   import { hasPermission } from "$lib/store/space-member.store"
 
@@ -16,5 +16,5 @@
 {:else if readonly || !$hasPermission("form:update")}
   <FormsReadonly />
 {:else}
-  <FormEditor />
+  <Form编辑or />
 {/if}

@@ -8,10 +8,10 @@
   import { copyToClipboard } from "@svelte-put/copy"
   import { toast } from "svelte-sonner"
   import { cn } from "$lib/utils.js"
-  import { getRecordsStore } from "$lib/store/records.store"
+  import { get记录Store } from "$lib/store/records.store"
   import { GridView, type Field } from "@undb/table"
   import { getTable } from "$lib/store/table.store"
-  import GridViewActions from "./grid-view-actions.svelte"
+  import GridView操作 from "./grid-view-actions.svelte"
   import GridViewActionHeader from "./grid-view-action-header.svelte"
   import GridViewCell from "./grid-view-cell.svelte"
   import GridViewEmpty from "./grid-view-empty.svelte"
@@ -28,12 +28,12 @@
   import { ScrollArea } from "$lib/components/ui/scroll-area"
   import { ClipboardCopyIcon, CopyIcon, Maximize2Icon, Trash2Icon } from "lucide-svelte"
   import { gridViewStore, isRowSelected, isSelectedCell } from "./grid-view.store"
-  import SelectedRecordsButton from "./selected-records-button.svelte"
+  import Selected记录Button from "./selected-records-button.svelte"
   import ViewPagination from "../view/view-pagination.svelte"
   import { createMutation } from "@tanstack/svelte-query"
   import { trpc } from "$lib/trpc/client"
   import { preferences } from "$lib/store/persisted.store"
-  import ShareTableTools from "$lib/components/blocks/table-tools/share-table-tools.svelte"
+  import 分享TableTools from "$lib/components/blocks/table-tools/share-table-tools.svelte"
   import { LL } from "@undb/i18n/client"
 
   export let readonly = false
@@ -47,7 +47,7 @@
 
   const t = getTable()
 
-  let fields = derived([t, viewId], ([$t, $viewId]) => $t?.getOrderedVisibleFields($viewId) ?? ([] as Field[]))
+  let fields = derived([t, viewId], ([$t, $viewId]) => $t?.getOrderedVisible字段($viewId) ?? ([] as Field[]))
 
   $: perPage = $preferences.gridViewPerPage ?? 50
 
@@ -65,7 +65,7 @@
 
   $: colorSpec = $view.color?.into(undefined)?.getSpec($t.schema).into(undefined)
 
-  let store = getRecordsStore()
+  let store = get记录Store()
   let hasRecord = store.hasRecord
   let count = store.count
 
@@ -152,7 +152,7 @@
           return createRender(GridViewActionHeader, { readonly })
         },
         accessor: ({ id }) => id,
-        cell: (item) => createRender(GridViewActions, { id: item.value, readonly, r }),
+        cell: (item) => createRender(GridView操作, { id: item.value, readonly, r }),
         plugins: {
           resize: {
             initialWidth: 50,
@@ -184,17 +184,17 @@
   {#if !readonly}
     <TableTools {r} {viewId} {shareId}>
       {#if selectedRecordIds.length}
-        <SelectedRecordsButton
+        <Selected记录Button
           {viewId}
           onDuplicateSuccess={() => selectedDataIds?.clear()}
-          onDeleteSuccess={() => selectedDataIds?.clear()}
+          on删除Success={() => selectedDataIds?.clear()}
           class={selectedRecordIds.length && "opacity-100"}
           ids={selectedRecordIds}
         />
       {/if}
     </TableTools>
   {:else}
-    <ShareTableTools {viewId} />
+    <分享TableTools {viewId} />
   {/if}
   <ScrollArea orientation="both" class="h-full flex-1 overflow-auto">
     <table {...$tableAttrs} class={cn("flex h-full flex-col", $$restProps.class)}>

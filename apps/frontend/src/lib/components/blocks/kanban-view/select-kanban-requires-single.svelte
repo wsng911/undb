@@ -10,9 +10,9 @@
 
 <Alert.Root class="max-w-prose space-y-4">
   <Alert.Title>Kanban Select Field requires single option</Alert.Title>
-  <Alert.Description>
+  <Alert.描述>
     You are using a select field with multiple options. Please select a single option field.
-  </Alert.Description>
+  </Alert.描述>
 
   {#if !shareId}
     <SelectKanbanFieldForm {view} />

@@ -40,7 +40,7 @@
   }
 
   export let field: DateRangeField
-  export let isEditing = false
+  export let is编辑ing = false
   export let isSelected = false
   $: formatter = field.formatter
   $: includeTime = field.includeTime
@@ -48,7 +48,7 @@
   export let onValueChange: (value: Value) => void
 
   let open = false
-  $: if (isEditing) {
+  $: if (is编辑ing) {
     open = true
   }
 
@@ -76,7 +76,7 @@
 </script>
 
 <div class={$$restProps.class}>
-  {#if isEditing}
+  {#if is编辑ing}
     <Popover.Root openFocus bind:open>
       <Popover.Trigger class="h-full w-full overflow-hidden text-left outline-none ring-0">
         <span class="flex w-full items-center truncate">

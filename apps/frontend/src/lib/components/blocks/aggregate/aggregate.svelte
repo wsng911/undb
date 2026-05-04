@@ -56,7 +56,7 @@
       return ($data.data as any)?.[ID_TYPE]
     }
     if (aggregate.config.field && table) {
-      const field = table.schema.getFieldByIdOrName(aggregate.config.field)
+      const field = table.schema.getFieldByIdOr名称(aggregate.config.field)
       if (field.isSome()) {
         return field.unwrap().formatAggregate(aggregate.type, ($data.data as any)?.[aggregate.config.field])
       }

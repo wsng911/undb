@@ -34,13 +34,13 @@
       <Select.Value class="text-xs" placeholder="Select a rollup function..." />
     </Select.Trigger>
     <Select.Content sameWidth>
-      <Select.Group>
+      <Select.分组>
         {#each fnOptions as option}
           <Select.Item class="text-xs" value={option.value} label={option.label}>
             {option.label}
           </Select.Item>
         {/each}
-      </Select.Group>
+      </Select.分组>
     </Select.Content>
     <Select.Input name="favoriteFruit" />
   </Select.Root>

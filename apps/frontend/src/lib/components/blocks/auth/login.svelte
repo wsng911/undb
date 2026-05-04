@@ -11,11 +11,11 @@
   import * as Form from "$lib/components/ui/form"
   import { Button } from "$lib/components/ui/button"
   import { Separator } from "$lib/components/ui/separator"
-  import PasswordInput from "$lib/components/ui/input/password-input.svelte"
+  import 密码Input from "$lib/components/ui/input/password-input.svelte"
   import * as Alert from "$lib/components/ui/alert/index.js"
   import autoAnimate from "@formkit/auto-animate"
   import { LoaderCircleIcon } from "lucide-svelte"
-  import ResetPassword from "$lib/components/blocks/auth/reset-password.svelte"
+  import Reset密码 from "$lib/components/blocks/auth/reset-password.svelte"
   import { LL } from "@undb/i18n/client"
   import { page } from "$app/stores"
 
@@ -84,11 +84,11 @@
   )
   const { enhance, form: formData } = form
 
-  let resetPassword = false
+  let reset密码 = false
 </script>
 
-{#if resetPassword}
-  <ResetPassword />
+{#if reset密码}
+  <Reset密码 />
 {:else}
   <form method="POST" use:enhance>
     <div class="grid gap-4">
@@ -104,7 +104,7 @@
               bind:value={$formData.email}
             />
           </Form.Control>
-          <Form.Description />
+          <Form.描述 />
           <Form.FieldErrors />
         </Form.Field>
       </div>
@@ -118,13 +118,13 @@
                 variant="link"
                 class="ml-auto h-auto p-0 text-sm"
                 on:click={() => {
-                  resetPassword = true
-                }}>{$LL.auth.forgotPassword()}</Button
+                  reset密码 = true
+                }}>{$LL.auth.forgot密码()}</Button
               >
             </div>
-            <PasswordInput {...attrs} id="password" placeholder="*****" bind:value={$formData.password} />
+            <密码Input {...attrs} id="password" placeholder="*****" bind:value={$formData.password} />
           </Form.Control>
-          <Form.Description />
+          <Form.描述 />
           <Form.FieldErrors />
         </Form.Field>
       </div>
@@ -139,7 +139,7 @@
       {#if loginError}
         <Alert.Root variant="destructive">
           <Alert.Title>{$LL.common.error()}</Alert.Title>
-          <Alert.Description>{$LL.auth.invalidEmailOrPassword()}</Alert.Description>
+          <Alert.描述>{$LL.auth.invalid邮箱Or密码()}</Alert.描述>
         </Alert.Root>
       {/if}
     </div>
@@ -157,7 +157,7 @@
         {$LL.auth.registerDisabled()}
 
         <br />
-        {$LL.auth.registerDisabledDescription()}
+        {$LL.auth.registerDisabled描述()}
       </p>
     {/if}
     {#if githubEnabled || googleEnabled}

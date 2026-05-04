@@ -9,20 +9,20 @@
   import { Input } from "$lib/components/ui/input"
   import { Label } from "$lib/components/ui/label"
   import { LL } from "@undb/i18n/client"
-  import { type IDeleteTableCommand } from "@undb/commands"
+  import { type I删除TableCommand } from "@undb/commands"
   import { getDataService } from "$lib/store/data-service.store"
 
   export let table = getTable()
 
   const dataService = getDataService()
 
-  // const foreignTableStore = new GetTableForeignTablesStore()
+  // const foreignTableStore = new GetTableForeign数据表Store()
   // $: $isModalOpen(DELETE_TABLE_MODAL) &&
   //   foreignTableStore.fetch({
   //     variables: { tableId: $table.id.value },
   //   })
 
-  // $: foreignTables = $foreignTableStore.data?.tableForeignTables ?? []
+  // $: foreign数据表 = $foreignTableStore.data?.tableForeign数据表 ?? []
 
   const deleteTableMutation = createMutation({
     mutationFn: dataService.table.deleteTable,
@@ -39,8 +39,8 @@
     $deleteTableMutation.mutate({ tableId: $table.id.value })
   }
 
-  let tableName: string = ""
-  $: disabled = tableName !== $table.name.value
+  let table名称: string = ""
+  $: disabled = table名称 !== $table.name.value
 </script>
 
 <AlertDialog.Root
@@ -54,27 +54,27 @@
   <AlertDialog.Content>
     <AlertDialog.Header>
       <AlertDialog.Title>Are you sure to delete table {$table.name.value}?</AlertDialog.Title>
-      <AlertDialog.Description>
+      <AlertDialog.描述>
         This action cannot be undone. This will permanently delete the table and remove your data from our servers.
-      </AlertDialog.Description>
+      </AlertDialog.描述>
     </AlertDialog.Header>
 
     <Label class="text-muted-foreground space-y-2">
       <span> Input table name to confirm deletion </span>
-      <Input bind:value={tableName} placeholder={$table.name.value} />
+      <Input bind:value={table名称} placeholder={$table.name.value} />
     </Label>
 
-    <!-- {#if foreignTables.length}
+    <!-- {#if foreign数据表.length}
       <Alert.Root class="border-yellow-500 bg-yellow-50">
         <Alert.Title>Deleting foreign table fields</Alert.Title>
-        <Alert.Description>
+        <Alert.描述>
           <p>All the foreign table reference and rollup fields will also be deleted</p>
-        </Alert.Description>
+        </Alert.描述>
       </Alert.Root>
     {/if} -->
 
     <AlertDialog.Footer>
-      <AlertDialog.Cancel>{$LL.common.cancel()}</AlertDialog.Cancel>
+      <AlertDialog.取消>{$LL.common.cancel()}</AlertDialog.取消>
       <AlertDialog.Action
         {disabled}
         on:click={() => deleteTable()}

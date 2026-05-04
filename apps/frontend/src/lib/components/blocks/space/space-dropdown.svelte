@@ -1,7 +1,7 @@
 <script lang="ts">
   import * as DropdownMenu from "$lib/components/ui/dropdown-menu"
   import type { ISpaceDTO } from "@undb/space"
-  import { builderActions, getAttrs } from "bits-ui"
+  import { builder操作, getAttrs } from "bits-ui"
   import Logo from "$lib/images/logo.svg"
   import { LoaderCircleIcon, PlusSquareIcon } from "lucide-svelte"
   import * as Dialog from "$lib/components/ui/dialog"
@@ -57,7 +57,7 @@
       dataType: "json",
       invalidateAll: false,
       validators: zodClient(createSpaceCommand),
-      onSubmit(input) {
+      on提交(input) {
         validateForm()
       },
       onUpdate(event) {
@@ -75,7 +75,7 @@
 
 <DropdownMenu.Root bind:open>
   <DropdownMenu.Trigger asChild let:builder>
-    <button class={$$restProps.class} use:builderActions={{ builders: [builder] }} {...getAttrs([builder])}>
+    <button class={$$restProps.class} use:builder操作={{ builders: [builder] }} {...getAttrs([builder])}>
       <img src={Logo} alt="" class="h-4 w-4 rounded-full" />
       {#if space.isPersonal && !space.name}
         {$LL.space.personalSpace({ username: me.username })}
@@ -85,7 +85,7 @@
     </button>
   </DropdownMenu.Trigger>
   <DropdownMenu.Content sameWidth>
-    <DropdownMenu.Group>
+    <DropdownMenu.分组>
       <DropdownMenu.Label>{$LL.space.spaces()}</DropdownMenu.Label>
       <DropdownMenu.Separator />
       {#if $store.fetching}
@@ -128,7 +128,7 @@
         <PlusSquareIcon class="mr-2 h-4 w-4" />
         {$LL.space.createSpace()}
       </DropdownMenu.Item>
-    </DropdownMenu.Group>
+    </DropdownMenu.分组>
   </DropdownMenu.Content>
 </DropdownMenu.Root>
 
@@ -136,16 +136,16 @@
   <Dialog.Content>
     <Dialog.Header>
       <Dialog.Title>{$LL.space.createSpace()}</Dialog.Title>
-      <Dialog.Description>{$LL.space.createSpaceDescription()}</Dialog.Description>
+      <Dialog.描述>{$LL.space.createSpace描述()}</Dialog.描述>
     </Dialog.Header>
 
     <form use:enhance>
       <Form.Field {form} name="name">
         <Form.Control let:attrs>
-          <Form.Label>{$LL.space.spaceName()}</Form.Label>
+          <Form.Label>{$LL.space.space名称()}</Form.Label>
           <Input {...attrs} disabled={$createSpaceMutation.isPending} bind:value={$formData.name} />
         </Form.Control>
-        <Form.Description>{$LL.space.spaceNameDescription()}</Form.Description>
+        <Form.描述>{$LL.space.space名称描述()}</Form.描述>
         <Form.FieldErrors />
       </Form.Field>
       <Form.Button disabled={$createSpaceMutation.isPending} class="flex w-full items-center gap-2">

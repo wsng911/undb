@@ -10,13 +10,13 @@
   export let href: $$Props["href"] = undefined
   export let el: $$Props["el"] = undefined
   export let asChild: $$Props["asChild"] = false
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 
   let attrs: Record<string, unknown>
 
   $: attrs = {
-    class: cn("transition-colors hover:text-foreground", className),
+    class: cn("transition-colors hover:text-foreground", class名称),
     href,
     ...$$restProps,
   }

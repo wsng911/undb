@@ -1,6 +1,6 @@
 <script lang="ts">
   import Check from "svelte-radix/Check.svelte"
-  import CaretSort from "svelte-radix/CaretSort.svelte"
+  import Caret排序 from "svelte-radix/Caret排序.svelte"
   import { tick } from "svelte"
   import * as Command from "$lib/components/ui/command/index.js"
   import * as Popover from "$lib/components/ui/popover/index.js"
@@ -49,14 +49,14 @@
           </slot>
         {/if}
       </span>
-      <CaretSort class="ml-2 h-4 w-4 shrink-0 opacity-50" />
+      <Caret排序 class="ml-2 h-4 w-4 shrink-0 opacity-50" />
     </Button>
   </Popover.Trigger>
   <Popover.Content class="p-0" {sameWidth}>
     <Command.Root shouldFilter={false}>
       <Command.Input bind:value={search} placeholder={$LL.table.aggregate.searchType()} class="h-9" />
       <Command.Empty>No aggregate type found</Command.Empty>
-      <Command.Group class="max-h-[300px] overflow-y-auto">
+      <Command.分组 class="max-h-[300px] overflow-y-auto">
         {#each filtered as type}
           <Command.Item
             value={type}
@@ -74,7 +74,7 @@
             </span>
           </Command.Item>
         {/each}
-      </Command.Group>
+      </Command.分组>
     </Command.Root>
   </Popover.Content>
 </Popover.Root>

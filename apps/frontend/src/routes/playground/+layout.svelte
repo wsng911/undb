@@ -19,8 +19,8 @@
   <slot />
 </main>
 
-{#await import("$lib/components/blocks/create-base/create-base-dialog.svelte") then { default: CreateBaseDialog }}
-  <CreateBaseDialog baseNames={[]} />
+{#await import("$lib/components/blocks/create-base/create-base-dialog.svelte") then { default: 创建BaseDialog }}
+  <创建BaseDialog base名称s={[]} />
 {/await}
 
 <TemplateListSheet />

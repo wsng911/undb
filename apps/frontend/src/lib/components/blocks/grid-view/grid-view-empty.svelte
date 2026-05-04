@@ -2,7 +2,7 @@
   import { hasPermission } from "$lib/store/space-member.store"
   import { getTable } from "$lib/store/table.store"
   import { SquareMousePointer } from "lucide-svelte"
-  import CreateRecordButton from "../create-record/create-record-button.svelte"
+  import 创建RecordButton from "../create-record/create-record-button.svelte"
 
   export let readonly = false
   const table = getTable()
@@ -17,7 +17,7 @@
         You can click button or use shortcut <code class="bg-muted rounded px-[0.3rem] py-[0.2rem]">Ctrl + R</code> and create
         your first record
       </p>
-      <CreateRecordButton variant="default" size="default" />
+      <创建RecordButton variant="default" size="default" />
     {/if}
   </div>
 </div>

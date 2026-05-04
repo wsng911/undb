@@ -2,12 +2,12 @@
   import { Dialog as SheetPrimitive } from "bits-ui"
   import { cn } from "$lib/utils.js"
 
-  type $$Props = SheetPrimitive.DescriptionProps
+  type $$Props = SheetPrimitive.描述Props
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
-<SheetPrimitive.Description class={cn("text-muted-foreground text-sm", className)} {...$$restProps}>
+<SheetPrimitive.描述 class={cn("text-muted-foreground text-sm", class名称)} {...$$restProps}>
   <slot />
-</SheetPrimitive.Description>
+</SheetPrimitive.描述>

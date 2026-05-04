@@ -4,10 +4,10 @@
 
   type $$Props = CalendarPrimitive.GridHeadProps
 
-  let className: string | undefined | null = undefined
-  export { className as class }
+  let class名称: string | undefined | null = undefined
+  export { class名称 as class }
 </script>
 
-<CalendarPrimitive.GridHead class={cn(className)} {...$$restProps}>
+<CalendarPrimitive.GridHead class={cn(class名称)} {...$$restProps}>
   <slot />
 </CalendarPrimitive.GridHead>

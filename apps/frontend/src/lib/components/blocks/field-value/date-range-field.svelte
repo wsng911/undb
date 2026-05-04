@@ -1,11 +1,11 @@
 <script lang="ts">
   import { cn } from "$lib/utils.js"
-  import type { CreatedAtField, DateField, UpdatedAtField } from "@undb/table"
+  import type { 创建dAtField, DateField, UpdatedAtField } from "@undb/table"
 
   export let value: [string | Date | undefined, string | Date | undefined] | undefined = undefined
   export let placeholder: string | undefined = undefined
 
-  export let field: DateField | CreatedAtField | UpdatedAtField
+  export let field: DateField | 创建dAtField | UpdatedAtField
   $: formatter = field.formatter
 </script>
 

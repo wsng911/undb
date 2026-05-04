@@ -1,12 +1,12 @@
 <script lang="ts">
   import { type Readable } from "svelte/store"
-  import ViewFilterEditor from "../view-filter-editor/view-filter-editor.svelte"
-  import ViewSort from "../view-sort/view-sort.svelte"
-  import CreateRecordButton from "../create-record/create-record-button.svelte"
+  import ViewFilter编辑or from "../view-filter-editor/view-filter-editor.svelte"
+  import View排序 from "../view-sort/view-sort.svelte"
+  import 创建RecordButton from "../create-record/create-record-button.svelte"
   import PivotOptionButton from "./pivot-option-button.svelte"
   import type { PivotView } from "@undb/table"
-  import ShareViewButton from "../share/share-view-button.svelte"
-  import ViewFields from "../view-fields/view-fields.svelte"
+  import 分享ViewButton from "../share/share-view-button.svelte"
+  import View字段 from "../view-fields/view-fields.svelte"
 
   export let viewId: Readable<string>
   export let view: PivotView
@@ -17,15 +17,15 @@
 <div class="flex justify-between gap-2 border-b px-2 py-2">
   <div class="flex items-center gap-2">
     {#if !readonly}
-      <CreateRecordButton />
+      <创建RecordButton />
     {/if}
-    <ViewFilterEditor {readonly} {viewId} />
-    <ViewFields {viewId} {readonly} />
+    <ViewFilter编辑or {readonly} {viewId} />
+    <View字段 {viewId} {readonly} />
     <PivotOptionButton {readonly} {view} />
   </div>
   <div class="flex items-center gap-2">
     {#if !readonly}
-      <ShareViewButton />
+      <分享ViewButton />
     {/if}
   </div>
 </div>

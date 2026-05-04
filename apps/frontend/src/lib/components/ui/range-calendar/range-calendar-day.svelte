@@ -8,8 +8,8 @@
 
   export let date: $$Props["date"]
   export let month: $$Props["month"]
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
 <RangeCalendarPrimitive.Day
@@ -31,7 +31,7 @@
     "data-[disabled]:text-muted-foreground data-[disabled]:opacity-50",
     // Unavailable
     "data-[unavailable]:text-destructive-foreground data-[unavailable]:line-through",
-    className,
+    class名称,
   )}
   {...$$restProps}
   let:disabled

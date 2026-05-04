@@ -6,8 +6,8 @@
 
   type $$Props = HTMLAttributes<HTMLDivElement>
 
-  let className: string | undefined | null = undefined
-  export { className as class }
+  let class名称: string | undefined | null = undefined
+  export { class名称 as class }
 
   const { orientation, options, plugins, onInit } = getEmblaContext("<Carousel.Content/>")
 </script>
@@ -26,7 +26,7 @@
   on:emblaInit={onInit}
 >
   <div
-    class={cn("flex", $orientation === "horizontal" ? "-ml-4" : "-mt-4 flex-col", className)}
+    class={cn("flex", $orientation === "horizontal" ? "-ml-4" : "-mt-4 flex-col", class名称)}
     data-embla-container=""
     {...$$restProps}
   >

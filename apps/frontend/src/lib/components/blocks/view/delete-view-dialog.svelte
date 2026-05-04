@@ -38,12 +38,12 @@
   <AlertDialog.Content>
     <AlertDialog.Header>
       <AlertDialog.Title>Are you sure to delete view?</AlertDialog.Title>
-      <AlertDialog.Description>
+      <AlertDialog.描述>
         This action cannot be undone. This will permanently delete your view.
-      </AlertDialog.Description>
+      </AlertDialog.描述>
     </AlertDialog.Header>
     <AlertDialog.Footer>
-      <AlertDialog.Cancel on:click={() => toggleModal(DELETE_VIEW)}>Cancel</AlertDialog.Cancel>
+      <AlertDialog.取消 on:click={() => toggleModal(DELETE_VIEW)}>取消</AlertDialog.取消>
       <AlertDialog.Action on:click={deleteView}>Continue</AlertDialog.Action>
     </AlertDialog.Footer>
   </AlertDialog.Content>

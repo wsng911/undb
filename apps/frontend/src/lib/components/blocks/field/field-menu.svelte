@@ -13,7 +13,7 @@
   import { invalidate } from "$app/navigation"
   import Label from "$lib/components/ui/label/label.svelte"
   import Checkbox from "$lib/components/ui/checkbox/checkbox.svelte"
-  import { GetRollupForeignTablesStore } from "$houdini"
+  import { GetRollupForeign数据表Store } from "$houdini"
   import * as Alert from "$lib/components/ui/alert"
   import { preferences } from "$lib/store/persisted.store"
   import { hasPermission } from "$lib/store/space-member.store"
@@ -45,11 +45,11 @@
     (f) => f.type === "reference" && f.id === (field as ReferenceField).symmetricFieldId,
   )
 
-  const getRollupForeignTablesStore = new GetRollupForeignTablesStore()
+  const getRollupForeign数据表Store = new GetRollupForeign数据表Store()
 
   $: deleteAlertOpen &&
     getIsFieldCanBeRollup(field.type) &&
-    getRollupForeignTablesStore.fetch({
+    getRollupForeign数据表Store.fetch({
       variables: { tableId: $table.id.value, fieldId: field.id.value },
     })
 
@@ -135,7 +135,7 @@
             <AlertDialog.Content>
               <AlertDialog.Header>
                 <AlertDialog.Title>{$LL.table.field.duplicate()}</AlertDialog.Title>
-                <AlertDialog.Description>{$LL.table.field.duplicateDescription()}</AlertDialog.Description>
+                <AlertDialog.描述>{$LL.table.field.duplicate描述()}</AlertDialog.描述>
               </AlertDialog.Header>
 
               <div
@@ -151,7 +151,7 @@
               </Label>
 
               <AlertDialog.Footer>
-                <AlertDialog.Cancel>{$LL.common.cancel()}</AlertDialog.Cancel>
+                <AlertDialog.取消>{$LL.common.cancel()}</AlertDialog.取消>
                 <AlertDialog.Action
                   on:click={() => {
                     $duplicateField.mutate({
@@ -195,9 +195,9 @@
                     </span>
                   </div>
                 </AlertDialog.Title>
-                <AlertDialog.Description>
-                  {$LL.table.field.deleteConfirm()}
-                </AlertDialog.Description>
+                <AlertDialog.描述>
+                  {$LL.table.field.delete确认()}
+                </AlertDialog.描述>
               </AlertDialog.Header>
 
               <div
@@ -208,13 +208,13 @@
               </div>
 
               {#if field.type === "reference"}
-                {@const rollupFields = field.getRollupFields($table.schema.fields)}
-                {#if rollupFields.length}
+                {@const rollup字段 = field.getRollup字段($table.schema.fields)}
+                {#if rollup字段.length}
                   <Alert.Root class="border-yellow-500 bg-yellow-50">
                     <Alert.Title>Deleting rollup fields</Alert.Title>
-                    <Alert.Description>
+                    <Alert.描述>
                       The following rollup field
-                      {#each rollupFields as field}
+                      {#each rollup字段 as field}
                         <span
                           class="text-muted-foreground inline-flex items-center gap-1 rounded-sm border bg-gray-50 p-1 text-xs shadow-sm"
                         >
@@ -224,17 +224,17 @@
                       {/each}
 
                       will also be deleted.
-                    </Alert.Description>
+                    </Alert.描述>
                   </Alert.Root>
                 {/if}
                 {#if symmetricField}
-                  {@const foreignRollupFields =
+                  {@const foreignRollup字段 =
                     foreignTable?.schema.filter(
                       (f) => f.type === "rollup" && f.option?.referenceFieldId === symmetricField.id,
                     ) ?? []}
                   <Alert.Root class="border-yellow-500 bg-yellow-50">
                     <Alert.Title>Deleting symmetric fields</Alert.Title>
-                    <Alert.Description>
+                    <Alert.描述>
                       The following symmetric field
                       <span
                         class="text-muted-foreground inline-flex items-center gap-1 rounded-sm border bg-gray-50 p-1 text-xs shadow-sm"
@@ -242,7 +242,7 @@
                         <FieldIcon type={symmetricField.type} class="h-3 w-3" />
                         {symmetricField.name}
                       </span>
-                      {#each foreignRollupFields as field}
+                      {#each foreignRollup字段 as field}
                         <span
                           class="text-muted-foreground inline-flex items-center gap-1 rounded-sm border bg-gray-50 p-1 text-xs shadow-sm"
                         >
@@ -256,23 +256,23 @@
                         {foreignTable?.name}
                       </span>
                       will also be deleted.
-                    </Alert.Description>
+                    </Alert.描述>
                   </Alert.Root>
                 {/if}
               {/if}
 
               {#if getIsFieldCanBeRollup(field.type)}
-                {@const foreignRollupFields =
-                  $getRollupForeignTablesStore.data?.rollupForeignTables.flatMap(
+                {@const foreignRollup字段 =
+                  $getRollupForeign数据表Store.data?.rollupForeign数据表.flatMap(
                     (table) =>
                       table?.schema.filter((f) => f.type === "rollup" && f.option?.rollupFieldId === field.id.value) ??
                       [],
                   ) ?? []}
                 <Alert.Root class="border-yellow-500 bg-yellow-50">
                   <Alert.Title>Deleting foreign table rollup fields</Alert.Title>
-                  <Alert.Description>
+                  <Alert.描述>
                     The following rollup fields
-                    {#each foreignRollupFields as field}
+                    {#each foreignRollup字段 as field}
                       <span
                         class="text-muted-foreground inline-flex items-center gap-1 rounded-sm border bg-gray-50 p-1 text-xs shadow-sm"
                       >
@@ -281,12 +281,12 @@
                       </span>
                     {/each}
                     will also be deleted.
-                  </Alert.Description>
+                  </Alert.描述>
                 </Alert.Root>
               {/if}
 
               <AlertDialog.Footer>
-                <AlertDialog.Cancel>{$LL.common.cancel()}</AlertDialog.Cancel>
+                <AlertDialog.取消>{$LL.common.cancel()}</AlertDialog.取消>
                 <AlertDialog.Action
                   class="bg-red-500 text-white hover:bg-red-600 hover:text-white"
                   on:click={() => {

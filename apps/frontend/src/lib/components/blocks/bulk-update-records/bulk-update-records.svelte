@@ -5,9 +5,9 @@
   import {
     FieldIdVo,
     parseValidViewFilter,
-    type IViewFilterGroup,
+    type IViewFilter分组,
     type IViewFilterOptionSchema,
-    type MaybeConditionGroup,
+    type MaybeCondition分组,
   } from "@undb/table"
   import FieldIcon from "../field-icon/field-icon.svelte"
   import { ScrollArea } from "$lib/components/ui/scroll-area/index.js"
@@ -21,9 +21,9 @@
   import * as Form from "$lib/components/ui/form"
   import * as Alert from "$lib/components/ui/alert/index.js"
   import { PencilIcon } from "lucide-svelte"
-  import type { IBulkUpdateRecordsCommand, IBulkUpdateRecordsCommandOutput } from "@undb/commands"
+  import type { IBulkUpdate记录Command, IBulkUpdate记录CommandOutput } from "@undb/commands"
   import * as AlertDialog from "$lib/components/ui/alert-dialog"
-  import FiltersEditor from "../filters-editor/filters-editor.svelte"
+  import 筛选编辑or from "../filters-editor/filters-editor.svelte"
   import { writable, type Writable } from "svelte/store"
   import autoAnimate from "@formkit/auto-animate"
   import type { Readable } from "svelte/store"
@@ -32,30 +32,30 @@
 
   const table = getTable()
   export let viewId: Readable<string | undefined>
-  const mutableFields = $table.schema.mutableFields
+  const mutable字段 = $table.schema.mutable字段
   const schema = $table.schema.getMutableSchema()
   export let r: Writable<string | null>
 
   let open = false
 
   export let customFilter = false
-  export let filter: IViewFilterGroup | undefined = undefined
-  export let onSuccess: (data: IBulkUpdateRecordsCommandOutput) => void = () => {}
+  export let filter: IViewFilter分组 | undefined = undefined
+  export let onSuccess: (data: IBulkUpdate记录CommandOutput) => void = () => {}
 
   let selectedFieldIds: string[] = []
-  $: selectedFields = selectedFieldIds.map((id) => $table.schema.getFieldById(new FieldIdVo(id)).unwrap())
+  $: selected字段 = selectedFieldIds.map((id) => $table.schema.getFieldById(new FieldIdVo(id)).unwrap())
 
   const client = useQueryClient()
 
   const dataService = getDataService()
 
   const updateRecordMutation = createMutation({
-    mutationFn: async (command: IBulkUpdateRecordsCommand) => {
-      return dataService.records.updateRecords(command)
+    mutationFn: async (command: IBulkUpdate记录Command) => {
+      return dataService.records.update记录(command)
     },
     onSuccess: async (data) => {
       if (!data.modifiedCount) {
-        toast.warning($LL.table.record.bulkUpdate.noRecordsUpdated())
+        toast.warning($LL.table.record.bulkUpdate.no记录Updated())
       } else {
         toast.success($LL.table.record.bulkUpdate.recordsUpdated({ count: data.modifiedCount }))
       }
@@ -68,8 +68,8 @@
     },
   })
 
-  const updateRecords = async (values: any) => {
-    const selectedSchema = $table.schema.getMutableSchema(selectedFields)
+  const update记录 = async (values: any) => {
+    const selectedSchema = $table.schema.getMutableSchema(selected字段)
     const validated = await form.validateForm({
       update: true,
       schema: zod(selectedSchema),
@@ -115,7 +115,7 @@
       )
     : undefined
 
-  const value = writable<MaybeConditionGroup<IViewFilterOptionSchema> | undefined>()
+  const value = writable<MaybeCondition分组<IViewFilterOptionSchema> | undefined>()
   $: validValue = $value ? parseValidViewFilter($table.schema, $value) : undefined
   $: if (validValue && !customFilter) {
     filter = validValue
@@ -127,26 +127,26 @@
     {#if !customFilter}
       <div class="space-y-2">
         <p class="font-semibold">{$LL.table.record.bulkUpdate.updateWithCondition()}</p>
-        <FiltersEditor
+        <筛选编辑or
           bind:value={$value}
           table={$table}
           class={cn("rounded-md border bg-gray-50 shadow-inner", filter && "pt-4")}
-        ></FiltersEditor>
+        ></筛选编辑or>
       </div>
     {/if}
 
     <div use:autoAnimate class="my-4 flex h-full flex-1 flex-col space-y-4">
-      {#if !selectedFields.length}
+      {#if !selected字段.length}
         <div class="flex-1">
           <Alert.Root>
             <PencilIcon class="h-4 w-4" />
             <Alert.Title>{$LL.table.record.bulkUpdate.addField()}</Alert.Title>
-            <Alert.Description>{$LL.table.record.bulkUpdate.selectColumns()}</Alert.Description>
+            <Alert.描述>{$LL.table.record.bulkUpdate.selectColumns()}</Alert.描述>
           </Alert.Root>
         </div>
       {:else}
         <div use:autoAnimate class="flex-1 space-y-4">
-          {#each selectedFields as field}
+          {#each selected字段 as field}
             {@const dirty = $tainted && $tainted[field.id.value]}
             <Form.Field class="space-y-2" {form} name={field.id.value}>
               <Form.Control let:attrs>
@@ -182,7 +182,7 @@
       <div class="-mx-4 flex justify-end border-t py-2 pt-4">
         <Button
           size="sm"
-          disabled={!selectedFields.length}
+          disabled={!selected字段.length}
           class="mr-5"
           on:click={() => {
             open = true
@@ -203,7 +203,7 @@
           class="flex-1"
           size="sm"
           variant="outline"
-          on:click={() => (selectedFieldIds = mutableFields.map((f) => f.id.value))}
+          on:click={() => (selectedFieldIds = mutable字段.map((f) => f.id.value))}
         >
           {$LL.table.record.bulkUpdate.selectAll()}
         </Button>
@@ -212,7 +212,7 @@
         </Button>
       </div>
       <div class="space-y-2">
-        {#each mutableFields as field}
+        {#each mutable字段 as field}
           {@const selected = selectedFieldIds.includes(field.id.value)}
           <Button
             variant={selected ? "secondary" : "outline"}
@@ -236,19 +236,19 @@
   <AlertDialog.Content>
     <AlertDialog.Header>
       <AlertDialog.Title>{$LL.table.record.bulkUpdate.title()}</AlertDialog.Title>
-      <AlertDialog.Description>{$LL.table.record.bulkUpdate.description()}</AlertDialog.Description>
+      <AlertDialog.描述>{$LL.table.record.bulkUpdate.description()}</AlertDialog.描述>
     </AlertDialog.Header>
     {#if !filter}
       <Alert.Root class="border-yellow-300 bg-yellow-50 text-yellow-700">
-        <Alert.Description>{$LL.table.record.bulkUpdate.noFilterAlert()}</Alert.Description>
+        <Alert.描述>{$LL.table.record.bulkUpdate.noFilterAlert()}</Alert.描述>
       </Alert.Root>
     {/if}
     <AlertDialog.Footer>
-      <AlertDialog.Cancel>{$LL.common.cancel()}</AlertDialog.Cancel>
+      <AlertDialog.取消>{$LL.common.cancel()}</AlertDialog.取消>
       <AlertDialog.Action
         on:click={() => {
           if (values) {
-            updateRecords(values)
+            update记录(values)
           }
         }}
       >

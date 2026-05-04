@@ -4,12 +4,12 @@
     type Field,
     type IAutoIncrementFieldConditionOp,
     type ICheckboxFieldConditionOp,
-    type ICreatedAtFieldConditionOp,
-    type ICreatedByFieldConditionOp,
+    type I创建dAtFieldConditionOp,
+    type I创建dByFieldConditionOp,
     type ICurrencyFieldConditionOp,
     type IDateFieldConditionOp,
     type IDurationFieldConditionOp,
-    type IEmailFieldConditionOp,
+    type I邮箱FieldConditionOp,
     type IIdFieldConditionOp,
     type IJsonFieldConditionOp,
     type ILongTextFieldConditionOp,
@@ -46,7 +46,7 @@
 
   export let onValueChange: ((value: any) => void) | undefined = undefined
 
-  const className = cn("h-8 rounded-l-none border-l-0 py-0 text-xs bg-background", $$restProps.class)
+  const class名称 = cn("h-8 rounded-l-none border-l-0 py-0 text-xs bg-background", $$restProps.class)
 
   const string: Record<IStringFieldConditionOp, ComponentType | null> = {
     eq: StringControl,
@@ -108,7 +108,7 @@
 
   const dateRange = date
 
-  const createdAt: Record<ICreatedAtFieldConditionOp, ComponentType | null> = {
+  const createdAt: Record<I创建dAtFieldConditionOp, ComponentType | null> = {
     is_same_day: DateControl,
     is_not_same_day: DateControl,
     is_tody: null,
@@ -170,7 +170,7 @@
     is_false: null,
   }
 
-  const email: Record<IEmailFieldConditionOp, ComponentType | null> = {
+  const email: Record<I邮箱FieldConditionOp, ComponentType | null> = {
     eq: Input,
     neq: Input,
     contains: Input,
@@ -226,7 +226,7 @@
     is_not_empty: null,
   }
 
-  const createdBy: Record<ICreatedByFieldConditionOp, ComponentType | null> = {
+  const createdBy: Record<I创建dByFieldConditionOp, ComponentType | null> = {
     eq: UserFilterInput,
     neq: UserFilterInput,
     is_empty: null,
@@ -337,6 +337,6 @@
 
 {#if field && op}
   {#if component}
-    <svelte:component this={component} {disabled} bind:value class={className} {field} {onValueChange} />
+    <svelte:component this={component} {disabled} bind:value class={class名称} {field} {onValueChange} />
   {/if}
 {/if}

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { JsonValue as Json } from "@undb/table"
-  import { JSONEditor, Mode, type Content, type OnChange } from "svelte-jsoneditor"
+  import { JSON编辑or, Mode, type Content, type OnChange } from "svelte-jsoneditor"
   import { Checkbox } from "$lib/components/ui/checkbox"
   import { Label } from "$lib/components/ui/label/index.js"
   import { Separator } from "$lib/components/ui/separator"
@@ -26,7 +26,7 @@
 <div class="space-y-2">
   <div class="space-y-1">
     <Label for="defaultValue" class="text-xs font-normal">{$LL.table.field.defaultValue.label()}</Label>
-    <JSONEditor
+    <JSON编辑or
       readOnly={disabled}
       {content}
       onChange={handleChange}

@@ -1,5 +1,5 @@
 import { StateField } from "@codemirror/state"
-import { Decoration, DecorationSet, EditorView, WidgetType } from "@codemirror/view"
+import { Decoration, DecorationSet, 编辑orView, WidgetType } from "@codemirror/view"
 import { TableDo } from "@undb/table"
 import { variable } from "../style"
 
@@ -20,18 +20,18 @@ const variableField = (table: TableDo) =>
         const start = match.index
         const end = match.index + match[0].length
         const fieldId = match[1].trim()
-        const field = table.schema.getFieldByIdOrName(fieldId).into(null)
+        const field = table.schema.getFieldByIdOr名称(fieldId).into(null)
         if (!field) continue
 
         // 创建替换文本装饰器
-        const fieldName = field.name.value
+        const field名称 = field.name.value
         matches.push(
           Decoration.replace({
             widget: new (class extends WidgetType {
               toDOM() {
                 const span = document.createElement("span")
-                span.textContent = fieldName
-                span.className = variable()
+                span.textContent = field名称
+                span.class名称 = variable()
                 return span
               }
             })(),
@@ -44,7 +44,7 @@ const variableField = (table: TableDo) =>
 
       return Decoration.set(matches, true)
     },
-    provide: (f) => EditorView.decorations.from(f),
+    provide: (f) => 编辑orView.decorations.from(f),
   })
 
 export const templateVariablePlugin = (table: TableDo) => [variableField(table)]

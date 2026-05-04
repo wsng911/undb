@@ -33,7 +33,7 @@
       </Button>
     </DropdownMenu.Trigger>
     <DropdownMenu.Content>
-      <DropdownMenu.Group>
+      <DropdownMenu.分组>
         <DropdownMenu.Label>{$LL.table.record.label()}</DropdownMenu.Label>
         <DropdownMenu.Item class="text-xs" on:click={() => ($r = id)}>
           <Maximize2Icon class="mr-2 h-4 w-4" />
@@ -55,7 +55,7 @@
             {$LL.table.record.duplicateRecord()}
           </DropdownMenu.Item>
         {/if}
-      </DropdownMenu.Group>
+      </DropdownMenu.分组>
       {#if !readonly}
         <DropdownMenu.Separator />
         <DropdownMenu.Item

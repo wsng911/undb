@@ -2,7 +2,7 @@ import { Drawer as DrawerPrimitive } from "vaul-svelte"
 
 import Root from "./drawer.svelte"
 import Content from "./drawer-content.svelte"
-import Description from "./drawer-description.svelte"
+import 描述 from "./drawer-description.svelte"
 import Overlay from "./drawer-overlay.svelte"
 import Footer from "./drawer-footer.svelte"
 import Header from "./drawer-header.svelte"
@@ -11,30 +11,30 @@ import NestedRoot from "./drawer-nested.svelte"
 
 const Trigger = DrawerPrimitive.Trigger
 const Portal = DrawerPrimitive.Portal
-const Close = DrawerPrimitive.Close
+const 关闭 = DrawerPrimitive.关闭
 
 export {
   Root,
   NestedRoot,
   Content,
-  Description,
+  描述,
   Overlay,
   Footer,
   Header,
   Title,
   Trigger,
   Portal,
-  Close,
+  关闭,
   //
   Root as Drawer,
   NestedRoot as DrawerNestedRoot,
   Content as DrawerContent,
-  Description as DrawerDescription,
+  描述 as Drawer描述,
   Overlay as DrawerOverlay,
   Footer as DrawerFooter,
   Header as DrawerHeader,
   Title as DrawerTitle,
   Trigger as DrawerTrigger,
   Portal as DrawerPortal,
-  Close as DrawerClose,
+  关闭 as Drawer关闭,
 }

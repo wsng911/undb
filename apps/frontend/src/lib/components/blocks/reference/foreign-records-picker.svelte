@@ -1,19 +1,19 @@
 <script lang="ts">
   import { createMutation, createQuery, useQueryClient } from "@tanstack/svelte-query"
-  import { ID_TYPE, Records, ReferenceField, TableDo, type IRecordsDTO } from "@undb/table"
+  import { ID_TYPE, 记录, ReferenceField, TableDo, type I记录DTO } from "@undb/table"
   import { derived, readable, writable, type Readable, type Writable } from "svelte/store"
   import { ScrollArea } from "$lib/components/ui/scroll-area"
   import FieldValue from "../field-value/field-value.svelte"
   import { Skeleton } from "$lib/components/ui/skeleton"
   import * as Tooltip from "$lib/components/ui/tooltip"
-  import { builderActions, getAttrs } from "bits-ui"
+  import { builder操作, getAttrs } from "bits-ui"
   import FieldIcon from "../field-icon/field-icon.svelte"
-  import { ChevronLeftIcon, ChevronRightIcon, InboxIcon, PlusIcon, SearchIcon, MinusIcon } from "lucide-svelte"
+  import { ChevronLeftIcon, ChevronRightIcon, InboxIcon, PlusIcon, 搜索Icon, MinusIcon } from "lucide-svelte"
   import { Button } from "$lib/components/ui/button"
   import { Input } from "$lib/components/ui/input"
   import { toast } from "svelte-sonner"
   import { unique } from "radash"
-  import CreateForeignRecordButton from "./create-foreign-record-button.svelte"
+  import 创建ForeignRecordButton from "./create-foreign-record-button.svelte"
   import Label from "$lib/components/ui/label/label.svelte"
   import Checkbox from "$lib/components/ui/checkbox/checkbox.svelte"
   import ForeignRecordDetailButton from "./foreign-record-detail-button.svelte"
@@ -34,7 +34,7 @@
 
   const dataService = getDataService()
 
-  let linkAfterCreate = true
+  let linkAfter创建 = true
 
   const perPage = writable(20)
   const currentPage = writable(1)
@@ -43,15 +43,15 @@
 
   const q = writable("")
 
-  $: fields = $foreignTable.getOrderedVisibleFields().slice(0, 4)
+  $: fields = $foreignTable.getOrderedVisible字段().slice(0, 4)
 
-  const getForeignTableRecords = createQuery(
+  const getForeignTable记录 = createQuery(
     derived([foreignTable, q, perPage, currentPage, selected], ([$table, $q, $perPage, $currentPage, $selected]) => {
       return {
         queryKey: ["records", $table.id.value, $q, $currentPage, $selected?.length],
         enabled: !!$table,
         queryFn: () =>
-          dataService.records.getRecords({
+          dataService.records.get记录({
             tableId: $table.id.value,
             q: $q || undefined,
             ignoreView: true,
@@ -83,14 +83,14 @@
     }),
   )
   let total = 0
-  $: if ($getForeignTableRecords.data) {
+  $: if ($getForeignTable记录.data) {
     // @ts-ignore
-    total = $getForeignTableRecords.data.total
+    total = $getForeignTable记录.data.total
   }
   $: totalPage = Math.ceil(total / $perPage)
 
-  $: records = (($getForeignTableRecords.data as any)?.records as IRecordsDTO) ?? []
-  $: dos = Records.fromJSON($foreignTable, records).map
+  $: records = (($getForeignTable记录.data as any)?.records as I记录DTO) ?? []
+  $: dos = 记录.fromJSON($foreignTable, records).map
 
   const client = useQueryClient()
   const updateCell = createMutation({
@@ -105,9 +105,9 @@
     },
   })
 
-  async function handleToggleRecord(id: string, isAdd: boolean) {
+  async function handleToggleRecord(id: string, is添加: boolean) {
     if (readonly) return
-    if (!isAdd) {
+    if (!is添加) {
       $selected = $selected?.filter((s) => s !== id) ?? []
     } else {
       $selected = unique([...($selected ?? []), id])
@@ -120,7 +120,7 @@
           id: recordId,
           values: { [field.id.value]: $selected },
         })
-        $getForeignTableRecords.refetch()
+        $getForeignTable记录.refetch()
       }
     }
   }
@@ -129,19 +129,19 @@
 <div class="flex h-full flex-col divide-y">
   <div class="flex h-9 bg-gray-50">
     <div class="flex h-full w-9 items-center justify-center">
-      <SearchIcon class="text-muted-foreground h-4 w-4" />
+      <搜索Icon class="text-muted-foreground h-4 w-4" />
     </div>
     <Input
       autofocus
       class="h-full flex-1 rounded-none border-0 pl-0 focus-visible:ring-0"
-      placeholder={`Search ${$foreignTable.name.value} records...`}
+      placeholder={`搜索 ${$foreignTable.name.value} records...`}
       bind:value={$q}
     />
     {#if $selected?.length && !isSelected}
       <button
         on:click={() => {
           isSelected = true
-          $getForeignTableRecords.refetch()
+          $getForeignTable记录.refetch()
         }}
         class="inline-flex items-center border-l border-none border-gray-500 bg-gray-100 px-4 py-1 text-xs font-medium text-gray-600 ring-0 ring-inset ring-gray-500/10"
       >
@@ -152,7 +152,7 @@
       <button
         on:click={() => {
           isSelected = false
-          $getForeignTableRecords.refetch()
+          $getForeignTable记录.refetch()
         }}
         class="inline-flex items-center border-l border-none border-gray-500 bg-gray-100 px-4 py-1 text-xs font-medium text-gray-600 ring-0 ring-inset ring-gray-500/10"
       >
@@ -160,12 +160,12 @@
       </button>
     {/if}
   </div>
-  {#if !records.length && !$getForeignTableRecords.isFetching}
+  {#if !records.length && !$getForeignTable记录.isFetching}
     <div class="flex flex-1 flex-col items-center justify-center space-y-2 py-8">
       <InboxIcon class="h-12 w-12" />
       <p class="text-muted-foreground text-sm">No available records to link in table {$foreignTable.name.value}</p>
       {#if !readonly}
-        <CreateForeignRecordButton
+        <创建ForeignRecordButton
           onSuccess={(id) => {
             isSelected = true
             handleToggleRecord(id, true)
@@ -173,14 +173,14 @@
           {foreignTable}
         />
         <Label class="text-muted-foreground flex items-center gap-2 text-xs">
-          <Checkbox bind:checked={linkAfterCreate} />
-          Link After Create
+          <Checkbox bind:checked={linkAfter创建} />
+          Link After 创建
         </Label>
       {/if}
     </div>
   {:else}
     <div class="flex flex-1 flex-col overflow-hidden">
-      {#if $getForeignTableRecords.isFetching}
+      {#if $getForeignTable记录.isFetching}
         <div class="flex-1 space-y-2 p-4">
           <div class="h-[80px] space-y-2">
             <Skeleton class="h-[30px] w-[100px] rounded-sm" />
@@ -220,7 +220,7 @@
                           <Tooltip.Trigger asChild let:builder>
                             <span
                               class="inline-flex max-w-80 items-center overflow-hidden px-3 pt-2"
-                              use:builderActions={{ builders: [builder] }}
+                              use:builder操作={{ builders: [builder] }}
                               {...getAttrs([builder])}
                             >
                               <FieldValue
@@ -250,7 +250,7 @@
                               <Tooltip.Trigger asChild let:builder>
                                 <span
                                   class="inline-flex items-center overflow-hidden"
-                                  use:builderActions={{ builders: [builder] }}
+                                  use:builder操作={{ builders: [builder] }}
                                   {...getAttrs([builder])}
                                 >
                                   <FieldValue
@@ -314,17 +314,17 @@
       <div class="flex h-10 items-center justify-between border-t bg-gray-50 px-4">
         {#if !readonly}
           <div class="flex h-full flex-1 items-center gap-1">
-            <CreateForeignRecordButton
+            <创建ForeignRecordButton
               onSuccess={(id) => {
-                if (linkAfterCreate) {
+                if (linkAfter创建) {
                   handleToggleRecord(id, true)
                 }
               }}
               {foreignTable}
             />
             <Label class="inline-flex items-center gap-1 text-xs">
-              <Checkbox bind:checked={linkAfterCreate} />
-              Link After Create
+              <Checkbox bind:checked={linkAfter创建} />
+              Link After 创建
             </Label>
           </div>
         {/if}

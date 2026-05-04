@@ -10,15 +10,15 @@
   export let placeholder: $$Props["placeholder"] = undefined
   export let weekdayFormat: $$Props["weekdayFormat"] = "short"
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
 <CalendarPrimitive.Root
   bind:value
   bind:placeholder
   {weekdayFormat}
-  class={cn("p-3", className)}
+  class={cn("p-3", class名称)}
   {...$$restProps}
   on:keydown
   let:months

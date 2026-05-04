@@ -4,14 +4,14 @@
 
   type $$Props = AvatarPrimitive.Props
 
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let delayMs: $$Props["delayMs"] = undefined
-  export { className as class }
+  export { class名称 as class }
 </script>
 
 <AvatarPrimitive.Root
   {delayMs}
-  class={cn("relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full", className)}
+  class={cn("relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full", class名称)}
   {...$$restProps}
 >
   <slot />

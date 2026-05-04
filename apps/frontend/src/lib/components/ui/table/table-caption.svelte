@@ -4,10 +4,10 @@
 
   type $$Props = HTMLAttributes<HTMLTableCaptionElement>
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
-<caption class={cn("text-muted-foreground mt-4 text-sm", className)} {...$$restProps}>
+<caption class={cn("text-muted-foreground mt-4 text-sm", class名称)} {...$$restProps}>
   <slot />
 </caption>

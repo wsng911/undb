@@ -9,7 +9,7 @@
   import { Button } from "$lib/components/ui/button"
   import * as DropdownMenu from "$lib/components/ui/dropdown-menu"
   import { LL } from "@undb/i18n/client"
-  import { ImportIcon, ChevronDownIcon, CirclePlusIcon } from "lucide-svelte"
+  import { 导入Icon, ChevronDownIcon, CirclePlusIcon } from "lucide-svelte"
   import { type IBaseDTO } from "@undb/base"
   import { page } from "$app/stores"
   import PlaygroundSpaceButton from "./playground-space-button.svelte"
@@ -61,7 +61,7 @@
           openModal(IMPORT_TEMPLATE_MODAL)
         }}
       >
-        <ImportIcon class="mr-2 h-3 w-3" />
+        <导入Icon class="mr-2 h-3 w-3" />
         {$LL.base.importFromTemplate()}
       </Button>
       <DropdownMenu.Root>
@@ -71,7 +71,7 @@
           </Button>
         </DropdownMenu.Trigger>
         <DropdownMenu.Content class="w-40">
-          <DropdownMenu.Group>
+          <DropdownMenu.分组>
             <DropdownMenu.Item
               class="text-xs"
               on:click={() => {
@@ -81,7 +81,7 @@
               <CirclePlusIcon class="mr-2 h-3 w-3" />
               {$LL.base.createBase()}
             </DropdownMenu.Item>
-          </DropdownMenu.Group>
+          </DropdownMenu.分组>
         </DropdownMenu.Content>
       </DropdownMenu.Root>
     </div>
@@ -95,7 +95,7 @@
           openModal(IMPORT_TABLE_MODAL)
         }}
       >
-        <ImportIcon class="mr-2 h-3 w-3" />
+        <导入Icon class="mr-2 h-3 w-3" />
         {$LL.table.common.import()}
       </Button>
       <DropdownMenu.Root>
@@ -105,7 +105,7 @@
           </Button>
         </DropdownMenu.Trigger>
         <DropdownMenu.Content class="w-40">
-          <DropdownMenu.Group>
+          <DropdownMenu.分组>
             <DropdownMenu.Item
               class="text-xs"
               on:click={() => {
@@ -115,7 +115,7 @@
               <CirclePlusIcon class="mr-2 h-3 w-3" />
               {$LL.table.common.create()}
             </DropdownMenu.Item>
-          </DropdownMenu.Group>
+          </DropdownMenu.分组>
         </DropdownMenu.Content>
       </DropdownMenu.Root>
     </div>

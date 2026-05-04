@@ -8,7 +8,7 @@
   import * as Form from "$lib/components/ui/form"
   import { Input } from "$lib/components/ui/input"
   import { closeModal, DUPLICATE_VIEW } from "$lib/store/modal.store"
-  import { getNextName } from "@undb/utils"
+  import { getNext名称 } from "@undb/utils"
   import { toast } from "svelte-sonner"
   import { invalidate, goto } from "$app/navigation"
   import type { Readable } from "svelte/store"
@@ -47,7 +47,7 @@
       {
         tableId: $table.id.value,
         viewId: $viewId,
-        name: getNextName(
+        name: getNext名称(
           $table.views.views.map((view) => view.name.value),
           `${view.name.value} Copy`,
         ),
@@ -74,10 +74,10 @@
   <form method="POST" use:enhance>
     <Form.Field {form} name="name">
       <Form.Control let:attrs>
-        <Form.Label>Name</Form.Label>
+        <Form.Label>名称</Form.Label>
         <Input autofocus {...attrs} bind:value={$formData.name} />
       </Form.Control>
-      <Form.Description />
+      <Form.描述 />
       <Form.FieldErrors />
     </Form.Field>
 

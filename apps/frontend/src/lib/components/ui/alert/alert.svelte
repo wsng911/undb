@@ -7,11 +7,11 @@
     variant?: Variant
   }
 
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let variant: $$Props["variant"] = "default"
-  export { className as class }
+  export { class名称 as class }
 </script>
 
-<div class={cn(alertVariants({ variant }), className)} {...$$restProps} role="alert">
+<div class={cn(alertVariants({ variant }), class名称)} {...$$restProps} role="alert">
   <slot />
 </div>

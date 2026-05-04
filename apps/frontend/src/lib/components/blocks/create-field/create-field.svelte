@@ -50,7 +50,7 @@
     validators: zodClient(createFieldDTO),
     resetForm: false,
     invalidateAll: false,
-    onSubmit(input) {
+    on提交(input) {
       validateForm({ update: true })
     },
     onUpdate(event) {
@@ -94,7 +94,7 @@
         class="w-full"
       />
     </Form.Control>
-    <Form.Description />
+    <Form.描述 />
     <Form.FieldErrors />
   </Form.Field>
 
@@ -109,7 +109,7 @@
         class="h-9 w-full"
       />
     </Form.Control>
-    <Form.Description />
+    <Form.描述 />
     <Form.FieldErrors />
   </Form.Field>
 
@@ -124,13 +124,13 @@
 
   <Form.Field {form} name="constraint" class="w-full">
     <Form.Control let:attrs></Form.Control>
-    <Form.Description />
+    <Form.描述 />
     <Form.FieldErrors />
   </Form.Field>
 
   <Form.Field {form} name="option" class="w-full">
     <Form.Control let:attrs></Form.Control>
-    <Form.Description />
+    <Form.描述 />
     <Form.FieldErrors />
   </Form.Field>
 

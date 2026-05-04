@@ -15,7 +15,7 @@ export type ParseDataOption = {
 
 const importDataExtensions = z.enum(["csv", "xlsx", "xls", "json"])
 
-export type ImportDataExtensions = z.infer<typeof importDataExtensions>
+export type 导入DataExtensions = z.infer<typeof importDataExtensions>
 
 const getExtension = (filename: string) => filename.split(".").pop()
 
@@ -31,7 +31,7 @@ const parseCsv = async (file: File, options?: ParseDataOption): Promise<SheetDat
 
 const parseExcel = async (file: File, options?: ParseDataOption): Promise<SheetData> => {
   const wb = read(await file.arrayBuffer())
-  const data = utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 })
+  const data = utils.sheet_to_json(wb.Sheets[wb.Sheet名称s[0]], { header: 1 })
   return data as SheetData
 }
 
@@ -77,9 +77,9 @@ const parseJSON = async (file: File, options?: ParseDataOption): Promise<SheetDa
 export const parse = async (
   file: File,
   options?: ParseDataOption,
-): Promise<{ name: string; extension: ImportDataExtensions; data: SheetData }> => {
-  const fileName = file.name
-  const ext = importDataExtensions.parse(getExtension(fileName))
+): Promise<{ name: string; extension: 导入DataExtensions; data: SheetData }> => {
+  const file名称 = file.name
+  const ext = importDataExtensions.parse(getExtension(file名称))
 
   const data = await match(ext)
     .with("csv", () => parseCsv(file, options))
@@ -90,6 +90,6 @@ export const parse = async (
   return {
     data,
     extension: ext,
-    name: fileName,
+    name: file名称,
   }
 }

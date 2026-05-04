@@ -21,8 +21,8 @@
 
 <Command.Dialog
   filter={(value, search) => {
-    const teamName = tables?.find((item) => item.id === value)?.name?.toLowerCase() || ""
-    if (teamName.includes(search)) return 1
+    const team名称 = tables?.find((item) => item.id === value)?.name?.toLowerCase() || ""
+    if (team名称.includes(search)) return 1
     return 0
   }}
   bind:open={$commandOpen}
@@ -32,7 +32,7 @@
   <Command.Input placeholder={$LL.table.common.search()} />
   <Command.List>
     <Command.Empty>{$LL.table.common.noResultsFound()}</Command.Empty>
-    <Command.Group heading={$LL.table.common.tables()}>
+    <Command.分组 heading={$LL.table.common.tables()}>
       {#each tables as table}
         <Command.Item
           id={table.id}
@@ -46,7 +46,7 @@
           {table.name}
         </Command.Item>
       {/each}
-    </Command.Group>
+    </Command.分组>
   </Command.List>
 </Command.Dialog>
 

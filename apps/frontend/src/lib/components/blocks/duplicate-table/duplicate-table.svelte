@@ -70,18 +70,18 @@
   <Dialog.Content>
     <Dialog.Header>
       <Dialog.Title>Duplicate Table {$table.name.value}</Dialog.Title>
-      <Dialog.Description>
-        Create a new table with the same structure as {$table.name.value}
-      </Dialog.Description>
+      <Dialog.描述>
+        创建 a new table with the same structure as {$table.name.value}
+      </Dialog.描述>
     </Dialog.Header>
 
     <form method="POST" use:enhance class="space-y-4">
       <Form.Field {form} name="name">
         <Form.Control let:attrs>
-          <Form.Label>Name</Form.Label>
+          <Form.Label>名称</Form.Label>
           <Input {...attrs} bind:value={$formData.name} />
         </Form.Control>
-        <Form.Description>This is new table display name.</Form.Description>
+        <Form.描述>This is new table display name.</Form.描述>
         <Form.FieldErrors />
       </Form.Field>
       <Form.Field {form} name="includeData" class="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
@@ -89,17 +89,17 @@
           <Checkbox {...attrs} bind:checked={$formData.includeData} />
           <div class="space-y-1 leading-none">
             <Form.Label>Include data</Form.Label>
-            <Form.Description>Include data in the new table.</Form.Description>
+            <Form.描述>Include data in the new table.</Form.描述>
           </div>
           <input name={attrs.name} value={$formData.includeData} hidden />
         </Form.Control>
       </Form.Field>
 
       <Alert.Root>
-        <Alert.Description class="flex items-center text-xs">
+        <Alert.描述 class="flex items-center text-xs">
           <SirenIcon class="mr-2 h-4 w-4" />
           System fields will be updated to the current user and timestamp.
-        </Alert.Description>
+        </Alert.描述>
       </Alert.Root>
 
       <div class="item-center flex justify-end gap-2">
@@ -109,7 +109,7 @@
           }}
           variant="outline"
         >
-          Cancel
+          取消
         </Button>
         <Form.Button disabled={$duplicateTableMutation.isPending}>
           {#if $duplicateTableMutation.isPending}

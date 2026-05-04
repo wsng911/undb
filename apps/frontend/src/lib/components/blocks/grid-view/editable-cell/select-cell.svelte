@@ -15,7 +15,7 @@
   export let field: SelectField
   export let value: string | string[] | null = null
   export let recordId: string
-  export let isEditing: boolean
+  export let is编辑ing: boolean
   export let isSelected: boolean
   export let onValueChange: (id: IOptionId | IOptionId[] | null) => void
   export let readonly: boolean = false
@@ -27,7 +27,7 @@
     : field.options.find((option) => option.id === value)
 
   let open = false
-  $: if (isEditing) {
+  $: if (is编辑ing) {
     open = true
   }
 
@@ -49,7 +49,7 @@
   }
 </script>
 
-{#if isEditing}
+{#if is编辑ing}
   <div class={cn($$restProps.class, "flex items-center justify-between py-0")}>
     {#if field.isSingle}
       {#if !Array.isArray(value)}
@@ -75,7 +75,7 @@
     {/if}
   </div>
 {:else}
-  <div class={cn($$restProps.class, "flex justify-between", (isSelected || isEditing) && !selected && "justify-end")}>
+  <div class={cn($$restProps.class, "flex justify-between", (isSelected || is编辑ing) && !selected && "justify-end")}>
     {#if selected}
       {#if Array.isArray(selected)}
         <div class="flex items-center gap-1 overflow-hidden">

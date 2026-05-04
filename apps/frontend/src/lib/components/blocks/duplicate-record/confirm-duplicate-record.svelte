@@ -49,19 +49,19 @@
   <AlertDialog.Content>
     <AlertDialog.Header>
       <AlertDialog.Title>{$LL.table.record.confirmDuplicateRecord()}</AlertDialog.Title>
-      <AlertDialog.Description>
-        {$LL.table.record.confirmDuplicateRecordDescription()}
-      </AlertDialog.Description>
+      <AlertDialog.描述>
+        {$LL.table.record.confirmDuplicateRecord描述()}
+      </AlertDialog.描述>
     </AlertDialog.Header>
     <AlertDialog.Footer>
-      <AlertDialog.Cancel
+      <AlertDialog.取消
         on:click={() => {
           toggleModal(DUPLICATE_RECORD_MODAL)
           $duplicateRecordId = null
         }}
       >
         {$LL.common.cancel()}
-      </AlertDialog.Cancel>
+      </AlertDialog.取消>
       <AlertDialog.Action
         on:click={() => {
           duplicateRecord()

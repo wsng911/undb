@@ -1,18 +1,18 @@
 <script lang="ts">
   import { getTable } from "$lib/store/table.store"
-  import { FormFieldsVO, type FormVO } from "@undb/table"
+  import { Form字段VO, type FormVO } from "@undb/table"
   import FieldIcon from "../field-icon/field-icon.svelte"
   import { Switch } from "$lib/components/ui/switch"
-  import ShareFormButton from "$lib/components/blocks/share/share-form-button.svelte"
-  import CreateFieldButton from "../create-field/create-field-button.svelte"
-  import { GripVerticalIcon, SearchIcon } from "lucide-svelte"
+  import 分享FormButton from "$lib/components/blocks/share/share-form-button.svelte"
+  import 创建FieldButton from "../create-field/create-field-button.svelte"
+  import { GripVerticalIcon, 搜索Icon } from "lucide-svelte"
   import { queryParam } from "sveltekit-search-params"
   import { createMutation } from "@tanstack/svelte-query"
   import { trpc } from "$lib/trpc/client"
   import { tick } from "svelte"
   import { cn } from "$lib/utils"
-  import { EyeClosed, EyeOpen } from "svelte-radix"
-  import { SortableList } from "@jhubbardsf/svelte-sortablejs"
+  import { Eye关闭d, EyeOpen } from "svelte-radix"
+  import { 排序ableList } from "@jhubbardsf/svelte-sortablejs"
   import { isNumber } from "radash"
   import { Label } from "$lib/components/ui/label"
   import { Input } from "$lib/components/ui/input"
@@ -44,11 +44,11 @@
     })
   }
 
-  async function swapFormFields(oldIndex: number, newIndex: number) {
+  async function swapForm字段(oldIndex: number, newIndex: number) {
     const fields = [...form.fields.props]
     const [removed] = fields.splice(oldIndex, 1)
     fields.splice(newIndex, 0, removed)
-    form.fields = new FormFieldsVO(fields)
+    form.fields = new Form字段VO(fields)
     await setForm()
   }
 
@@ -56,7 +56,7 @@
 
   let q = ""
 
-  $: filteredFields = q
+  $: filtered字段 = q
     ? form.fields.props.filter((formField) => {
         const field = schema.get(formField.fieldId)
         if (!field) {
@@ -75,20 +75,20 @@
       <span
         class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10"
       >
-        ({$LL.table.form.fieldsSelected({n: `${form.getVisibleFieldsCount()} / ${form.getFieldsCount()}`})})
+        ({$LL.table.form.fieldsSelected({n: `${form.getVisible字段Count()} / ${form.get字段Count()}`})})
       </span>
     </div>
-    <ShareFormButton formId={form.id} />
+    <分享FormButton formId={form.id} />
   </div>
 
   <div class="flex items-center gap-2">
-    <SearchIcon class="text-muted-foreground h-4 w-4" />
+    <搜索Icon class="text-muted-foreground h-4 w-4" />
     <Input class="flex-1" bind:value={q} placeholder={$LL.table.form.searchFormField()} />
   </div>
 
   <div class="divide-y rounded-sm border">
     <div class="text-muted-foreground flex items-center justify-between bg-gray-50 p-2 text-xs font-normal">
-      <Label for="selectAll">{$LL.table.form.selectAllFields()}</Label>
+      <Label for="selectAll">{$LL.table.form.selectAll字段()}</Label>
       <Tooltip.Root>
         <Tooltip.Trigger>
           <Switch
@@ -106,21 +106,21 @@
           />
         </Tooltip.Trigger>
         <Tooltip.Content>
-          <p>{selectAll ? $LL.table.form.hideFields() : $LL.table.form.showFields()}</p>
+          <p>{selectAll ? $LL.table.form.hide字段() : $LL.table.form.show字段()}</p>
         </Tooltip.Content>
       </Tooltip.Root>
     </div>
-    <SortableList
+    <排序ableList
       class=""
       animation={200}
       onEnd={(event) => {
         if (isNumber(event.oldIndex) && isNumber(event.newIndex)) {
-          swapFormFields(event.oldIndex, event.newIndex)
+          swapForm字段(event.oldIndex, event.newIndex)
         }
       }}
     >
-      {#each filteredFields as _, i (filteredFields[i].fieldId)}
-        {@const formField = filteredFields[i]}
+      {#each filtered字段 as _, i (filtered字段[i].fieldId)}
+        {@const formField = filtered字段[i]}
         {@const field = schema.get(formField.fieldId)}
         {#if field}
           {@const required = formField.getRequired(field)}
@@ -186,7 +186,7 @@
                   }}
                 />
                 {#if formField.hidden}
-                  <EyeClosed class="h-4 w-4" />
+                  <Eye关闭d class="h-4 w-4" />
                 {:else}
                   <EyeOpen class="h-4 w-4" />
                 {/if}
@@ -196,13 +196,13 @@
         {/if}
       {/each}
 
-      {#if q && !filteredFields.length}
+      {#if q && !filtered字段.length}
         <p class="text-muted-foreground flex items-center self-center p-2 text-center text-sm">
-          {$LL.table.form.noFieldsFound({q})}
+          {$LL.table.form.no字段Found({q})}
         </p>
       {/if}
-    </SortableList>
+    </排序ableList>
   </div>
 
-  <CreateFieldButton class="w-full" />
+  <创建FieldButton class="w-full" />
 </div>

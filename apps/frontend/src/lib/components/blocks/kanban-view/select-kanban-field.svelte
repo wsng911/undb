@@ -10,7 +10,7 @@
 <Card.Root class="w-[450px]">
   <Card.Header>
     <Card.Title>{$LL.table.view.kanban.field()}</Card.Title>
-    <Card.Description>{$LL.table.view.kanban.groupBy()}</Card.Description>
+    <Card.描述>{$LL.table.view.kanban.groupBy()}</Card.描述>
   </Card.Header>
   <Card.Content class="space-y-4">
     <SelectKanbanFieldForm {view} />

@@ -2,7 +2,7 @@
   import * as Dialog from "$lib/components/ui/dialog"
   import { CREATE_WEBHOOK_MODAL, closeModal, isModalOpen } from "$lib/store/modal.store"
   import { getTable } from "$lib/store/table.store"
-  import CreateWebhook from "./create-webhook.svelte"
+  import 创建Webhook from "./create-webhook.svelte"
   import { LL } from "@undb/i18n/client"
 
   const table = getTable()
@@ -25,6 +25,6 @@
         </strong>
       </span>
     </Dialog.Header>
-    <CreateWebhook />
+    <创建Webhook />
   </Dialog.Content>
 </Dialog.Root>

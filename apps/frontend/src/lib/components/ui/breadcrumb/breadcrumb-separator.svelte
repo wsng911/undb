@@ -8,11 +8,11 @@
   }
 
   export let el: $$Props["el"] = undefined
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
-<li role="presentation" aria-hidden="true" class={cn("[&>svg]:size-3.5", className)} bind:this={el} {...$$restProps}>
+<li role="presentation" aria-hidden="true" class={cn("[&>svg]:size-3.5", class名称)} bind:this={el} {...$$restProps}>
   <slot>
     <ChevronRight tabindex="-1" />
   </slot>

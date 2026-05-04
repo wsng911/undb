@@ -16,7 +16,7 @@
 
   export let space: ISpaceDTO
 
-  let deleteConfirm = ""
+  let delete确认 = ""
 
   const form = superForm(
     defaults(
@@ -72,7 +72,7 @@
           bind:value={$formData.name}
         />
       </Form.Control>
-      <Form.Description>{$LL.space.setDisplayName()}</Form.Description>
+      <Form.描述>{$LL.space.setDisplay名称()}</Form.描述>
       <Form.FieldErrors />
     </Form.Field>
 
@@ -82,13 +82,13 @@
     {/if}
   </form>
 
-  <!-- Delete space -->
+  <!-- 删除 space -->
   <div class="w-2/3 space-y-3 rounded-md border-2 border-red-500 p-4">
     <p class="text-red-500">{$LL.common.dangerZone()}</p>
     <div>{$LL.common.delete()}</div>
 
     {#if space.isPersonal}
-      <p class="text-muted-foreground">{$LL.space.cannotDeletePersonalSpace()}</p>
+      <p class="text-muted-foreground">{$LL.space.cannot删除PersonalSpace()}</p>
     {/if}
 
     <AlertDialog.Root>
@@ -103,17 +103,17 @@
       </AlertDialog.Trigger>
       <AlertDialog.Content>
         <AlertDialog.Header>
-          <AlertDialog.Title>{$LL.space.deleteSpaceConfirm()}</AlertDialog.Title>
-          <AlertDialog.Description>
-            {$LL.space.deleteSpaceDescription()}
-          </AlertDialog.Description>
+          <AlertDialog.Title>{$LL.space.deleteSpace确认()}</AlertDialog.Title>
+          <AlertDialog.描述>
+            {$LL.space.deleteSpace描述()}
+          </AlertDialog.描述>
         </AlertDialog.Header>
 
         <p>Please type <span class="text-red-500">DELETE</span> to confirm.</p>
-        <Input bind:value={deleteConfirm} placeholder="DELETE" />
+        <Input bind:value={delete确认} placeholder="DELETE" />
 
         <AlertDialog.Footer>
-          <AlertDialog.Cancel>{$LL.common.cancel()}</AlertDialog.Cancel>
+          <AlertDialog.取消>{$LL.common.cancel()}</AlertDialog.取消>
           <AlertDialog.Action let:builder asChild>
             <Button
               variant="destructive"
@@ -121,7 +121,7 @@
               disabled={//
               $deleteSpaceMutation.isPending ||
                 space.isPersonal ||
-                deleteConfirm !== "DELETE" ||
+                delete确认 !== "DELETE" ||
                 !$hasPermission("space:delete")}
               on:click={async () => {
                 await $deleteSpaceMutation.mutateAsync()

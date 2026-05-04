@@ -3,13 +3,13 @@
   import { cn, flyAndScale } from "$lib/utils.js"
 
   type $$Props = MenubarPrimitive.ContentProps
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let align: $$Props["align"] = "start"
   export let alignOffset: $$Props["alignOffset"] = -4
   export let sideOffset: $$Props["sideOffset"] = 8
   export let transition: $$Props["transition"] = flyAndScale
   export let transitionConfig: $$Props["transitionConfig"] = undefined
-  export { className as class }
+  export { class名称 as class }
 </script>
 
 <MenubarPrimitive.Content
@@ -20,7 +20,7 @@
   {alignOffset}
   class={cn(
     "bg-popover text-popover-foreground z-50 min-w-[12rem] rounded-md border p-1 shadow-md focus:outline-none",
-    className,
+    class名称,
   )}
   {...$$restProps}
 >

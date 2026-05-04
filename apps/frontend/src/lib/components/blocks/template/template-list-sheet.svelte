@@ -30,7 +30,7 @@
         <PackageIcon class="mr-2 size-5" />
         {$LL.template.createBase()}
       </Sheet.Title>
-      <Sheet.Description>{$LL.template.selectATemplateToCreateABase()}</Sheet.Description>
+      <Sheet.描述>{$LL.template.selectATemplateTo创建ABase()}</Sheet.描述>
     </Sheet.Header>
 
     <div class="flex-1 overflow-y-auto">

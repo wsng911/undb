@@ -69,7 +69,7 @@
         <Form.Label>{$LL.common.name()}</Form.Label>
         <Input autofocus {...attrs} bind:value={$formData.name} />
       </Form.Control>
-      <Form.Description />
+      <Form.描述 />
       <Form.FieldErrors />
     </Form.Field>
 

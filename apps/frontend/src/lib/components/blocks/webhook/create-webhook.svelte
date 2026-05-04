@@ -7,13 +7,13 @@
   import { trpc } from '$lib/trpc/client.js'
   import { createMutation, useQueryClient } from '@tanstack/svelte-query'
   import SuperDebug, { superForm, defaults } from 'sveltekit-superforms'
-  import { createWebhookCommand, type ICreateWebhookCommand } from '@undb/commands'
+  import { createWebhookCommand, type I创建WebhookCommand } from '@undb/commands'
   import { zodClient } from 'sveltekit-superforms/adapters'
   import { Input } from '$lib/components/ui/input'
   import { toast } from 'svelte-sonner'
   import { getTable } from '$lib/store/table.store'
-  import FiltersEditor from '../filters-editor/filters-editor.svelte'
-  import { type MaybeConditionGroup, parseValidViewFilter } from '@undb/table'
+  import 筛选编辑or from '../filters-editor/filters-editor.svelte'
+  import { type MaybeCondition分组, parseValidViewFilter } from '@undb/table'
   import { writable } from 'svelte/store'
   import { closeModal, CREATE_WEBHOOK_MODAL } from '$lib/store/modal.store'
   import type { IWebhookConditionOptionSchema } from '@undb/webhook'
@@ -36,7 +36,7 @@
     },
   })
 
-  const form = superForm<ICreateWebhookCommand>(
+  const form = superForm<I创建WebhookCommand>(
     defaults(
       {
         name: 'webhook',
@@ -68,7 +68,7 @@
 
   const { form: formData, enhance, allErrors } = form
 
-  const condition = writable<MaybeConditionGroup<any> | undefined>()
+  const condition = writable<MaybeCondition分组<any> | undefined>()
   $: validCondition = $condition ? parseValidViewFilter($table.schema, $condition) : undefined
   $: validCondition,
     formData.update(($form) => {
@@ -162,7 +162,7 @@
       <Switch id="enableCondition" bind:checked={enableCondition} />
     </div>
     <Collapsible.Content>
-      <FiltersEditor class="rounded-sm border" bind:value={$condition} table={$table} />
+      <筛选编辑or class="rounded-sm border" bind:value={$condition} table={$table} />
     </Collapsible.Content>
   </Collapsible.Root>
 

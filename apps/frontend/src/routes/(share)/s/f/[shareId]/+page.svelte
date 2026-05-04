@@ -30,7 +30,7 @@
 
   $: backgroundColor = form?.option?.backgroundColor
 
-  $: fields = $table.getOrderedMutableFields(formId ? new FormIdVO(formId) : undefined)
+  $: fields = $table.getOrderedMutable字段(formId ? new FormIdVO(formId) : undefined)
 
   const client = useQueryClient()
 
@@ -104,11 +104,11 @@
 
           <Alert.Root class="border-green-300 bg-green-50">
             <RocketIcon class="h-4 w-4" />
-            <Alert.Title>Submitted</Alert.Title>
-            <Alert.Description>You have successfully submitted {form.name}.</Alert.Description>
+            <Alert.Title>提交ted</Alert.Title>
+            <Alert.描述>You have successfully submitted {form.name}.</Alert.描述>
           </Alert.Root>
 
-          <Button on:click={() => (submitted = false)} class="w-full" variant="outline">Submit another form</Button>
+          <Button on:click={() => (submitted = false)} class="w-full" variant="outline">提交 another form</Button>
         </div>
       </div>
     {:else}
@@ -129,7 +129,7 @@
 
           {#if form.description}
             <div class="my-2">
-              <div>Description</div>
+              <div>描述</div>
               <p class="text-sm">{form.description}</p>
             </div>
           {/if}
@@ -163,7 +163,7 @@
             {/each}
 
             <div class="flex justify-end">
-              <Button type="submit" {disabled} form="createRecord">Submit</Button>
+              <Button type="submit" {disabled} form="createRecord">提交</Button>
             </div>
           </div>
         </div>

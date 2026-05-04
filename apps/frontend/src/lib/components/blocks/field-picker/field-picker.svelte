@@ -1,6 +1,6 @@
 <script lang="ts">
   import Check from "svelte-radix/Check.svelte"
-  import CaretSort from "svelte-radix/CaretSort.svelte"
+  import Caret排序 from "svelte-radix/Caret排序.svelte"
   import { tick } from "svelte"
   import * as Command from "$lib/components/ui/command/index.js"
   import * as Popover from "$lib/components/ui/popover/index.js"
@@ -23,7 +23,7 @@
   }
 
   $: fields =
-    $table?.getOrderedFields().map<IField>((f) => ({
+    $table?.getOrdered字段().map<IField>((f) => ({
       id: f.id.value,
       value: f.id.value,
       label: f.name.value,
@@ -36,7 +36,7 @@
   export let onValueChange: ((value: string | undefined, prev: string | undefined) => void) | undefined = undefined
   export let placeholder: string = $LL.table.field.selectField()
 
-  $: filteredFields = filter ? fields.filter(filter) : fields
+  $: filtered字段 = filter ? fields.filter(filter) : fields
 
   $: selected = fields.find((f) => f.value === value)
   $: selectedValue = selected?.label
@@ -72,13 +72,13 @@
           <span class="text-muted-foreground">{placeholder}</span>
         {/if}
       </span>
-      <CaretSort class="ml-2 h-4 w-4 shrink-0 opacity-50" />
+      <Caret排序 class="ml-2 h-4 w-4 shrink-0 opacity-50" />
     </Button>
   </Popover.Trigger>
   <Popover.Content class="p-0" {sameWidth}>
     <Command.Root
       filter={(value, search) => {
-        const label = filteredFields.find((f) => f.value === value)?.label ?? ""
+        const label = filtered字段.find((f) => f.value === value)?.label ?? ""
         return label.toLowerCase().includes(search.toLowerCase()) ? 1 : 0
       }}
     >
@@ -86,9 +86,9 @@
       <Command.Empty class="text-muted-foreground">
         <slot name="empty">{$LL.table.field.empty()}</slot>
       </Command.Empty>
-      <Command.Group>
+      <Command.分组>
         <div class="-mx-1 max-h-[300px] overflow-y-auto">
-          {#each filteredFields as field}
+          {#each filtered字段 as field}
             <Command.Item
               value={field.id}
               onSelect={(currentValue) => {
@@ -107,7 +107,7 @@
             </Command.Item>
           {/each}
         </div>
-      </Command.Group>
+      </Command.分组>
     </Command.Root>
   </Popover.Content>
 </Popover.Root>

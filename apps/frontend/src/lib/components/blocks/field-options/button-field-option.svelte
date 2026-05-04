@@ -5,9 +5,9 @@
     getIsFilterableFieldType,
     getIsMutableFieldType,
     type IButtonFieldOption,
-    type MaybeConditionGroup,
+    type MaybeCondition分组,
     parseValidViewFilter,
-    toMaybeConditionGroup,
+    toMaybeCondition分组,
   } from "@undb/table"
   import { getTable } from "$lib/store/table.store"
   import FieldControl from "../field-control/field-control.svelte"
@@ -18,13 +18,13 @@
   import Separator from "$lib/components/ui/separator/separator.svelte"
   import { writable } from "svelte/store"
   import { Switch } from "$lib/components/ui/switch"
-  import FiltersEditor from "../filters-editor/filters-editor.svelte"
+  import 筛选编辑or from "../filters-editor/filters-editor.svelte"
   import { onMount, tick } from "svelte"
   import { LL } from "@undb/i18n/client"
 
   const table = getTable()
 
-  $: visibleFields = $table?.getOrderedVisibleFields() ?? []
+  $: visible字段 = $table?.getOrderedVisible字段() ?? []
 
   export let disabled: boolean | undefined
   export let option: IButtonFieldOption = {
@@ -55,7 +55,7 @@
       }
     }
   })
-  const value = writable<MaybeConditionGroup<any> | undefined>()
+  const value = writable<MaybeCondition分组<any> | undefined>()
   $: validValue = $table && $value ? parseValidViewFilter($table.schema, $value) : undefined
   $: if (validValue) {
     option.disabled = validValue
@@ -65,15 +65,15 @@
 
   onMount(() => {
     if (option.disabled) {
-      value.set(toMaybeConditionGroup(option.disabled))
+      value.set(toMaybeCondition分组(option.disabled))
       disabledWhen = true
     }
   })
 
-  $: selectedFields = option.action?.values.map((v) => v.field) ?? []
-  $: selectableFields =
+  $: selected字段 = option.action?.values.map((v) => v.field) ?? []
+  $: selectable字段 =
     $table?.schema.fields.filter(
-      (f) => getIsMutableFieldType(f.type) && f.type !== "attachment" && !selectedFields.includes(f.id.value),
+      (f) => getIsMutableFieldType(f.type) && f.type !== "attachment" && !selected字段.includes(f.id.value),
     ) ?? []
 </script>
 
@@ -87,11 +87,11 @@
   </Label>
   {#if disabledWhen}
     <div class="space-y-2 rounded-sm border pt-2">
-      <FiltersEditor
+      <筛选编辑or
         bind:value={$value}
         table={$table}
-        filter={(field) => visibleFields.some((f) => f.id.value === field.id) && getIsFilterableFieldType(field.type)}
-      ></FiltersEditor>
+        filter={(field) => visible字段.some((f) => f.id.value === field.id) && getIsFilterableFieldType(field.type)}
+      ></筛选编辑or>
     </div>
   {/if}
 
@@ -133,7 +133,7 @@
         <Separator />
       {/if}
     {/each}
-    {#if selectableFields.length > 0 && (option.action?.values?.every((v) => v.field) ?? false)}
+    {#if selectable字段.length > 0 && (option.action?.values?.every((v) => v.field) ?? false)}
       <Button
         class="text-muted-foreground w-full justify-start text-xs"
         on:click={() => {

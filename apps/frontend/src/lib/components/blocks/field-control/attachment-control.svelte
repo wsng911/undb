@@ -2,7 +2,7 @@
   import Input from "$lib/components/ui/input/input.svelte"
   import { isImage, type AttachmentField, type IAttachmentFieldValue, type IPresign } from "@undb/table"
   import { FileIcon, XIcon, LoaderCircleIcon } from "lucide-svelte"
-  import { SortableList } from "@jhubbardsf/svelte-sortablejs"
+  import { 排序ableList } from "@jhubbardsf/svelte-sortablejs"
   import { isNumber } from "radash"
   import { selectedAttachment } from "$lib/store/attachment.store"
 
@@ -28,7 +28,7 @@
       isUploading = true
       const signatureResponse = await fetch("/api/signature", {
         method: "POST",
-        body: JSON.stringify({ fileName: file.name, mimeType: file.type }),
+        body: JSON.stringify({ file名称: file.name, mimeType: file.type }),
       })
 
       const signature = await signatureResponse.json()
@@ -91,7 +91,7 @@
 
 {#if Array.isArray(value)}
   <div class="space-y-2">
-    <SortableList
+    <排序ableList
       class=""
       animation={200}
       onEnd={(event) => {
@@ -119,7 +119,7 @@
           </button>
         </div>
       {/each}
-    </SortableList>
+    </排序ableList>
     {#if isUploading}
       <div class="flex items-center gap-2 pb-2">
         <LoaderCircleIcon class="text-muted-foreground size-4 animate-spin" />

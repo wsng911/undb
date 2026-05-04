@@ -3,20 +3,20 @@
     type FormFieldVO,
     type Field,
     type FormVO,
-    type MaybeConditionGroup,
-    toMaybeConditionGroup,
+    type MaybeCondition分组,
+    toMaybeCondition分组,
     parseValidViewFilter,
   } from "@undb/table"
   import { Switch } from "$lib/components/ui/switch"
   import { Label } from "$lib/components/ui/label"
   import * as Collapsible from "$lib/components/ui/collapsible"
   import FieldIcon from "../field-icon/field-icon.svelte"
-  import FiltersEditor from "../filters-editor/filters-editor.svelte"
+  import 筛选编辑or from "../filters-editor/filters-editor.svelte"
   import { createMutation } from "@tanstack/svelte-query"
   import { trpc } from "$lib/trpc/client"
   import { getTable } from "$lib/store/table.store"
   import { tick } from "svelte"
-  import { EyeClosed, EyeOpen } from "svelte-radix"
+  import { Eye关闭d, EyeOpen } from "svelte-radix"
   import { cn } from "$lib/utils"
   import type { ZodUndefined } from "@undb/zod"
   import { writable } from "svelte/store"
@@ -45,10 +45,10 @@
     })
   }
 
-  const condition = writable<MaybeConditionGroup<ZodUndefined> | undefined>()
+  const condition = writable<MaybeCondition分组<ZodUndefined> | undefined>()
   $: validCondition = $condition ? parseValidViewFilter($table.schema, $condition) : undefined
 
-  $: form, condition.set(formField.condition && toMaybeConditionGroup(formField.condition))
+  $: form, condition.set(formField.condition && toMaybeCondition分组(formField.condition))
 
   const updateCondition = () => {
     if (!validCondition) {
@@ -59,7 +59,7 @@
     setForm()
   }
 
-  $: previousFields = form.getPreviousFields(field.id.value) ?? []
+  $: previous字段 = form.getPrevious字段(field.id.value) ?? []
   $: disabled = required && !formField.defaultValue
 </script>
 
@@ -67,12 +67,12 @@
   class={cn(
     "flex items-center justify-between rounded-b-md border-t bg-neutral-50 px-4 py-2 text-xs",
     $$restProps.class,
-    formField.conditionEnabled && !!previousFields.length && "pb-4",
+    formField.conditionEnabled && !!previous字段.length && "pb-4",
   )}
 >
   <Collapsible.Root
     class="w-full"
-    open={formField.conditionEnabled && !!previousFields.length}
+    open={formField.conditionEnabled && !!previous字段.length}
     onOpenChange={(open) => {
       if (!open) {
         formField.conditionEnabled = false
@@ -89,7 +89,7 @@
 
       <div class="flex items-center gap-3">
         <Label class="flex items-center gap-2 text-xs">
-          {#if !previousFields.length}
+          {#if !previous字段.length}
             <Switch size="sm" disabled class="text-sm" checked={false} />
           {:else}
             <Switch size="sm" class="text-sm" bind:checked={formField.conditionEnabled} on:click={setForm} />
@@ -125,7 +125,7 @@
             }}
           />
           {#if formField.hidden}
-            <EyeClosed class="h-4 w-4" />
+            <Eye关闭d class="h-4 w-4" />
           {:else}
             <EyeOpen class="h-4 w-4" />
           {/if}
@@ -133,8 +133,8 @@
       </div>
     </div>
     <Collapsible.Content class="mt-4">
-      <FiltersEditor
-        filter={(field) => previousFields.map((f) => f.fieldId).includes(field.id)}
+      <筛选编辑or
+        filter={(field) => previous字段.map((f) => f.fieldId).includes(field.id)}
         bind:value={$condition}
         table={$table}
         class="rounded-sm border"
@@ -144,7 +144,7 @@
         <Button size="xs" slot="footer" on:click={updateCondition}>
           {$LL.common.submit()}
         </Button>
-      </FiltersEditor>
+      </筛选编辑or>
     </Collapsible.Content>
   </Collapsible.Root>
 </div>

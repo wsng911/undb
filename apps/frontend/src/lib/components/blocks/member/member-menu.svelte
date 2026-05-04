@@ -6,8 +6,8 @@
     ExternalLinkIcon,
     KeyIcon,
     LogOutIcon,
-    SettingsIcon,
-    SearchIcon,
+    设置Icon,
+    搜索Icon,
     EarthIcon,
     PipetteIcon,
   } from "lucide-svelte"
@@ -53,16 +53,16 @@
     </Button>
   </DropdownMenu.Trigger>
   <DropdownMenu.Content sameWidth>
-    <DropdownMenu.Group>
-      <DropdownMenu.Label>{$LL.common.accountAndSpaceSettings()}</DropdownMenu.Label>
+    <DropdownMenu.分组>
+      <DropdownMenu.Label>{$LL.common.accountAndSpace设置()}</DropdownMenu.Label>
       <DropdownMenu.Separator />
       <DropdownMenu.Item on:click={logout}>
         <LogOutIcon class="mr-2 h-4 w-4" />
         {$LL.account.logout()}
       </DropdownMenu.Item>
       <DropdownMenu.Item href="/account/profile">
-        <SettingsIcon class="mr-2 h-4 w-4" />
-        {$LL.account.accountSettings()}
+        <设置Icon class="mr-2 h-4 w-4" />
+        {$LL.account.account设置()}
       </DropdownMenu.Item>
       <DropdownMenu.Item href="/account/token">
         <KeyIcon class="mr-2 h-4 w-4" />
@@ -101,6 +101,6 @@
           <DropdownMenu.Item on:click={() => changeLanguage("pt")}>Português</DropdownMenu.Item>
         </DropdownMenu.SubContent>
       </DropdownMenu.Sub>
-    </DropdownMenu.Group>
+    </DropdownMenu.分组>
   </DropdownMenu.Content>
 </DropdownMenu.Root>

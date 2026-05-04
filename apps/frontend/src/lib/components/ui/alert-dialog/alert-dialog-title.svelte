@@ -4,11 +4,11 @@
 
   type $$Props = AlertDialogPrimitive.TitleProps
 
-  let className: $$Props["class"] = undefined
+  let class名称: $$Props["class"] = undefined
   export let level: $$Props["level"] = "h3"
-  export { className as class }
+  export { class名称 as class }
 </script>
 
-<AlertDialogPrimitive.Title class={cn("text-lg font-semibold", className)} {level} {...$$restProps}>
+<AlertDialogPrimitive.Title class={cn("text-lg font-semibold", class名称)} {level} {...$$restProps}>
   <slot />
 </AlertDialogPrimitive.Title>

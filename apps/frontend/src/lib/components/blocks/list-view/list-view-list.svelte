@@ -2,7 +2,7 @@
   import { derived, type Readable, type Writable } from "svelte/store"
   import * as Table from "$lib/components/ui/table"
   import { getTable } from "$lib/store/table.store"
-  import { getRecordsStore } from "$lib/store/records.store"
+  import { get记录Store } from "$lib/store/records.store"
   import FieldValue from "../field-value/field-value.svelte"
   import { Maximize2Icon } from "lucide-svelte"
   import { cn } from "$lib/utils"
@@ -12,9 +12,9 @@
   export let r: Writable<string | null>
   export let readonly: boolean = false
 
-  const recordsStore = getRecordsStore()
+  const recordsStore = get记录Store()
 
-  let fields = derived([table, viewId], ([$table, $viewId]) => $table?.getOrderedVisibleFields($viewId) ?? [])
+  let fields = derived([table, viewId], ([$table, $viewId]) => $table?.getOrderedVisible字段($viewId) ?? [])
 
   $: view = $table.views.getViewById($viewId)
   $: color = view.color.into(undefined)

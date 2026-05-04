@@ -1,15 +1,15 @@
 <script lang="ts">
-  import { type IRecordsDTO, Records, type CalendarView, type DateField, type DateRangeField } from "@undb/table"
+  import { type I记录DTO, 记录, type CalendarView, type DateField, type DateRangeField } from "@undb/table"
   import { derived, type Readable } from "svelte/store"
   import type { Writable } from "svelte/store"
   import { calendarStore } from "$lib/store/calendar.store"
-  import { createRecordsStore, setRecordsStore } from "$lib/store/records.store"
+  import { create记录Store, set记录Store } from "$lib/store/records.store"
   import { getTable } from "$lib/store/table.store"
   import { trpc } from "$lib/trpc/client"
   import { createQuery } from "@tanstack/svelte-query"
   import { queryParam } from "sveltekit-search-params"
-  import CalendarDateRemoveButton from "./calendar-date-remove-button.svelte"
-  import CalendarViewMonthRecords from "./calendar-view-month-records.svelte"
+  import CalendarDate移除Button from "./calendar-date-remove-button.svelte"
+  import CalendarViewMonth记录 from "./calendar-view-month-records.svelte"
   import CalendarViewMonthDate from "./calendar-view-month-date.svelte"
   import { getDataService } from "$lib/store/data-service.store"
 
@@ -28,7 +28,7 @@
   const q = queryParam("q")
   const dataService = getDataService()
 
-  const getRecords = createQuery(
+  const get记录 = createQuery(
     derived([t, viewId, q, startTimestamp, endTimestamp], ([$table, $viewId, $q, $startTimestamp, $endTimestamp]) => {
       const view = $table.views.getViewById($viewId)
       return {
@@ -57,7 +57,7 @@
               },
             })
           }
-          return dataService.records.getRecords({
+          return dataService.records.get记录({
             tableId: $table?.id.value,
             viewId: $viewId,
           })
@@ -67,13 +67,13 @@
   )
 
   // TODO: record type
-  $: records = (($getRecords.data as any)?.records as IRecordsDTO) ?? []
+  $: records = (($get记录.data as any)?.records as I记录DTO) ?? []
 
-  const store = createRecordsStore()
-  setRecordsStore(store)
+  const store = create记录Store()
+  set记录Store(store)
 
-  $: if ($getRecords.isSuccess) {
-    store.setRecords(Records.fromJSON($t, records), $getRecords.dataUpdatedAt)
+  $: if ($get记录.isSuccess) {
+    store.set记录(记录.fromJSON($t, records), $get记录.dataUpdatedAt)
   }
 </script>
 
@@ -124,11 +124,11 @@
     <div class="absolute bottom-4 right-2">
       <!-- TODO: is dragging -->
       {#if !readonly}
-        <CalendarDateRemoveButton bind:view />
+        <CalendarDate移除Button bind:view />
       {/if}
     </div>
   </div>
   <div class="flex h-full w-[300px] flex-col divide-y border-l">
-    <CalendarViewMonthRecords bind:view {r} {viewId} {field} {shareId} {readonly} />
+    <CalendarViewMonth记录 bind:view {r} {viewId} {field} {shareId} {readonly} />
   </div>
 </div>

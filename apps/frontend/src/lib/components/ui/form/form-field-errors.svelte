@@ -6,13 +6,13 @@
     errorClasses?: string | undefined | null
   }
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
   export let errorClasses: $$Props["class"] = undefined
 </script>
 
 <FormPrimitive.FieldErrors
-  class={cn("text-destructive text-[0.8rem] font-medium", className)}
+  class={cn("text-destructive text-[0.8rem] font-medium", class名称)}
   {...$$restProps}
   let:errors
   let:fieldErrorsAttrs

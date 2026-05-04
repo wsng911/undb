@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { JsonValue as Json, JsonField } from "@undb/table"
-  import { JSONEditor, Mode, type Content, type OnChange } from "svelte-jsoneditor"
+  import { JSON编辑or, Mode, type Content, type OnChange } from "svelte-jsoneditor"
   export let value: Json | undefined = undefined
   export let field: JsonField
   export let readonly = false
@@ -21,7 +21,7 @@
   }
 </script>
 
-<JSONEditor
+<JSON编辑or
   {content}
   readOnly={readonly ? true : undefined}
   onChange={handleChange}

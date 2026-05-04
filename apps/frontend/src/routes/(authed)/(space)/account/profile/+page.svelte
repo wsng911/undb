@@ -27,7 +27,7 @@
       validators: zodClient(updateaccountCommand),
       resetForm: false,
       invalidateAll: false,
-      onSubmit(input) {
+      on提交(input) {
         validateForm({ update: true })
       },
       onChange(event) {
@@ -53,23 +53,23 @@
 
 <Card.Root>
   <Card.Header>
-    <Card.Title>User Name</Card.Title>
+    <Card.Title>User 名称</Card.Title>
   </Card.Header>
   <Card.Content>
     <form method="POST" use:enhance class="space-y-2">
       <Form.Field {form} name="username">
         <Form.Control let:attrs>
-          <Form.Label>Username</Form.Label>
+          <Form.Label>用户名</Form.Label>
           <Input {...attrs} bind:value={$formData.username} />
         </Form.Control>
-        <Form.Description>This is your public display name.</Form.Description>
+        <Form.描述>This is your public display name.</Form.描述>
         <Form.FieldErrors />
       </Form.Field>
 
-      <Label>Email</Label>
+      <Label>邮箱</Label>
       <Input disabled bind:value={data.me.user.email} />
 
-      <Form.Button disabled={$updateAccountMutation.isPending || $allErrors.length > 0}>Save</Form.Button>
+      <Form.Button disabled={$updateAccountMutation.isPending || $allErrors.length > 0}>保存</Form.Button>
     </form>
   </Card.Content>
 </Card.Root>

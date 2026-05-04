@@ -10,11 +10,11 @@
     type ISelectFieldOption,
     type ISelectFieldValue,
   } from "@undb/table"
-  import OptionEditor from "$lib/components/blocks/option/option-editor.svelte"
+  import Option编辑or from "$lib/components/blocks/option/option-editor.svelte"
   import { OptionIdVo } from "@undb/table/src/modules/schema/fields/option/option-id.vo"
   import Button from "$lib/components/ui/button/button.svelte"
   import { isNumber } from "radash"
-  import { SortableList } from "@jhubbardsf/svelte-sortablejs"
+  import { 排序ableList } from "@jhubbardsf/svelte-sortablejs"
   import { GripVerticalIcon, PlusSquareIcon, XIcon } from "lucide-svelte"
   import { Separator } from "$lib/components/ui/separator"
   import { Checkbox } from "$lib/components/ui/checkbox"
@@ -90,7 +90,7 @@
     <div class="space-y-1">
       <p class="text-xs font-normal">{$LL.table.field.select.option.label()}</p>
       <div class="space-y-2">
-        <SortableList
+        <排序ableList
           animation={200}
           handle=".handler"
           class="max-h-[200px] space-y-2 overflow-y-auto py-1"
@@ -102,11 +102,11 @@
         >
           {#each option.options as o (o.id)}
             <div class="flex gap-1">
-              <OptionEditor
+              <Option编辑or
                 {disabled}
                 color={o.color}
                 name={o.name}
-                onNameChange={(name) => {
+                on名称Change={(name) => {
                   o.name = name
                   option.options = [...option.options]
                 }}
@@ -130,7 +130,7 @@
               </div>
             </div>
           {/each}
-        </SortableList>
+        </排序ableList>
 
         <Button {disabled} on:click={addOption} class="w-full text-xs" size="sm" variant="outline">
           <PlusSquareIcon class="mr-2 h-3 w-3" />
@@ -160,7 +160,7 @@
           handleDefaultValue()
         }}
       />
-      <Label for="single" class="text-xs font-normal">{$LL.table.field.select.allowAddMultiple()}</Label>
+      <Label for="single" class="text-xs font-normal">{$LL.table.field.select.allow添加Multiple()}</Label>
     </div>
 
     <div use:autoAnimate>
@@ -168,8 +168,8 @@
         {#if initialMultiple && !multiple}
           <Alert.Root class="border-yellow-500 bg-yellow-50">
             <Alert.Title>{$LL.table.field.select.option.changeFromMultipleToSingle()}</Alert.Title>
-            <Alert.Description class="text-xs"
-              >{$LL.table.field.select.option.changeFromMultipleToSingleDescription()}</Alert.Description
+            <Alert.描述 class="text-xs"
+              >{$LL.table.field.select.option.changeFromMultipleToSingle描述()}</Alert.描述
             >
           </Alert.Root>
         {/if}

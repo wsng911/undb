@@ -2,14 +2,14 @@
   import * as Form from "$lib/components/ui/form"
   import { createMutation } from "@tanstack/svelte-query"
   import { superForm, defaults } from "sveltekit-superforms"
-  import { createBaseCommand, type ICreateBaseCommand } from "@undb/commands"
+  import { createBaseCommand, type I创建BaseCommand } from "@undb/commands"
   import { zodClient } from "sveltekit-superforms/adapters"
   import { Input } from "$lib/components/ui/input"
   import { toast } from "svelte-sonner"
   import { CREATE_BASE_MODAL, closeModal } from "$lib/store/modal.store"
   import { goto, invalidateAll } from "$app/navigation"
   import { LoaderCircleIcon } from "lucide-svelte"
-  import { getNextName } from "@undb/utils"
+  import { getNext名称 } from "@undb/utils"
   import { LL } from "@undb/i18n/client"
   import { getDataService } from "$lib/store/data-service.store"
   import { getIsPlayground } from "$lib/store/playground.svelte"
@@ -35,14 +35,14 @@
     },
   })
 
-  export let baseNames: string[] = []
+  export let base名称s: string[] = []
 
   const schema = createBaseCommand.omit({ spaceId: true })
 
   const form = superForm(
     defaults(
       {
-        name: getNextName(baseNames, "Base"),
+        name: getNext名称(base名称s, "Base"),
       },
       zodClient(schema),
     ),
@@ -53,7 +53,7 @@
       resetForm: false,
       delayMs: 200,
       invalidateAll: true,
-      onSubmit(event) {
+      on提交(event) {
         validateForm({ update: true })
       },
       async onUpdate(event) {
@@ -75,7 +75,7 @@
         {...attrs}
         disabled={$mutation.isPending}
         bind:value={$formData.name}
-        placeholder={$LL.base.displayName()}
+        placeholder={$LL.base.display名称()}
       />
     </Form.Control>
     <Form.FieldErrors />

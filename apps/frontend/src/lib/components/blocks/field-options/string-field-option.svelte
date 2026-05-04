@@ -32,7 +32,7 @@
   {#if !isDefaultValueValid}
     <Alert.Root class="mt-2 border-yellow-500 bg-yellow-50">
       <Alert.Title>{$LL.table.field.defaultValue.invalid()}</Alert.Title>
-      <Alert.Description>{$LL.table.field.defaultValue.invalidDescription()}</Alert.Description>
+      <Alert.描述>{$LL.table.field.defaultValue.invalid描述()}</Alert.描述>
     </Alert.Root>
   {/if}
   {#if constraint}

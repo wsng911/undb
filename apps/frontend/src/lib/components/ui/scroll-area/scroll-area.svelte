@@ -9,14 +9,14 @@
     scrollbarYClasses?: string
   }
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
   export let orientation = "vertical"
   export let scrollbarXClasses: string = ""
   export let scrollbarYClasses: string = ""
 </script>
 
-<ScrollAreaPrimitive.Root {...$$restProps} class={cn("relative overflow-hidden", className)}>
+<ScrollAreaPrimitive.Root {...$$restProps} class={cn("relative overflow-hidden", class名称)}>
   <ScrollAreaPrimitive.Viewport class="h-full w-full rounded-[inherit]">
     <ScrollAreaPrimitive.Content class="h-full">
       <slot />

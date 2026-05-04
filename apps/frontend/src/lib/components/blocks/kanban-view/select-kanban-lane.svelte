@@ -1,17 +1,17 @@
 <script lang="ts">
   import { onMount, onDestroy } from "svelte"
-  import Sortable from "sortablejs"
-  import { createInfiniteQuery, createMutation, type CreateInfiniteQueryOptions } from "@tanstack/svelte-query"
+  import 排序able from "sortablejs"
+  import { createInfiniteQuery, createMutation, type 创建InfiniteQueryOptions } from "@tanstack/svelte-query"
   import { trpc } from "$lib/trpc/client"
   import {
     FieldIdVo,
     KanbanView,
-    Records,
+    记录,
     SelectEqual,
     SelectField,
     type IColors,
     type IOption,
-    type IRecordsDTO,
+    type I记录DTO,
   } from "@undb/table"
   import KanbanSkeleton from "./kanban-skeleton.svelte"
   import { derived, type Readable, type Writable } from "svelte/store"
@@ -29,13 +29,13 @@
   } from "lucide-svelte"
   import { CREATE_RECORD_MODAL, toggleModal } from "$lib/store/modal.store"
   import { defaultRecordValues } from "$lib/store/records.store"
-  import { getRecordsStore } from "$lib/store/records.store"
+  import { get记录Store } from "$lib/store/records.store"
   import { Some } from "@undb/domain"
   import { hasPermission } from "$lib/store/space-member.store"
   import * as DropdownMenu from "$lib/components/ui/dropdown-menu"
   import * as Dialog from "$lib/components/ui/dialog"
   import Option from "../option/option.svelte"
-  import OptionEditor from "../option/option-editor.svelte"
+  import Option编辑or from "../option/option-editor.svelte"
   import { toast } from "svelte-sonner"
   import { invalidate } from "$app/navigation"
   import * as AlertDialog from "$lib/components/ui/alert-dialog"
@@ -50,7 +50,7 @@
   import { type IUpdateFieldCommand } from "@undb/commands"
 
   const table = getTable()
-  const recordsStore = getRecordsStore()
+  const recordsStore = get记录Store()
 
   export let tableId: string
   export let view: KanbanView
@@ -79,7 +79,7 @@
         queryKey: ["records", $table.id.value, $viewId, fieldId, option?.id, $q],
         queryFn: async ({ pageParam = 1 }) => {
           if (shareId) {
-            return trpc.shareData.records.getRecords({
+            return trpc.shareData.records.get记录({
               shareId,
               tableId: $table.id.value,
               viewId: $viewId,
@@ -95,7 +95,7 @@
             })
           }
 
-          return dataService.records.getRecords({
+          return dataService.records.get记录({
             tableId: $table.id.value,
             viewId: $viewId,
             q: $q ?? undefined,
@@ -122,7 +122,7 @@
           conjunction: "and",
           children: [{ field: fieldId, op: "eq", value: option ? option.id : null }],
         },
-      } as CreateInfiniteQueryOptions
+      } as 创建InfiniteQueryOptions
     }),
   )
 
@@ -186,7 +186,7 @@
 
   onMount(() => {
     if (!shareId && !readonly && laneElement) {
-      new Sortable(laneElement, {
+      new 排序able(laneElement, {
         group: {
           name: "shared",
           put: (to, from, dragEl, event) => {
@@ -228,17 +228,17 @@
   let lastSetPage = 0
   $: {
     // @ts-ignore
-    const records = ($query.data?.pages.slice(lastSetPage).flatMap((r: any) => r.records) as IRecordsDTO) ?? []
+    const records = ($query.data?.pages.slice(lastSetPage).flatMap((r: any) => r.records) as I记录DTO) ?? []
     // @ts-ignore
     lastSetPage = $query.data?.pages.length ?? 0
-    recordsStore.upsertRecords(Records.fromJSON($table, records))
+    recordsStore.upsert记录(记录.fromJSON($table, records))
   }
 
   onDestroy(() => {
-    recordsStore.clearRecords()
+    recordsStore.clear记录()
   })
 
-  $: fields = $table.getOrderedVisibleFields($viewId) ?? []
+  $: fields = $table.getOrderedVisible字段($viewId) ?? []
 
   let updateOptionDialogOpen = false
   let deleteOptionDialogOpen = false
@@ -265,7 +265,7 @@
       .exhaustive()
   }
 
-  function onCreateRecord() {
+  function on创建Record() {
     $defaultRecordValues = {
       [fieldId]: option ? option.id : null,
     }
@@ -310,7 +310,7 @@
           </Button>
         </DropdownMenu.Trigger>
         <DropdownMenu.Content class="w-48">
-          <DropdownMenu.Group>
+          <DropdownMenu.分组>
             <DropdownMenu.Item
               class="text-xs text-gray-700"
               on:click={() => {
@@ -337,7 +337,7 @@
                 {$LL.table.field.select.option.delete()}
               </DropdownMenu.Item>
             {/if}
-          </DropdownMenu.Group>
+          </DropdownMenu.分组>
         </DropdownMenu.Content>
       </DropdownMenu.Root>
     </div>
@@ -353,7 +353,7 @@
         {#if $hasPermission("record:create")}
           {#if $query.isFetchedAfterMount}
             {#if $records.length > 0}
-              <Button on:click={onCreateRecord} variant="outline" size="sm" class="w-full">
+              <Button on:click={on创建Record} variant="outline" size="sm" class="w-full">
                 <PlusIcon class="text-muted-foreground mr-2 h-4 w-4 font-semibold" />
               </Button>
             {:else}
@@ -367,7 +367,7 @@
                   </div>
                 </div>
                 {#if !readonly && !(field.required && !option)}
-                  <Button on:click={onCreateRecord} variant="outline" size="sm">
+                  <Button on:click={on创建Record} variant="outline" size="sm">
                     <PlusIcon class="text-muted-foreground mr-2 h-4 w-4 font-semibold" />
                     {$LL.table.record.create()}
                   </Button>
@@ -404,7 +404,7 @@
     <div class="mt-2 flex w-full items-center justify-between px-2 py-0.5">
       {#if !shareId}
         {#if !(field.required && !option) && !readonly}
-          <Button variant="outline" size="xs" on:click={onCreateRecord}>
+          <Button variant="outline" size="xs" on:click={on创建Record}>
             <PlusIcon class="text-muted-foreground mr-2 h-3 w-3 font-semibold" />
             {$LL.table.record.create()}
           </Button>
@@ -431,7 +431,7 @@
       </Dialog.Header>
 
       <form on:submit|preventDefault={() => updateOption()}>
-        <OptionEditor bind:name={option.name} bind:color={option.color} />
+        <Option编辑or bind:name={option.name} bind:color={option.color} />
         <Button type="submit" disabled={$updateFieldMutation.isPending} class="mt-2 w-full">
           {$LL.table.field.select.option.update()}
         </Button>
@@ -450,7 +450,7 @@
         </AlertDialog.Title>
       </AlertDialog.Header>
       <AlertDialog.Footer>
-        <AlertDialog.Cancel>{$LL.common.cancel()}</AlertDialog.Cancel>
+        <AlertDialog.取消>{$LL.common.cancel()}</AlertDialog.取消>
         <AlertDialog.Action asChild let:builder>
           <Button builders={[builder]} variant="destructive" on:click={() => deleteOption()}>
             <TrashIcon class="mr-2 size-4" />

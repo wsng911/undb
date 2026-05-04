@@ -2,7 +2,7 @@
   import * as Popover from "$lib/components/ui/popover/index.js"
   import { Button } from "$lib/components/ui/button/index.js"
   import { FilterXIcon, PaintBucketIcon } from "lucide-svelte"
-  import FiltersEditor from "../filters-editor/filters-editor.svelte"
+  import 筛选编辑or from "../filters-editor/filters-editor.svelte"
   import { getTable } from "$lib/store/table.store"
   import { createMutation } from "@tanstack/svelte-query"
   import { invalidate } from "$app/navigation"
@@ -11,9 +11,9 @@
   import {
     getIsFilterableFieldType,
     parseValidViewColor,
-    type IConditionGroup,
+    type ICondition分组,
     type IViewColorOptionSchema,
-    type MaybeConditionGroup,
+    type MaybeCondition分组,
   } from "@undb/table"
   import ColorPicker from "$lib/components/ui/color-picker/color-picker.svelte"
   import { hasPermission } from "$lib/store/space-member.store"
@@ -30,10 +30,10 @@
   $: color = $table.views.getViewById($viewId).color.into(undefined)
   $: count = color?.count ?? 0
 
-  const value = writable<MaybeConditionGroup<IViewColorOptionSchema> | undefined>()
+  const value = writable<MaybeCondition分组<IViewColorOptionSchema> | undefined>()
   $: validValue = $value ? parseValidViewColor($table.schema, $value) : undefined
 
-  $: $table, value.set(color?.toMaybeConditionGroup())
+  $: $table, value.set(color?.toMaybeCondition分组())
 
   let open = false
 
@@ -46,7 +46,7 @@
     },
   })
 
-  const handleSubmit = (color?: IConditionGroup<IViewColorOptionSchema>) => {
+  const handle提交 = (color?: ICondition分组<IViewColorOptionSchema>) => {
     if (!color) return
     $mutation.mutate({
       color,
@@ -76,11 +76,11 @@
     {#if $value?.children.length}
       <div class="text-muted-foreground px-4 py-3 pb-0 text-xs">{$LL.table.common.color()}</div>
     {/if}
-    <FiltersEditor
+    <筛选编辑or
       {readonly}
       bind:value={$value}
       table={$table}
-      disableGroup
+      disable分组
       defaultConjunction="or"
       filter={(f) => getIsFilterableFieldType(f.type)}
     >
@@ -92,13 +92,13 @@
           }}
         />
       </div>
-      <Button size="sm" variant="outline" on:click={() => handleSubmit(validValue)} slot="footer">
+      <Button size="sm" variant="outline" on:click={() => handle提交(validValue)} slot="footer">
         {$LL.table.common.submit()}
       </Button>
       <div slot="empty" class="flex flex-col items-center gap-3 px-4 py-6 text-center">
         <FilterXIcon class="text-primary h-10 w-10" />
         <h3 class="text-muted-foreground text-sm tracking-tight">{$LL.table.common.colorEmpty()}</h3>
       </div>
-    </FiltersEditor>
+    </筛选编辑or>
   </Popover.Content>
 </Popover.Root>

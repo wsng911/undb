@@ -4,12 +4,12 @@
 
   type $$Props = CalendarPrimitive.HeaderProps
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
 <CalendarPrimitive.Header
-  class={cn("relative flex w-full items-center justify-between pt-1", className)}
+  class={cn("relative flex w-full items-center justify-between pt-1", class名称)}
   {...$$restProps}
 >
   <slot />

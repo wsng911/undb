@@ -3,8 +3,8 @@
   import { DUPLICATE_BASE_MODAL, UPDATE_BASE_MODAL, toggleModal } from "$lib/store/modal.store"
   import { HardDriveIcon, PencilIcon, ChevronDownIcon, CopyIcon } from "lucide-svelte"
   import DuplicateBase from "./duplicate-base.svelte"
-  import { SettingsIcon } from "lucide-svelte"
-  import ShareButton from "../share/share-button.svelte"
+  import { 设置Icon } from "lucide-svelte"
+  import 分享Button from "../share/share-button.svelte"
   import type { IBaseOption } from "@undb/base"
   import { invalidate } from "$app/navigation"
   import { LL } from "@undb/i18n/client"
@@ -37,14 +37,14 @@
         </DropdownMenu.Trigger>
         {#if !readonly}
           <a href={`/bases/${base.id}/setting`}>
-            <SettingsIcon class="h-4 w-4" />
+            <设置Icon class="h-4 w-4" />
           </a>
         {/if}
       </div>
       <DropdownMenu.Content class="w-[200px]">
         <DropdownMenu.Item class="text-xs" on:click={() => toggleModal(UPDATE_BASE_MODAL)}>
           <PencilIcon class="mr-2 h-3 w-3" />
-          {$LL.base.updateBaseName()}
+          {$LL.base.updateBase名称()}
         </DropdownMenu.Item>
         <DropdownMenu.Item class="text-xs" on:click={() => toggleModal(DUPLICATE_BASE_MODAL)}>
           <CopyIcon class="mr-2 h-3 w-3" />
@@ -54,7 +54,7 @@
     </DropdownMenu.Root>
 
     {#if !readonly}
-      <ShareButton
+      <分享Button
         type="base"
         id={base.id}
         onSuccess={() => {

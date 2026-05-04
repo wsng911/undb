@@ -5,18 +5,18 @@
     filterAggregateField,
     getIsFilterableFieldType,
     parseValidAggregateCondition,
-    toMaybeConditionGroup,
+    toMaybeCondition分组,
     type IAggregate,
     type IAggregateCondition,
     type IWidgetDTO,
-    type MaybeConditionGroup,
+    type MaybeCondition分组,
   } from "@undb/table"
   import { writable } from "svelte/store"
-  import FiltersEditor from "../../filters-editor/filters-editor.svelte"
+  import 筛选编辑or from "../../filters-editor/filters-editor.svelte"
   import { createMutation, useQueryClient } from "@tanstack/svelte-query"
   import { trpc } from "$lib/trpc/client"
   import { Button } from "$lib/components/ui/button"
-  import { SaveIcon } from "lucide-svelte"
+  import { 保存Icon } from "lucide-svelte"
   import FieldPicker from "../../field-picker/field-picker.svelte"
   import AggregateTypePicker from "../aggregate-type-picker.svelte"
   import { tick } from "svelte"
@@ -35,11 +35,11 @@
   const isDashboard = getIsDashboard()
   const dashboard = getDashboard()
 
-  const value = writable<MaybeConditionGroup<IAggregateCondition> | undefined>(
-    toMaybeConditionGroup(aggregate.condition),
+  const value = writable<MaybeCondition分组<IAggregateCondition> | undefined>(
+    toMaybeCondition分组(aggregate.condition),
   )
   $: validValue = $value && table ? parseValidAggregateCondition(table.schema, $value) : undefined
-  $: visibleFields = table?.getOrderedVisibleFields() ?? []
+  $: visible字段 = table?.getOrderedVisible字段() ?? []
 
   const client = useQueryClient()
 
@@ -177,19 +177,19 @@
       </div>
 
       {#if table}
-        <FiltersEditor
+        <筛选编辑or
           bind:value={$value}
           {table}
           filter={(field) =>
-            visibleFields?.some((f) => f.id.value === field.id) && getIsFilterableFieldType(field.type)}
+            visible字段?.some((f) => f.id.value === field.id) && getIsFilterableFieldType(field.type)}
           class="rounded-md border"
-        ></FiltersEditor>
+        ></筛选编辑or>
       {/if}
     </div>
 
     <div class="flex justify-end">
       <Button disabled={$updateWidgetMutation.isPending} on:click={() => updateViewWidget(widget)} class="w-full">
-        <SaveIcon class="mr-2 size-4" />
+        <保存Icon class="mr-2 size-4" />
         {$LL.common.save()}
       </Button>
     </div>

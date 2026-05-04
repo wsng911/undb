@@ -43,7 +43,7 @@
 
       const signatureResponse = await fetch("/api/signature", {
         method: "POST",
-        body: JSON.stringify({ fileName: file.name, mimeType: file.type }),
+        body: JSON.stringify({ file名称: file.name, mimeType: file.type }),
       })
 
       const signature = await signatureResponse.json()
@@ -116,7 +116,7 @@
       class="hover:bg-primary/10 flex items-center gap-1 rounded-sm px-4 py-1 text-xs transition-colors"
     >
       <PaperclipIcon class="text-muted-foreground h-3 w-3" />
-      Add File(s)
+      添加 File(s)
       <input type="file" hidden on:change={onChange} />
     </Label>
   {:else}
@@ -161,7 +161,7 @@
                 class="flex cursor-pointer items-center gap-2 rounded-sm border px-4 py-2 transition-colors hover:bg-gray-50"
               >
                 <PaperclipIcon class="h-4 w-4" />
-                Add File(s)
+                添加 File(s)
                 <input type="file" hidden on:change={onChange} />
               </Label>
 
@@ -194,20 +194,20 @@
                       </AlertDialog.Trigger>
                       <AlertDialog.Content>
                         <AlertDialog.Header>
-                          <AlertDialog.Title>Delete File</AlertDialog.Title>
-                          <AlertDialog.Description>
+                          <AlertDialog.Title>删除 File</AlertDialog.Title>
+                          <AlertDialog.描述>
                             Are you sure you want to delete the following file?
                             <div class="mt-2 rounded-sm border p-2">
                               {value[i].name}
                             </div>
-                          </AlertDialog.Description>
+                          </AlertDialog.描述>
                         </AlertDialog.Header>
                         <AlertDialog.Footer>
-                          <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+                          <AlertDialog.取消>取消</AlertDialog.取消>
                           <AlertDialog.Action
                             type="button"
                             on:click={() => removeFile(i)}
-                            class="bg-red-500 text-white hover:bg-red-600">Delete</AlertDialog.Action
+                            class="bg-red-500 text-white hover:bg-red-600">删除</AlertDialog.Action
                           >
                         </AlertDialog.Footer>
                       </AlertDialog.Content>

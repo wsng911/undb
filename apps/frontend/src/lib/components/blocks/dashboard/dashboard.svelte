@@ -1,6 +1,6 @@
 <script lang="ts">
   import DashboardWidgets from "$lib/components/blocks/dashboard/dashboard-widgets.svelte"
-  import AddDashboardWidgetButton from "$lib/components/blocks/widget/add-dashboard-widget-button.svelte"
+  import 添加DashboardWidgetButton from "$lib/components/blocks/widget/add-dashboard-widget-button.svelte"
   import { getDashboard } from "$lib/store/dashboard.store"
   import { derived } from "svelte/store"
   import { GaugeIcon, EllipsisIcon, PencilIcon } from "lucide-svelte"
@@ -21,7 +21,7 @@
   import { Textarea } from "$lib/components/ui/textarea"
   import { Loader2Icon } from "lucide-svelte"
   import { toast } from "svelte-sonner"
-  import ShareButton from "$lib/components/blocks/share/share-button.svelte"
+  import 分享Button from "$lib/components/blocks/share/share-button.svelte"
   import { LL } from "@undb/i18n/client"
   import { getIsPlayground } from "$lib/store/playground.svelte"
 
@@ -63,7 +63,7 @@
       validators: zodClient(updateDashboardDTO),
       SPA: true,
       dataType: "json",
-      onSubmit: (data) => {
+      on提交: (data) => {
         validateForm({ update: true })
       },
       onUpdate: (data) => {
@@ -115,10 +115,10 @@
           <EllipsisIcon class="text-muted-foreground ml-4 size-4" />
         </DropdownMenu.Trigger>
         <DropdownMenu.Content>
-          <DropdownMenu.Group>
+          <DropdownMenu.分组>
             <DropdownMenu.Item class="text-xs" on:click={() => (updateDialogOpen = true)}>
               <PencilIcon class="mr-2 size-3" />
-              {$LL.dashboard.updateName()}
+              {$LL.dashboard.update名称()}
             </DropdownMenu.Item>
             <DropdownMenu.Item class="text-xs" on:click={() => (duplicateDialogOpen = true)}>
               <CopyIcon class="mr-2 size-3" />
@@ -131,13 +131,13 @@
               <TrashIcon class="mr-2 size-3" />
               {$LL.dashboard.deleteDashboard()}
             </DropdownMenu.Item>
-          </DropdownMenu.Group>
+          </DropdownMenu.分组>
         </DropdownMenu.Content>
       </DropdownMenu.Root>
     </h1>
     <div class="flex items-center gap-2">
       {#if !isPlayground}
-        <ShareButton
+        <分享Button
           type="dashboard"
           id={$dashboard.id.value}
           onSuccess={async () => {
@@ -146,7 +146,7 @@
         />
       {/if}
 
-      <AddDashboardWidgetButton variant="outline" size="sm" />
+      <添加DashboardWidgetButton variant="outline" size="sm" />
     </div>
   </header>
   {#if $widgets?.value.length}
@@ -155,7 +155,7 @@
     </main>
   {:else}
     <div class="flex flex-1 items-center justify-center">
-      <AddDashboardWidgetButton />
+      <添加DashboardWidgetButton />
     </div>
   {/if}
 </div>
@@ -163,13 +163,13 @@
 <AlertDialog.Root bind:open={deleteDialogOpen}>
   <AlertDialog.Content>
     <AlertDialog.Header>
-      <AlertDialog.Title>{$LL.dashboard.confirmDeleteDashboard()}</AlertDialog.Title>
-      <AlertDialog.Description>
-        {$LL.dashboard.confirmDeleteDashboardDescription()}
-      </AlertDialog.Description>
+      <AlertDialog.Title>{$LL.dashboard.confirm删除Dashboard()}</AlertDialog.Title>
+      <AlertDialog.描述>
+        {$LL.dashboard.confirm删除Dashboard描述()}
+      </AlertDialog.描述>
     </AlertDialog.Header>
     <AlertDialog.Footer>
-      <AlertDialog.Cancel>{$LL.common.cancel()}</AlertDialog.Cancel>
+      <AlertDialog.取消>{$LL.common.cancel()}</AlertDialog.取消>
       <AlertDialog.Action asChild>
         <Button variant="destructive" on:click={deleteDashboard}>
           {#if $deleteDashboardMutation.isPending}
@@ -185,10 +185,10 @@
 <AlertDialog.Root bind:open={duplicateDialogOpen}>
   <AlertDialog.Content>
     <AlertDialog.Header>
-      <AlertDialog.Title>{$LL.dashboard.duplicateDashboardConfirm()}</AlertDialog.Title>
+      <AlertDialog.Title>{$LL.dashboard.duplicateDashboard确认()}</AlertDialog.Title>
     </AlertDialog.Header>
     <AlertDialog.Footer>
-      <AlertDialog.Cancel>{$LL.common.cancel()}</AlertDialog.Cancel>
+      <AlertDialog.取消>{$LL.common.cancel()}</AlertDialog.取消>
       <AlertDialog.Action asChild let:builder>
         <Button on:click={duplicateDashboard} builders={[builder]}>
           {$LL.common.duplicate()}
@@ -210,7 +210,7 @@
           <Form.Label>{$LL.common.name()}</Form.Label>
           <Input {...attrs} bind:value={$formData.name} />
         </Form.Control>
-        <Form.Description />
+        <Form.描述 />
         <Form.FieldErrors />
       </Form.Field>
 
@@ -219,7 +219,7 @@
           <Form.Label>{$LL.common.description()}</Form.Label>
           <Textarea {...attrs} bind:value={$formData.description} />
         </Form.Control>
-        <Form.Description />
+        <Form.描述 />
         <Form.FieldErrors />
       </Form.Field>
 

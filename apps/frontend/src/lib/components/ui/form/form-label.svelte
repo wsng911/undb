@@ -6,12 +6,12 @@
 
   type $$Props = LabelPrimitive.Props
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 
   const { labelAttrs } = getFormControl()
 </script>
 
-<Label {...$labelAttrs} class={cn("data-[fs-error]:text-destructive", className)} {...$$restProps}>
+<Label {...$labelAttrs} class={cn("data-[fs-error]:text-destructive", class名称)} {...$$restProps}>
   <slot {labelAttrs} />
 </Label>

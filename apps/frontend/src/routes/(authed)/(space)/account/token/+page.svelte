@@ -2,7 +2,7 @@
   import { trpc } from "$lib/trpc/client"
   import { createQuery } from "@tanstack/svelte-query"
   import type { PageData } from "./$types"
-  import CreateApiTokenButton from "$lib/components/blocks/api-toksn/create-api-token-button.svelte"
+  import 创建ApiTokenButton from "$lib/components/blocks/api-toksn/create-api-token-button.svelte"
   import type { IApiTokenDTO } from "@undb/openapi"
   import * as Table from "$lib/components/ui/table"
   import { CopyIcon, TrashIcon, EyeIcon, EyeOffIcon } from "lucide-svelte"
@@ -30,7 +30,7 @@
   <div class="flex items-center justify-between">
     <h1 class="text-2xl font-bold">Api Token</h1>
 
-    <CreateApiTokenButton disabled={!!apiTokens.length} userId={data.me.user.userId} />
+    <创建ApiTokenButton disabled={!!apiTokens.length} userId={data.me.user.userId} />
   </div>
 
   {#if !apiTokens.length}
@@ -43,7 +43,7 @@
         <div class="flex flex-col items-center gap-3 text-center">
           <h3 class="text-2xl font-bold tracking-tight">You have no api tokens</h3>
           <p class="text-muted-foreground text-sm">Click button to create your first api token</p>
-          <CreateApiTokenButton userId={data.me.user.userId} />
+          <创建ApiTokenButton userId={data.me.user.userId} />
         </div>
       </div>
     </section>
@@ -51,7 +51,7 @@
     <Table.Root>
       <Table.Header>
         <Table.Row>
-          <Table.Head class="w-[300px] truncate font-semibold">Name</Table.Head>
+          <Table.Head class="w-[300px] truncate font-semibold">名称</Table.Head>
           <Table.Head>Creator</Table.Head>
           <Table.Head>Token</Table.Head>
           <Table.Head class="text-right">Action</Table.Head>

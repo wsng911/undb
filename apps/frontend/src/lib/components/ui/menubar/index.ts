@@ -13,9 +13,9 @@ import SubTrigger from "./menubar-sub-trigger.svelte"
 import Trigger from "./menubar-trigger.svelte"
 
 const Menu = MenubarPrimitive.Menu
-const Group = MenubarPrimitive.Group
+const 分组 = MenubarPrimitive.分组
 const Sub = MenubarPrimitive.Sub
-const RadioGroup = MenubarPrimitive.RadioGroup
+const Radio分组 = MenubarPrimitive.Radio分组
 
 export {
   Root,
@@ -30,9 +30,9 @@ export {
   SubTrigger,
   Trigger,
   Menu,
-  Group,
+  分组,
   Sub,
-  RadioGroup,
+  Radio分组,
   //
   Root as Menubar,
   CheckboxItem as MenubarCheckboxItem,
@@ -46,7 +46,7 @@ export {
   SubTrigger as MenubarSubTrigger,
   Trigger as MenubarTrigger,
   Menu as MenubarMenu,
-  Group as MenubarGroup,
+  分组 as Menubar分组,
   Sub as MenubarSub,
-  RadioGroup as MenubarRadioGroup,
+  Radio分组 as MenubarRadio分组,
 }

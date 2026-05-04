@@ -4,11 +4,11 @@
 
   type $$Props = AccordionPrimitive.ItemProps
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
   export let value: $$Props["value"]
 </script>
 
-<AccordionPrimitive.Item {value} class={cn("border-b", className)} {...$$restProps}>
+<AccordionPrimitive.Item {value} class={cn("border-b", class名称)} {...$$restProps}>
   <slot />
 </AccordionPrimitive.Item>

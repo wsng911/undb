@@ -2,7 +2,7 @@ import { persisted } from "svelte-persisted-store"
 
 export const preferences = persisted("undb_preferences", {
   showAudit: false,
-  showHiddenFields: false,
+  showHidden字段: false,
   duplicateFieldIncludeData: true,
   gridViewPerPage: 50,
   panelLeftWidth: 20,

@@ -6,7 +6,7 @@
   import { getTable } from "$lib/store/table.store"
   import { derived, type Readable } from "svelte/store"
   import { PlusIcon } from "lucide-svelte"
-  import CreateViewWidgetForm from "../widget/create-view-widget-form.svelte"
+  import 创建ViewWidgetForm from "../widget/create-view-widget-form.svelte"
   import Widget from "../widget/widget.svelte"
   import { onMount } from "svelte"
   import { LL } from "@undb/i18n/client"
@@ -23,7 +23,7 @@
 
   onMount(() => {
     // if (widgetsContainer) {
-    //   new Sortable(widgetsContainer, {
+    //   new 排序able(widgetsContainer, {
     //     animation: 150,
     //     ghostClass: "bg-gray-100",
     //     onEnd: (evt) => {
@@ -50,7 +50,7 @@
   <Sheet.Content side="right" class="flex flex-col">
     <Sheet.Header>
       <Sheet.Title>{$LL.widget.title()}</Sheet.Title>
-      <Sheet.Description>{$LL.table.view.widget.title()}</Sheet.Description>
+      <Sheet.描述>{$LL.table.view.widget.title()}</Sheet.描述>
     </Sheet.Header>
     {#if $widgets.length}
       <div class="flex-1 space-y-3 overflow-y-auto" bind:this={widgetsContainer}>
@@ -80,7 +80,7 @@
         </Popover.Trigger>
         <Popover.Content sameWidth>
           {#if $viewId}
-            <CreateViewWidgetForm
+            <创建ViewWidgetForm
               viewId={$viewId}
               onSuccess={() => {
                 open = false

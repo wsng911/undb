@@ -4,10 +4,10 @@
 
   type $$Props = SheetPrimitive.TitleProps
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
-<SheetPrimitive.Title class={cn("text-foreground text-lg font-semibold", className)} {...$$restProps}>
+<SheetPrimitive.Title class={cn("text-foreground text-lg font-semibold", class名称)} {...$$restProps}>
   <slot />
 </SheetPrimitive.Title>

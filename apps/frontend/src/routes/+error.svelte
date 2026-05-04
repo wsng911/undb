@@ -12,7 +12,7 @@
       <p class="mb-5 text-2xl font-semibold md:text-3xl">
         {page.error?.message}
       </p>
-      <Button href="/">Back to homepage</Button>
+      <Button href="/">返回 to homepage</Button>
     </div>
   </div>
 </section>

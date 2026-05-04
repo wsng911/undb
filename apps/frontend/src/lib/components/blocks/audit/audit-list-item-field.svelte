@@ -3,20 +3,20 @@
   import FieldIcon from "../field-icon/field-icon.svelte"
   import type { IRecordTableMeta } from "@undb/table/src/modules/records/events/record-events-meta"
 
-  export let fieldName: string
+  export let field名称: string
   export let record: IReadableRecordDTO
   export let previous: IReadableRecordDTO
   export let meta: { table: IRecordTableMeta }
 
-  $: type = meta.table.fields[fieldName]?.type as FieldType
+  $: type = meta.table.fields[field名称]?.type as FieldType
 
-  $: previousValue = previous.values[fieldName]
-  $: value = record.values[fieldName]
+  $: previousValue = previous.values[field名称]
+  $: value = record.values[field名称]
 </script>
 
 <div class="text-muted-foreground flex items-center gap-2">
   <FieldIcon {type} class="h-3 w-3" />
-  {fieldName}
+  {field名称}
 </div>
 {#if !getIsFieldHasDisplayValue(type)}
   {#if previousValue}

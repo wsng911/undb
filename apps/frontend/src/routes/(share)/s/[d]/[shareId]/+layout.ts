@@ -1,4 +1,4 @@
-import { GetDashboardByShareStore } from "$houdini"
+import { GetDashboardBy分享Store } from "$houdini"
 import { redirect } from "@sveltejs/kit"
 import type { LayoutLoad } from "./$types"
 
@@ -9,7 +9,7 @@ export const load: LayoutLoad = async (event) => {
 
   event.depends(`undb:dashboard:${shareId}`)
 
-  const store = new GetDashboardByShareStore()
+  const store = new GetDashboardBy分享Store()
 
   const data = await store.fetch({ event, variables: { shareId }, policy: "NetworkOnly" })
 

@@ -2,16 +2,16 @@
   import { Button } from "$lib/components/ui/button"
   import CalendarViewMiniMonthControl from "./calendar-view-mini-month-control.svelte"
   import { calendarStore } from "$lib/store/calendar.store"
-  import ViewFilterEditor from "../view-filter-editor/view-filter-editor.svelte"
-  import ViewFields from "../view-fields/view-fields.svelte"
+  import ViewFilter编辑or from "../view-filter-editor/view-filter-editor.svelte"
+  import View字段 from "../view-fields/view-fields.svelte"
   import { type Readable } from "svelte/store"
   import CalendarOptionButton from "./calendar-option-button.svelte"
   import { CalendarView } from "@undb/table"
-  import ViewSort from "../view-sort/view-sort.svelte"
-  import CreateRecordButton from "../create-record/create-record-button.svelte"
-  import ShareButton from "../share/share-button.svelte"
+  import View排序 from "../view-sort/view-sort.svelte"
+  import 创建RecordButton from "../create-record/create-record-button.svelte"
+  import 分享Button from "../share/share-button.svelte"
   import ViewWidgetButton from "../view-widget/view-widget-button.svelte"
-  import ViewColorEditor from "../view-color-editor/view-color-editor.svelte"
+  import ViewColor编辑or from "../view-color-editor/view-color-editor.svelte"
   import CalendarTimescalePicker from "./calendar-timescale-picker.svelte"
   import { LL } from "@undb/i18n/client"
 
@@ -23,7 +23,7 @@
 
 <div class="flex justify-between gap-2 border-b px-2 py-2">
   <div class="flex items-center gap-2">
-    <CreateRecordButton size="xs" />
+    <创建RecordButton size="xs" />
     <CalendarViewMiniMonthControl bind:view />
     <Button variant="outline" size="xs" on:click={() => calendarStore.reset()}>{$LL.common.today()}</Button>
     {#if !shareId}
@@ -33,12 +33,12 @@
 
   <div>
     <CalendarOptionButton {readonly} bind:view size="xs" />
-    <ViewFilterEditor {readonly} {viewId} size="xs" />
-    <ViewFields {readonly} {viewId} size="xs" />
-    <ViewSort {readonly} {viewId} size="xs" />
-    <ViewColorEditor {readonly} {viewId} size="xs" />
+    <ViewFilter编辑or {readonly} {viewId} size="xs" />
+    <View字段 {readonly} {viewId} size="xs" />
+    <View排序 {readonly} {viewId} size="xs" />
+    <ViewColor编辑or {readonly} {viewId} size="xs" />
     {#if $viewId}
-      <ShareButton type="view" id={$viewId} size="xs" />
+      <分享Button type="view" id={$viewId} size="xs" />
     {/if}
 
     <ViewWidgetButton size="xs" {readonly} />

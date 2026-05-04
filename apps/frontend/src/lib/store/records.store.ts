@@ -7,7 +7,7 @@ import {
   RecordDO,
   TableDo,
   type IRecordValues,
-  type Records,
+  type 记录,
 } from "@undb/table"
 import { getContext, setContext } from "svelte"
 import { derived, writable } from "svelte/store"
@@ -19,13 +19,13 @@ type RecordStore = {
   records: Map<string, RecordDO>
 }
 
-export const createRecordsStore = () => {
+export const create记录Store = () => {
   const store = writable<RecordStore>({ lastUpdatedAt: 0, ids: [], records: new Map() })
   const data = writable<any[]>([])
 
   const { subscribe, set, update } = store
 
-  const upsertRecords = (records: Records) => {
+  const upsert记录 = (records: 记录) => {
     store.update((store) => {
       for (const record of records) {
         const id = record.id.value
@@ -87,19 +87,19 @@ export const createRecordsStore = () => {
     })
   }
 
-  const setRecords = (initialRecords: Records, lastUpdatedAt: number) => {
+  const set记录 = (initial记录: 记录, lastUpdatedAt: number) => {
     return store.update((store) => {
       if (store.lastUpdatedAt >= lastUpdatedAt) {
         return store
       }
       const ids: string[] = []
       const records = new Map<string, RecordDO>()
-      for (const record of initialRecords) {
+      for (const record of initial记录) {
         ids.push(record.id.value)
         records.set(record.id.value, record)
       }
 
-      data.set(initialRecords.records.map((record) => record.flatten()))
+      data.set(initial记录.records.map((record) => record.flatten()))
 
       return {
         lastUpdatedAt,
@@ -126,11 +126,11 @@ export const createRecordsStore = () => {
     setRecord(r)
   }
 
-  const getRecords = derived(store, ($store) => (spec: Option<RecordComositeSpecification>) => {
+  const get记录 = derived(store, ($store) => (spec: Option<RecordComositeSpecification>) => {
     return [...$store.records.values()].filter((record) => (spec.isSome() ? spec.unwrap().isSatisfiedBy(record) : true))
   })
 
-  const clearRecords = () => {
+  const clear记录 = () => {
     store.set({ lastUpdatedAt: 0, ids: [], records: new Map() })
     data.set([])
   }
@@ -151,32 +151,32 @@ export const createRecordsStore = () => {
     subscribe,
 
     setRecord,
-    setRecords,
+    set记录,
     setRecordValue,
     hasRecord,
     count,
-    upsertRecords,
-    getRecords,
+    upsert记录,
+    get记录,
 
     deleteRecord,
 
     records,
     data,
     invalidateRecord,
-    clearRecords,
+    clear记录,
   }
 }
 
-export type RecordsStore = ReturnType<typeof createRecordsStore>
+export type 记录Store = ReturnType<typeof create记录Store>
 
 export const defaultRecordValues = queryParam<IRecordValues>("rv", ssp.object())
 
-export function setRecordsStore(store: RecordsStore) {
+export function set记录Store(store: 记录Store) {
   setContext("records", store)
 }
 
-export function getRecordsStore() {
-  return getContext<RecordsStore>("records")
+export function get记录Store() {
+  return getContext<记录Store>("records")
 }
 
 export const r = queryParam("r", ssp.string(), { pushHistory: false })

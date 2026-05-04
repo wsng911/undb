@@ -4,7 +4,7 @@
   import { ChevronRightIcon, DatabaseIcon, HardDriveIcon, SheetIcon } from "lucide-svelte"
   import * as Collapsible from "$lib/components/ui/collapsible"
   import { cn } from "$lib/utils"
-  import { setShareId } from "$lib/store/share.store.svelte"
+  import { set分享Id } from "$lib/store/share.store.svelte"
 
   export let base: {
     id: string
@@ -24,13 +24,13 @@
   $: shareId = $page.params.shareId
   $: tableId = $page.params.tableId
   $: viewId = $page.params.viewId
-  $: baseTables = base.tables.filter((t) => t !== null) ?? []
+  $: base数据表 = base.tables.filter((t) => t !== null) ?? []
 
   $: active = !tableId && !viewId
   let open: Record<string, boolean> = {}
 
   $: if (shareId) {
-    setShareId(shareId)
+    set分享Id(shareId)
   }
 </script>
 
@@ -47,7 +47,7 @@
       {base.name}
     </div>
   </a>
-  {#each baseTables as table}
+  {#each base数据表 as table}
     {#if table}
       {@const active = table.id === tableId}
       {@const views = table.views.filter((view) => !view.isDefault)}

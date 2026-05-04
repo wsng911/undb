@@ -38,11 +38,11 @@
     {/if}
   </main>
 
-  {#await import("$lib/components/blocks/delete-record/confirm-delete-record.svelte") then { default: ConfirmDeleteRecord }}
-    <ConfirmDeleteRecord />
+  {#await import("$lib/components/blocks/delete-record/confirm-delete-record.svelte") then { default: 确认删除Record }}
+    <确认删除Record />
   {/await}
-  {#await import("$lib/components/blocks/duplicate-record/confirm-duplicate-record.svelte") then { default: ConfirmDuplicateRecord }}
-    <ConfirmDuplicateRecord />
+  {#await import("$lib/components/blocks/duplicate-record/confirm-duplicate-record.svelte") then { default: 确认DuplicateRecord }}
+    <确认DuplicateRecord />
   {/await}
   {#await import("$lib/components/blocks/view/update-view-dialog.svelte") then { default: UpdateViewDialog }}
     <UpdateViewDialog {viewId} />
@@ -56,11 +56,11 @@
   {#await import("$lib/components/blocks/view/set-as-default-view.svelte") then { default: SetAsDefaultView }}
     <SetAsDefaultView {viewId} />
   {/await}
-  {#await import("$lib/components/blocks/view/delete-view-dialog.svelte") then { default: DeleteViewDialog }}
-    <DeleteViewDialog {viewId} />
+  {#await import("$lib/components/blocks/view/delete-view-dialog.svelte") then { default: 删除ViewDialog }}
+    <删除ViewDialog {viewId} />
   {/await}
-  {#await import("$lib/components/blocks/delete-table/delete-table-dialog.svelte") then { default: DeleteTableDialog }}
-    <DeleteTableDialog />
+  {#await import("$lib/components/blocks/delete-table/delete-table-dialog.svelte") then { default: 删除TableDialog }}
+    <删除TableDialog />
   {/await}
 {/key}
 

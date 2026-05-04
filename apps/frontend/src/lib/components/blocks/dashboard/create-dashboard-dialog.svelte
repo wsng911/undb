@@ -1,10 +1,10 @@
 <script lang="ts">
   import * as Dialog from "$lib/components/ui/dialog"
   import { CREATE_DASHBOARD_MODAL, closeModal, isModalOpen } from "$lib/store/modal.store"
-  import CreateDashboard from "./create-dialog.svelte"
+  import 创建Dashboard from "./create-dialog.svelte"
   import { LL } from "@undb/i18n/client"
 
-  export let dashboardNames: string[]
+  export let dashboard名称s: string[]
 </script>
 
 <Dialog.Root
@@ -19,7 +19,7 @@
     <Dialog.Header>
       <Dialog.Title>{$LL.dashboard.create()}</Dialog.Title>
 
-      <CreateDashboard {dashboardNames} />
+      <创建Dashboard {dashboard名称s} />
     </Dialog.Header>
   </Dialog.Content>
 </Dialog.Root>

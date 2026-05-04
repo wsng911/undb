@@ -10,7 +10,7 @@
 <Card.Root class="w-[450px]">
   <Card.Header>
     <Card.Title>{$LL.table.view.calendar.selectField()}</Card.Title>
-    <Card.Description>{$LL.table.view.calendar.select()}</Card.Description>
+    <Card.描述>{$LL.table.view.calendar.select()}</Card.描述>
   </Card.Header>
   <Card.Content class="space-y-4">
     <SelectCalendarFieldForm bind:view />

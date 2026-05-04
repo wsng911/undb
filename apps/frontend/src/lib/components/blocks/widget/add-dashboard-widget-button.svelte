@@ -1,7 +1,7 @@
 <script lang="ts">
   import * as Popover from "$lib/components/ui/popover"
   import { PlusCircleIcon } from "lucide-svelte"
-  import AddDashboardWidget from "./add-dashboard-widget.svelte"
+  import 添加DashboardWidget from "./add-dashboard-widget.svelte"
   import { Button } from "$lib/components/ui/button"
   import { LL } from "@undb/i18n/client"
 
@@ -17,6 +17,6 @@
   </Popover.Trigger>
 
   <Popover.Content class="w-96">
-    <AddDashboardWidget onSuccess={() => (open = false)} />
+    <添加DashboardWidget onSuccess={() => (open = false)} />
   </Popover.Content>
 </Popover.Root>

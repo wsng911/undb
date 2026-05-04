@@ -6,7 +6,7 @@
   import { LoaderCircleIcon } from "lucide-svelte"
   import { getTable } from "$lib/store/table.store"
   import { gridViewStore } from "../grid-view/grid-view.store"
-  import { getRecordsStore } from "$lib/store/records.store"
+  import { get记录Store } from "$lib/store/records.store"
   import { getDataService, getIsLocal } from "$lib/store/data-service.store"
   import { getIsPlayground } from "$lib/store/playground.svelte"
 
@@ -18,7 +18,7 @@
   const table = getTable()
 
   const client = useQueryClient()
-  const recordsStore = getRecordsStore()
+  const recordsStore = get记录Store()
 
   const dataService = getDataService()
 
@@ -26,7 +26,7 @@
     mutationKey: ["record", tableId, field.id.value, recordId],
     mutationFn: dataService.records.updateRecord,
     async onSuccess(data, variables, context) {
-      gridViewStore.exitEditing()
+      gridViewStore.exit编辑ing()
       await recordsStore?.invalidateRecord(dataService, $table, recordId)
       await client.invalidateQueries({ queryKey: [recordId, "get"] })
     },
@@ -55,7 +55,7 @@
 <div class={$$restProps.class}>
   <Button disabled={$updateCell.isPending} on:click={handleClick} variant="outline" class="w-full" size="sm">
     {#if $updateCell.isPending}
-      <LoaderCircleIcon className="h-5 w-5 animate-spin" />
+      <LoaderCircleIcon class名称="h-5 w-5 animate-spin" />
     {:else}
       {field.label ?? "Button"}
     {/if}

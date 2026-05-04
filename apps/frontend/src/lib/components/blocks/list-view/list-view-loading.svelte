@@ -5,7 +5,7 @@
   const table = getTable()
   export let viewId: Readable<string | undefined>
 
-  $: fields = $table.getOrderedVisibleFields($viewId) ?? []
+  $: fields = $table.getOrderedVisible字段($viewId) ?? []
 </script>
 
 <div class="flex w-full flex-col">

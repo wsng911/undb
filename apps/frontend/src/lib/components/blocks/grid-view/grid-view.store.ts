@@ -26,7 +26,7 @@ export function createGridViewStore() {
         return { cell: { recordId, fieldId }, count: 1 }
       })
     },
-    exitEditing: () => {
+    exit编辑ing: () => {
       return update((select) => {
         if (select.count === 2) {
           return { cell: select.cell, count: 1 }
@@ -54,7 +54,7 @@ export const isSelectedCell = derived(gridViewStore, ($store) => {
   }
 })
 
-export const isEditingCell = derived(gridViewStore, ($store) => {
+export const is编辑ingCell = derived(gridViewStore, ($store) => {
   return ($recordId: string, $fieldId: string) =>
     !!$store.cell && $store.cell.recordId === $recordId && $store.cell.fieldId === $fieldId && $store.count === 2
 })

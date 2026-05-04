@@ -4,10 +4,10 @@
 
   type $$Props = SelectPrimitive.LabelProps
 
-  let className: $$Props["class"] = undefined
-  export { className as class }
+  let class名称: $$Props["class"] = undefined
+  export { class名称 as class }
 </script>
 
-<SelectPrimitive.Label class={cn("px-2 py-1.5 text-sm font-semibold", className)} {...$$restProps}>
+<SelectPrimitive.Label class={cn("px-2 py-1.5 text-sm font-semibold", class名称)} {...$$restProps}>
   <slot />
 </SelectPrimitive.Label>

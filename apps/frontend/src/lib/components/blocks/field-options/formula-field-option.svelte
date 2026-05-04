@@ -1,5 +1,5 @@
 <script lang="ts">
-  import FormulaEditor from "$lib/components/formula/formula-editor.svelte"
+  import Formula编辑or from "$lib/components/formula/formula-editor.svelte"
   import { FormulaField, type IFormulaFieldOption } from "@undb/table"
 
   export let option: IFormulaFieldOption = {
@@ -10,5 +10,5 @@
 </script>
 
 <div class="space-y-2">
-  <FormulaEditor bind:value={option.fn} {field} />
+  <Formula编辑or bind:value={option.fn} {field} />
 </div>

@@ -12,7 +12,7 @@
   export let tableId: string
   export let field: DurationField
   export let value: number
-  export let isEditing: boolean
+  export let is编辑ing: boolean
   export let recordId: string
   export let onValueChange: (value: number) => void
 
@@ -22,7 +22,7 @@
     mutationKey: ["record", tableId, field.id.value, recordId],
     mutationFn: dataService.records.updateRecord,
     onSuccess(data, variables, context) {
-      gridViewStore.exitEditing()
+      gridViewStore.exit编辑ing()
     },
     onError(error: Error) {
       toast.error(error.message)
@@ -39,7 +39,7 @@
   }
 </script>
 
-{#if isEditing}
+{#if is编辑ing}
   <DurationInput
     onValueChange={debounce({ delay: 300 }, onChange)}
     max={field.max}
